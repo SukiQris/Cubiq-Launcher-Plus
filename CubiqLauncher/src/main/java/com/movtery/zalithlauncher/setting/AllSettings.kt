@@ -1261,7 +1261,7 @@ object AllSettings : SettingsRegistry() {
 
      */
 
-    val searchModPlatform = enumSetting("searchModPlatform", Platform.CURSEFORGE)
+    val searchModPlatform = enumSetting("searchModPlatform", Platform.MODRINTH)
 
 
 
@@ -1271,7 +1271,7 @@ object AllSettings : SettingsRegistry() {
 
      */
 
-    val searchModpackPlatform = enumSetting("searchModpackPlatform", Platform.CURSEFORGE)
+    val searchModpackPlatform = enumSetting("searchModpackPlatform", Platform.MODRINTH)
 
 
 
@@ -1281,7 +1281,7 @@ object AllSettings : SettingsRegistry() {
 
      */
 
-    val searchResourcePackPlatform = enumSetting("searchResourcePackPlatform", Platform.CURSEFORGE)
+    val searchResourcePackPlatform = enumSetting("searchResourcePackPlatform", Platform.MODRINTH)
 
 
 
@@ -1291,7 +1291,7 @@ object AllSettings : SettingsRegistry() {
 
      */
 
-    val searchShadersPlatform = enumSetting("searchShadersPlatform", Platform.CURSEFORGE)
+    val searchShadersPlatform = enumSetting("searchShadersPlatform", Platform.MODRINTH)
 
 
 

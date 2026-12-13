@@ -1,10 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lucide icon (ISC license) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="68dp"
-    android:height="68dp"
-    android:tint="@color/black_or_white"
+    android:width="24dp"
+    android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-  <path
-      android:fillColor="#151515"
-      android:pathData="M13.172,12l-4.95,-4.95 1.414,-1.414L16,12l-6.364,6.364 -1.414,-1.414z"/>
+    <path
+        android:pathData="m9 18 6-6-6-6"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
 </vector>

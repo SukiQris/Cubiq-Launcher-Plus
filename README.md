@@ -85,6 +85,7 @@ Cubiq Launcher is an unofficial modified fork of [ZalithLauncher 2](https://gith
 
 ## Credits
 
+- Cubiq Launcher Plus (SukiQris) - GPL-3.0
 - ZalithLauncher 2 (MovTery and contributors) - GPL-3.0
 - PojavLauncher (PojavLauncherTeam) - GPL-3.0
 - LWJGL 3, GL4ES, Mesa/Zink, Terracotta, authlib-injector, Horizon Engine

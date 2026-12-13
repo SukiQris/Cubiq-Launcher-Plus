@@ -1,93 +1,70 @@
 <div align="center">
 
-# Cubiq Launcher
+# Cubiq Launcher Plus
 
-**An open-source Minecraft: Java Edition launcher for Android with an authentic PC launcher experience.**
+**Fork of Cubiq Launcher for Android with a cleaner Download Hub, fresh icons, and release builds.**
 
-[![Release](https://img.shields.io/github/v/release/VivxKumar07/Cubiq-Launcher?style=flat-square&color=40c463)](https://github.com/VivxKumar07/Cubiq-Launcher/releases/latest)
-[![Platform](https://img.shields.io/badge/Platform-Android_8.0+-green?style=flat-square&logo=android&logoColor=white)](https://github.com/VivxKumar07/Cubiq-Launcher)
+[![Release](https://img.shields.io/github/v/release/SukiQris/Cubiq-Launcher-Plus?style=flat-square&color=f5b301)](https://github.com/SukiQris/Cubiq-Launcher-Plus/releases/latest)
+[![Platform](https://img.shields.io/badge/Android-8.0+-green?style=flat-square&logo=android&logoColor=white)](https://github.com/SukiQris/Cubiq-Launcher-Plus)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)](LICENSE)
-[![Based on](https://img.shields.io/badge/Based%20on-ZalithLauncher2%20%26%20Pojav-orange?style=flat-square)](https://github.com/MovTery/ZalithLauncher2)
 
-**Official Website of Cubiq Launcher :** https://cubiq.antideploy.app/
-
-**Cubiq Launcher** is a modern, high-performance, open-source **Minecraft: Java Edition launcher for Android** designed from the ground up with an authentic, pixel-accurate PC Minecraft Launcher interface built natively in **Jetpack Compose**.
-
-Experience seamless desktop Minecraft Java on mobile with hardware-accelerated Vulkan & OpenGL ES renderers, customizable touch controls, physical gamepad support, peer-to-peer LAN multiplayer, and one-click modding.
-
-[📥 **Download Latest APK**](https://github.com/VivxKumar07/Cubiq-Launcher/releases/latest) • [✨ **Features**](#features) • [📖 **Quick Start**](#quick-start) • [⚖️ **Fork Terms & GPLv3**](#fork-terms-gplv3-section-7) • [📜 **Credits**](#credits)
+[📥 Download](https://github.com/SukiQris/Cubiq-Launcher-Plus/releases/latest) • [🆚 Plus vs Original](#plus-vs-original) • [✨ Features](#features) • [🛠 Build](#build) • [📜 Credits](#credits)
 
 </div>
 
 ---
 
-## What's New in v1.2.1
+## Plus vs Original
 
-- Unified **Santa Claus Holiday Theme** (crimson/gold buttons, visible snowfall, garland lights, fireplace/live backdrops) with a one-tap switch in **Settings → Customization** to turn seasonal effects off and return to classic normal look
-- Redesigned compressed & expanded sidebar with sharp custom icons fitting in a single view without scrolling, unobstructed floating 3D avatar badge, Hero Card toggle + **Cubiq Reimagined Lobby Mode** quick cards, and top-bar unofficial fork notice (no startup popup)
-- **Cubiq Skins & 3D Gear Overhaul**: real full-body 3D skin previews, catalog pagination (`Load More`), English-translated cosmetic names, flowing cape shimmer wave, accurate 3D outer gear & orbiting companion pets, and instant stage equipping
-- New **Customization** tab placed right beside **Renderer** & **Game** featuring an interactive **Mouse Cursor Style** switcher, first-time setup wizard, and full-page scrollable Unpack Setup
-- Fixed **Friends & Party** tab & naming, joystick hold-up sprint locking, and optimized Vulkan settings for Cubiq Edition (Horizon)
-
----
+| | Cubiq Launcher | **Cubiq Launcher Plus** |
+|---|---|---|
+| App name / icon | Cubiq | **Cubiq Plus**, gold **+** badge on the icon |
+| Icon set | Material icons | **Lucide**, thin rounded lines |
+| Download Hub default source | CurseForge | **Modrinth** |
+| Search Name | Side panel, above filters | **Left of the page counter**, same look and height |
+| Game Version filter | Text box with suggestions | **Dropdown** like Sort by / Platform, includes **26.3** and **26.4** |
+| Import modpack | Filter panel | Button **below Game Version**, Modpack page only |
+| Download Hub header and tabs | Tall | **Shorter** |
+| Result cards | Padded on the right | **Wider**, reach the right edge |
+| Project page (Mod, Modpack, etc.) | Left and right panels at different heights | **Same height and style** |
+| CI build | Debug APK | **Release APK** |
 
 ## Features
 
-- Desktop-inspired Jetpack Compose interface with customizable themes, wallpapers, holiday visuals, lobby music, and click sound packs
-- Collapsible PC sidebar in landscape mode that showcases an interactive 3D skin stage on the home screen
-- Full Java Edition support (1.7 through 1.21+) plus integrated Minecraft Cubiq Edition (Horizon Rust)
-- Touch controls editor, Bedrock/Pocket controls, ZL1 and ZL2 menus, custom mouse cursor packs, hardware gamepads, and keyboard/mouse remapping
-- Mod loaders built in: Fabric, Forge, NeoForge, and Quilt with direct Modrinth and CurseForge downloads
-- Multiple graphics renderers including Krypton Wrapper, Kopper Zink, GL4ES, LTW, and MobileGlues
-- Accounts for Microsoft, Ely.by, Offline profiles, and Cubiq ID with Friends, Unique ID lookup, Parties, and Terracotta P2P LAN
-- Vertical Wardrobe with Cubiq Store skins, 3D animated capes, and 3D hats, wings, outfits, and companion pets
-- Built-in screen recorder and screenshot tool saving to `Movies/Cubiq` and `Pictures/Cubiq` with internal audio support
-- In-app updater that downloads and installs new releases directly inside the launcher
-
----
+- Compose launcher for **Minecraft: Java Edition** with a PC-launcher look
+- Fabric, Forge, NeoForge, Quilt, with Modrinth and CurseForge downloads
+- Renderers: Krypton Wrapper, Kopper Zink, GL4ES, LTW, MobileGlues
+- Touch controls editor, gamepad and keyboard/mouse remapping
+- Microsoft, Ely.by, Offline and Cubiq ID accounts, plus Terracotta P2P LAN
+- Skins, capes and 3D wardrobe, screen recorder, in-app updater
 
 ## Requirements
 
-- Android 8.0 (API 26) or newer
-- 3 GB RAM minimum (6 GB+ recommended for mods and shaders)
-- 2 GB+ free storage
+Android 8.0+, 3 GB RAM minimum (6 GB+ for mods and shaders), 2 GB free storage.
 
----
+## Build
 
-## Quick Start
-
-- Download the APK for your device from [Releases](https://github.com/VivxKumar07/Cubiq-Launcher/releases/latest)
-- Install the APK and grant unknown-app installation if prompted
-- Add a Microsoft, Ely.by, Offline, or Cubiq account from the profile menu
-- Pick or create an installation, then tap PLAY
-
----
-
-## Building from Source
-
-Requires JDK 17 or 21 and Android SDK (API 34+).
+Needs JDK 17 or 21 and Android SDK (API 34+).
 
 ```bash
-git clone --recursive https://github.com/VivxKumar07/Cubiq-Launcher.git
-cd Cubiq-Launcher
-./gradlew :CubiqLauncher:assembleDebug
+git clone --recursive https://github.com/SukiQris/Cubiq-Launcher-Plus.git
+cd Cubiq-Launcher-Plus
+./gradlew :CubiqLauncher:assembleRelease
 ```
 
-Built APKs are written to `CubiqLauncher/build/outputs/apk/debug/`.
-
----
+APKs land in `CubiqLauncher/build/outputs/apk/release/`. Without signing secrets the release build uses the debug key. GitHub Actions **Build CI** produces the same APKs under Artifacts (use `arm64` for most phones).
 
 ## Fork Terms (GPLv3 Section 7)
 
-Cubiq Launcher is an unofficial modified fork of [ZalithLauncher 2](https://github.com/MovTery/ZalithLauncher2) by MovTery and [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). Any distributed fork or derivative build must keep original copyright notices, disclose that it is an unofficial modified version, use a distinct name and version, and stay licensed under GNU GPLv3.
-
----
+Unofficial modified fork of [Cubiq Launcher](https://github.com/VivxKumar07/Cubiq-Launcher), which is itself a fork of [ZalithLauncher 2](https://github.com/MovTery/ZalithLauncher2) and [PojavLauncher](https://github.com/PojavLauncherTeam/PojavLauncher). Keep the original copyright notices, say that it is an unofficial modified version, use a distinct name, and stay under GNU GPLv3.
 
 ## Credits
 
-- Cubiq Launcher Plus (SukiQris) - GPL-3.0
-- ZalithLauncher 2 (MovTery and contributors) - GPL-3.0
-- PojavLauncher (PojavLauncherTeam) - GPL-3.0
+- Cubiq Launcher Plus: SukiQris
+- Cubiq Launcher: VivxKumar07
+- ZalithLauncher 2: MovTery and contributors
+- PojavLauncher: PojavLauncherTeam
+- Icons: [Lucide](https://lucide.dev) (ISC)
 - LWJGL 3, GL4ES, Mesa/Zink, Terracotta, authlib-injector, Horizon Engine
 
-Minecraft is a trademark of Mojang Synergies AB and Microsoft Corporation. Cubiq Launcher is an independent community project and is not affiliated with Mojang or Microsoft.
+Minecraft is a trademark of Mojang Synergies AB and Microsoft Corporation. This is an independent community project, not affiliated with Mojang or Microsoft.

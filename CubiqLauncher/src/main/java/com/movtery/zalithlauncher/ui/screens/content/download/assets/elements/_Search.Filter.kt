@@ -36,11 +36,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
@@ -67,22 +68,22 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.movtery.layer_controller.utils.animateShapeAsState
 import com.movtery.zalithlauncher.R
 import com.movtery.zalithlauncher.game.download.assets.platform.Platform
 import com.movtery.zalithlauncher.game.download.assets.platform.PlatformDisplayLabel
 import com.movtery.zalithlauncher.game.download.assets.platform.PlatformFilterCode
 import com.movtery.zalithlauncher.game.download.assets.platform.PlatformSortField
 import com.movtery.zalithlauncher.game.download.assets.utils.ModTranslations
+import com.movtery.zalithlauncher.game.versioninfo.popularVersions
 import com.movtery.zalithlauncher.setting.AllSettings
 import com.movtery.zalithlauncher.ui.components.LittleTextLabel
-import com.movtery.zalithlauncher.ui.components.OwnOutlinedTextField
 import com.movtery.zalithlauncher.ui.screens.content.elements.backgroundGlass
 import com.movtery.zalithlauncher.ui.theme.cardColor
 import com.movtery.zalithlauncher.ui.theme.onCardColor
@@ -92,9 +93,6 @@ import com.movtery.zalithlauncher.utils.animation.getAnimateTween
  * 搜索资源过滤器UI
  * @param enablePlatform 是否允许更改目标平台
  * @param searchPlatform 目标平台
- * @param searchName 搜索名称
- * @param searchedMcMods 搜索得到的 MCMOD 项目
- * @param searchedVersions 搜索得到的Minecraft版本号
  * @param gameVersion 游戏版本
  * @param sortField 排序方式
  * @param allCategories 可用资源类别列表
@@ -113,11 +111,7 @@ fun SearchFilter(
     enablePlatform: Boolean = true,
     searchPlatform: Platform,
     onPlatformChange: (Platform) -> Unit = {},
-    searchName: String,
-    onSearchNameChange: (String) -> Unit = {},
     onSearch: () -> Unit,
-    searchedMcMods: List<ModTranslations.McMod>,
-    searchedVersions: List<String>,
     gameVersion: String,
     onGameVersionChange: (String) -> Unit = {},
     sortField: PlatformSortField,
@@ -137,53 +131,21 @@ fun SearchFilter(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            SuggestionsText(
-                value = searchName,
-                onValueChange = onSearchNameChange,
-                label = stringResource(R.string.download_assets_filter_search_name),
-                onSearch = onSearch,
-                suggestions = searchedMcMods,
-                suggestionLabel = { item ->
-                    Text(
-                        item.name,
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                    //英文名/次要名称
-                    if (item.subname.isNotBlank()) {
-                        Text(
-                            modifier = Modifier.alpha(0.7f),
-                            text = item.subname,
-                            style = MaterialTheme.typography.labelSmall
-                        )
+            val versionItems = remember(gameVersion) { (popularVersions + gameVersion).filter { it.isNotEmpty() }.distinct() }
+            FilterListLayout(
+                modifier = Modifier.fillMaxWidth(),
+                items = versionItems,
+                selectionMode = FilterSelectionMode.Single,
+                selectedItems = listOfNotNull(gameVersion.takeIf { it.isNotEmpty() }),
+                onSelectionChange = { new ->
+                    val value = new.firstOrNull().orEmpty()
+                    if (value != gameVersion) {
+                        onGameVersionChange(value)
+                        onSearch()
                     }
                 },
-                onSuggestionClick = { item ->
-                    onSearchNameChange(
-                        item.subname.ifEmpty { item.abbr }
-                    )
-                    onSearch()
-                    onSearch()
-                }
-            )
-        }
-
-        item {
-            SuggestionsText(
-                value = gameVersion,
-                onValueChange = onGameVersionChange,
-                label = stringResource(R.string.download_assets_filter_game_version),
-                onSearch = onSearch,
-                suggestions = searchedVersions,
-                suggestionLabel = { item ->
-                    Text(
-                        text = item,
-                        style = MaterialTheme.typography.labelMedium
-                    )
-                },
-                onSuggestionClick = { item ->
-                    onGameVersionChange(item)
-                    onSearch()
-                }
+                getItemLabel = { it },
+                title = stringResource(R.string.download_assets_filter_game_version)
             )
         }
 
@@ -271,76 +233,83 @@ enum class FilterSelectionMode {
     Multiple
 }
 
+/**
+ * 搜索名称栏，外观和尺寸与页码控制器保持一致
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun <E> SuggestionsText(
+fun SearchNameBar(
     value: String,
     onValueChange: (String) -> Unit,
-    label: String,
     onSearch: () -> Unit,
-    suggestions: List<E>,
-    suggestionLabel: @Composable FlowRowScope.(E) -> Unit,
-    onSuggestionClick: (E) -> Unit,
+    suggestions: List<ModTranslations.McMod>,
+    onSuggestionClick: (ModTranslations.McMod) -> Unit,
     modifier: Modifier = Modifier,
+    shape: Shape = MaterialTheme.shapes.large,
+    influencedByBackground: Boolean = true,
+    color: Color = cardColor(influencedByBackground),
+    contentColor: Color = onCardColor(),
+    blur: Int = AllSettings.backgroundBlur.state,
 ) {
     val focusManager = LocalFocusManager.current
     val interactionSource = remember { MutableInteractionSource() }
     val isFocused = interactionSource.collectIsFocusedAsState().value
     val showSuggestions = isFocused && suggestions.isNotEmpty()
+    val textStyle = MaterialTheme.typography.labelLarge
+
     ExposedDropdownMenuBox(
+        modifier = modifier,
         expanded = showSuggestions,
-        onExpandedChange = {
-            focusManager.clearFocus(false)
-        }
+        onExpandedChange = { focusManager.clearFocus(false) }
     ) {
-        val fieldShape by animateShapeAsState(
-            if (showSuggestions) RoundedCornerShape(
-                topStart = 16.0.dp, topEnd = 16.0.dp,
-                bottomStart = 0.dp, bottomEnd = 0.dp
-            )
-            else RoundedCornerShape(16.0.dp)
-        )
-        OwnOutlinedTextField(
-            modifier = modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
-            value = value,
-            onValueChange = onValueChange,
-            shape = fieldShape,
-            label = {
-                Text(text = label)
-            },
-            trailingIcon = {
-                IconButton(
-                    onClick = onSearch
-                ) {
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            shape = shape,
+            color = color,
+            contentColor = contentColor
+        ) {
+            Row(
+                modifier = Modifier
+                    .backgroundGlass(blur, color, influencedByBackground)
+                    .padding(start = 16.dp, end = 4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                BasicTextField(
+                    modifier = Modifier
+                        .weight(1f)
+                        .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryEditable),
+                    value = value,
+                    onValueChange = onValueChange,
+                    singleLine = true,
+                    textStyle = textStyle.copy(color = contentColor),
+                    cursorBrush = SolidColor(contentColor),
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+                    interactionSource = interactionSource,
+                    decorationBox = { inner ->
+                        if (value.isEmpty()) {
+                            Text(
+                                modifier = Modifier.alpha(0.6f),
+                                text = stringResource(R.string.download_assets_filter_search_name),
+                                style = textStyle
+                            )
+                        }
+                        inner()
+                    }
+                )
+                IconButton(onClick = onSearch) {
                     Icon(
                         painter = painterResource(R.drawable.ic_search),
                         contentDescription = stringResource(R.string.generic_search)
                     )
                 }
-            },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                imeAction = ImeAction.Search
-            ),
-            keyboardActions = KeyboardActions(
-                onSearch = {
-                    onSearch()
-                }
-            ),
-            interactionSource = interactionSource
-        )
+            }
+        }
 
         ExposedDropdownMenu(
             expanded = showSuggestions,
-            onDismissRequest = {
-                focusManager.clearFocus(false)
-            },
-            shape = RoundedCornerShape(
-                topStart = 0.dp, topEnd = 0.dp,
-                bottomStart = 16.0.dp, bottomEnd = 16.0.dp,
-            )
+            onDismissRequest = { focusManager.clearFocus(false) },
+            shape = MaterialTheme.shapes.large
         ) {
             suggestions.forEach { item ->
                 DropdownMenuItem(
@@ -350,7 +319,18 @@ private fun <E> SuggestionsText(
                             horizontalArrangement = Arrangement.spacedBy(4.dp),
                             verticalArrangement = Arrangement.Center
                         ) {
-                            suggestionLabel(item)
+                            Text(
+                                item.name,
+                                style = MaterialTheme.typography.labelMedium
+                            )
+                            //英文名/次要名称
+                            if (item.subname.isNotBlank()) {
+                                Text(
+                                    modifier = Modifier.alpha(0.7f),
+                                    text = item.subname,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
                         }
                     },
                     onClick = {

@@ -108,6 +108,7 @@ import com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.As
 import com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.ResultListLayout
 import com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.SearchAssetsState
 import com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.SearchFilter
+import com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.SearchNameBar
 import com.movtery.zalithlauncher.utils.animation.swapAnimateDpAsState
 import com.movtery.zalithlauncher.utils.logging.Logger
 import kotlinx.coroutines.CancellationException
@@ -603,7 +604,7 @@ fun SearchAssetsScreen(
                                             modifier = Modifier.fillMaxWidth(),
                                             horizontalArrangement = Arrangement.spacedBy(6.dp)
                                         ) {
-                                            listOf("1.21.4", "1.20.1", "1.19.2", "1.16.5").forEach { v ->
+                                            listOf("26.4", "26.3", "1.21.4", "1.20.1", "1.19.2", "1.16.5").forEach { v ->
                                                 Box(
                                                     modifier = Modifier
                                                         .clip(RoundedCornerShape(2.dp))
@@ -800,7 +801,7 @@ fun SearchAssetsScreen(
             ) {
                 ResultListLayout(
                     modifier = Modifier
-                        .weight(7f)
+                        .weight(7.5f)
                         .fillMaxHeight(),
                     classes = platformClasses,
                     searchState = viewModel.searchResult,
@@ -809,6 +810,19 @@ fun SearchAssetsScreen(
                     },
                     swapToDownload = swapToDownload,
                     installedInfo = installedInfo,
+                    searchBar = { barModifier ->
+                        SearchNameBar(
+                            modifier = barModifier,
+                            value = viewModel.searchFilter.searchName,
+                            onValueChange = { viewModel.updateNameFilter(it) },
+                            onSearch = { viewModel.resetSearch() },
+                            suggestions = searchedMcMods,
+                            onSuggestionClick = { item ->
+                                viewModel.updateNameFilter(item.subname.ifEmpty { item.abbr })
+                                viewModel.resetSearch()
+                            }
+                        )
+                    },
                     onPreviousPage = { pageNumber ->
                         previousPage(
                             pageNumber = pageNumber,
@@ -858,7 +872,7 @@ fun SearchAssetsScreen(
 
                 SearchFilter(
                     modifier = Modifier
-                        .weight(3f)
+                        .weight(2.5f)
                         .fillMaxHeight()
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                     enablePlatform = true,
@@ -869,11 +883,7 @@ fun SearchAssetsScreen(
                             viewModel.researchWithFilter(PlatformSearchFilter())
                         }
                     },
-                    searchName = viewModel.searchFilter.searchName,
-                    onSearchNameChange = { viewModel.updateNameFilter(it) },
                     onSearch = { viewModel.resetSearch() },
-                    searchedMcMods = searchedMcMods,
-                    searchedVersions = searchedVersions,
                     gameVersion = viewModel.searchFilter.gameVersion,
                     onGameVersionChange = { viewModel.updateVersionFilter(it) },
                     sortField = viewModel.searchFilter.sortField,

@@ -534,10 +534,34 @@ fun DownloadAssetsScreen(
 }
 
 /**
- * 所有版本列表
+ * 所有版本列表，外框与 [ProjectInfo] 保持相同的高度和样式
  */
 @Composable
 private fun Versions(
+    modifier: Modifier = Modifier,
+    viewModel: DownloadScreenViewModel,
+    installedChecker: ((PlatformVersion) -> InstalledMod?)? = null,
+    onReload: () -> Unit = {},
+    onItemClicked: (PlatformVersion) -> Unit = {}
+) {
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(4.dp),
+        color = Color(0xFF1E1E20),
+        border = BorderStroke(1.dp, Color(0xFF383838))
+    ) {
+        VersionsContent(
+            modifier = Modifier.fillMaxSize(),
+            viewModel = viewModel,
+            installedChecker = installedChecker,
+            onReload = onReload,
+            onItemClicked = onItemClicked
+        )
+    }
+}
+
+@Composable
+private fun VersionsContent(
     modifier: Modifier = Modifier,
     viewModel: DownloadScreenViewModel,
     installedChecker: ((PlatformVersion) -> InstalledMod?)? = null,

@@ -172,7 +172,7 @@ fun DownloadScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(androidx.compose.ui.graphics.Color(0xFF1E1E20))
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = 10.dp, vertical = 3.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -202,7 +202,7 @@ fun DownloadScreen(
                     fontSize = 12.sp,
                     modifier = Modifier
                         .width(76.dp)
-                        .height(32.dp)
+                        .height(26.dp)
                 )
 
                 Text(
@@ -274,7 +274,7 @@ private fun HorizontalTabMenu(
         modifier = Modifier
             .fillMaxWidth()
             .background(androidx.compose.ui.graphics.Color(0xFF18181A))
-            .padding(horizontal = 8.dp, vertical = 6.dp),
+            .padding(horizontal = 8.dp, vertical = 3.dp),
         horizontalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         items(downloadsList) { item ->
@@ -344,7 +344,7 @@ private fun HorizontalTabMenu(
                             backStack.navigateOnce(item.key)
                         }
                     )
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
+                    .padding(horizontal = 12.dp, vertical = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(

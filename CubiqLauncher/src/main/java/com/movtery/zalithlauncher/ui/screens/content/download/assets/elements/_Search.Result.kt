@@ -128,7 +128,8 @@ fun ResultListLayout(
     onNextPage: (pageNumber: Int, isLastPage: Boolean) -> Unit,
     onNavigatePage: (Int) -> Unit,
     swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
-    installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null
+    installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
+    searchBar: (@Composable (Modifier) -> Unit)? = null
 ) {
     when (searchState) {
         is SearchAssetsState.Searching -> {
@@ -162,7 +163,7 @@ fun ResultListLayout(
                 ResultList(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
-                    contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 60.dp, bottom = 6.dp),
+                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 60.dp, bottom = 6.dp),
                     classes = classes,
                     data = page.data,
                     swapToDownload = swapToDownload,
@@ -177,8 +178,9 @@ fun ResultListLayout(
                 Row(
                     modifier = Modifier
                         .height(controllerHeight)
+                        .then(if (searchBar != null) Modifier.fillMaxWidth() else Modifier)
                         .align(Alignment.TopEnd)
-                        .padding(top = 12.dp, end = 6.dp)
+                        .padding(top = 12.dp, start = 12.dp, end = 6.dp)
                         .alpha(animatedAlpha)
                         .graphicsLayer {
                             scaleX = animatedScale
@@ -186,6 +188,12 @@ fun ResultListLayout(
                             transformOrigin = TransformOrigin(1f, 0f)
                         }
                 ) {
+                    searchBar?.invoke(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .padding(end = 6.dp)
+                    )
                     PageController(
                         modifier = Modifier.padding(end = 6.dp),
                         page = page,

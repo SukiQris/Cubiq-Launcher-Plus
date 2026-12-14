@@ -70,7 +70,7 @@ Unofficial modified fork of [Cubiq Launcher](https://github.com/VivxKumar07/Cubi
 - Cubiq Launcher: VivxKumar07
 - ZalithLauncher 2: MovTery and contributors
 - PojavLauncher: PojavLauncherTeam
-- Icons: [Tabler Icons](https://lucide.dev) (ISC)
+- Icons: [Tabler Icons](https://tabler.io/icons) (MIT)
 - LWJGL 3, GL4ES, Mesa/Zink, Terracotta, authlib-injector, Horizon Engine
 
 Minecraft is a trademark of Mojang Synergies AB and Microsoft Corporation. This is an independent community project, not affiliated with Mojang or Microsoft.

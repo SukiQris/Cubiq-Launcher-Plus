@@ -30,6 +30,8 @@
 | Tab headers (Settings, Versions, Multiplayer, Home) | Mixed styles | **Same flat tab row** everywhere |
 | Screen orientation | Portrait or landscape | **Landscape only** |
 | Search loading | Spinner | **Skeleton cards**, cached results and next page prefetch |
+| Context menus | Plain dropdown | **Grouped menus with icons**, same style for text cut/copy/paste |
+| Installations header | Mixed row | **Search, Sort by, Versions** columns like the Minecraft Launcher |
 | Button corners | Mixed radii | **One 4dp radius** |
 | In-game chat (T) | Keyboard covers the chat box | **Game view lifts above the keyboard**, chat only |
 | Typing and deleting in chat | Text could turn random when deleting | **Fixed** |

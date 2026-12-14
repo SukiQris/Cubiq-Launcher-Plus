@@ -22,6 +22,8 @@ import android.widget.Toast
 
 import androidx.compose.foundation.BorderStroke
 
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.Image
 
 import androidx.compose.foundation.background
@@ -198,6 +200,7 @@ fun MinecraftInstallationsScreen(
     var filterSnapshots by remember { mutableStateOf(true) }
 
     var filterModded by remember { mutableStateOf(true) }
+    var sortMode by remember { mutableStateOf("Latest") }
 
 
 
@@ -287,318 +290,155 @@ fun MinecraftInstallationsScreen(
                 }
 
                 item {
-                    // Header Action Bar: Stone 3D New Installation Button | Search
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
-                    ) {
-
-                // Compact Rectangular "+ New..." Button (Exact 1:1 replica of Image 1)
-
-                Box(
-
-                    modifier = Modifier
-
-                        .height(38.dp)
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF222428))
-
-                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(4.dp))
-
-                        .clickable {
-
-                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-
-                            showNewInstallationDialog = true
-
-                        }
-
-                        .padding(horizontal = 14.dp),
-
-                    contentAlignment = Alignment.Center
-
-                ) {
-
-                    Row(
-
-                        verticalAlignment = Alignment.CenterVertically,
-
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-
-                    ) {
-
-                        Text(
-
-                            text = "+",
-
-                            color = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent,
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontWeight = FontWeight.Bold,
-
-                            fontSize = 14.sp
-
-                        )
-
-                        Text(
-
-                            text = "New...",
-
-                            color = Color(0xFFE2E2E2),
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontWeight = FontWeight.Bold,
-
-                            fontSize = 12.sp
-
-                        )
-
-                    }
-
-                }
-
-
-
-                Spacer(modifier = Modifier.width(6.dp))
-
-
-
-                // Direct "+ Modpack" Profile Button
-
-                Box(
-
-                    modifier = Modifier
-
-                        .height(38.dp)
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF222428))
-
-                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(4.dp))
-
-                        .clickable {
-
-                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-
-                            backStackViewModel.navigateToDownload(backStackViewModel.downloadModPackScreen)
-
-                        }
-
-                        .padding(horizontal = 12.dp),
-
-                    contentAlignment = Alignment.Center
-
-                ) {
-
-                    Row(
-
-                        verticalAlignment = Alignment.CenterVertically,
-
-                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-
-                    ) {
-
-                        Text(
-
-                            text = "+",
-
-                            color = Color(0xFF38BDF8),
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontWeight = FontWeight.Bold,
-
-                            fontSize = 14.sp
-
-                        )
-
-                        Text(
-
-                            text = "Modpack",
-
-                            color = Color(0xFFE2E2E2),
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontWeight = FontWeight.Bold,
-
-                            fontSize = 12.sp
-
-                        )
-
-                    }
-
-                }
-
-
-
-                // Unclipped, Pixel-Aligned Search Bar
-
-                Box(
-
-                    modifier = Modifier
-
-                        .weight(1f)
-
-                        .padding(start = 10.dp)
-
-                        .height(38.dp)
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF1E1E20))
-
-                        .border(
-
-                            BorderStroke(
-
-                                1.dp,
-
-                                if (searchQuery.isNotEmpty()) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)
-
-                            ),
-
-                            RoundedCornerShape(4.dp)
-
-                        )
-
-                        .padding(horizontal = 10.dp),
-
-                    contentAlignment = Alignment.CenterStart
-
-                ) {
-
-                    Row(
-
-                        modifier = Modifier.fillMaxWidth(),
-
-                        verticalAlignment = Alignment.CenterVertically
-
-                    ) {
-
-                        BasicTextField(
-
-                            value = searchQuery,
-
-                            onValueChange = { searchQuery = it },
-
-                            modifier = Modifier.weight(1f),
-
-                            singleLine = true,
-
-                            textStyle = TextStyle(
-
-                                color = Color.White,
-
-                                fontFamily = MinecraftFontFamily,
-
-                                fontSize = 12.sp
-
-                            ),
-
-                            cursorBrush = SolidColor(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent),
-
-                            decorationBox = { innerTextField ->
-
-                                if (searchQuery.isEmpty()) {
-
-                                    Text(
-
-                                        text = "Search installations...",
-
-                                        color = Color(0xFF777777),
-
-                                        fontFamily = MinecraftFontFamily,
-
-                                        fontSize = 12.sp
-
+                    val mcGreen = Color(0xFF0B8A3F)
+                    val labelStyle = TextStyle(color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 10.sp)
+                    val searchInteraction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                    val searchFocused = searchInteraction.collectIsFocusedAsState().value
+                    var showSortMenu by remember { mutableStateOf(false) }
+                    Column(modifier = Modifier.fillMaxWidth().padding(top = 6.dp)) {
+                        // SEARCH | SORT BY | VERSIONS
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.Bottom,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp)
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text("SEARCH", style = labelStyle)
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(36.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(Color(0xFF121212))
+                                        .border(
+                                            BorderStroke(if (searchFocused) 2.dp else 1.dp, if (searchFocused) mcGreen else Color(0xFF3C3C3C)),
+                                            RoundedCornerShape(4.dp)
+                                        )
+                                        .padding(horizontal = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Icon(
+                                        painter = painterResource(R.drawable.ic_search),
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier.size(16.dp)
                                     )
-
+                                    BasicTextField(
+                                        value = searchQuery,
+                                        onValueChange = { searchQuery = it },
+                                        modifier = Modifier.weight(1f),
+                                        singleLine = true,
+                                        interactionSource = searchInteraction,
+                                        textStyle = TextStyle(color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp),
+                                        cursorBrush = SolidColor(Color.White),
+                                        decorationBox = { innerTextField ->
+                                            if (searchQuery.isEmpty()) {
+                                                Text(
+                                                    text = "Installation name",
+                                                    color = Color(0xFF777777),
+                                                    fontFamily = MinecraftFontFamily,
+                                                    fontSize = 12.sp
+                                                )
+                                            }
+                                            innerTextField()
+                                        }
+                                    )
+                                    if (searchQuery.isNotEmpty()) {
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_close),
+                                            contentDescription = "Clear",
+                                            tint = Color(0xFFAAAAAA),
+                                            modifier = Modifier.size(14.dp).clickable { searchQuery = "" }
+                                        )
+                                    }
                                 }
-
-                                innerTextField()
-
                             }
-
-                        )
-
-
-
-                        if (searchQuery.isNotEmpty()) {
-
-                            Text(
-
-                                text = "✕",
-
-                                color = Color(0xFF888888),
-
-                                fontSize = 12.sp,
-
-                                modifier = Modifier
-
-                                    .clickable { searchQuery = "" }
-
-                                    .padding(start = 6.dp)
-
-                            )
-
+                            Box(modifier = Modifier.width(1.dp).height(36.dp).background(Color(0xFF3A3A3A)))
+                            Column(modifier = Modifier.width(150.dp)) {
+                                Text("SORT BY", style = labelStyle)
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Box {
+                                    Row(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(36.dp)
+                                            .clickable { showSortMenu = true }
+                                            .padding(horizontal = 4.dp),
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.SpaceBetween
+                                    ) {
+                                        Text(sortMode, color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp)
+                                        Icon(
+                                            painter = painterResource(R.drawable.ic_keyboard_arrow_down),
+                                            contentDescription = null,
+                                            tint = Color.White,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
+                                    com.movtery.zalithlauncher.ui.components.McMenu(
+                                        expanded = showSortMenu,
+                                        onDismiss = { showSortMenu = false }
+                                    ) {
+                                        listOf("Latest", "Name (A-Z)", "Name (Z-A)").forEach { option ->
+                                            com.movtery.zalithlauncher.ui.components.McMenuItem(
+                                                text = option,
+                                                iconRes = if (option == sortMode) R.drawable.ic_check else R.drawable.ic_sort
+                                            ) {
+                                                sortMode = option
+                                                showSortMenu = false
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                            Box(modifier = Modifier.width(1.dp).height(36.dp).background(Color(0xFF3A3A3A)))
+                            Column {
+                                Text("VERSIONS", style = labelStyle)
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Row(
+                                    modifier = Modifier.height(36.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                                ) {
+                                    InstallationFilterCheckbox(label = "Releases", checked = filterReleases, onCheckedChange = { filterReleases = it })
+                                    InstallationFilterCheckbox(label = "Snapshots", checked = filterSnapshots, onCheckedChange = { filterSnapshots = it })
+                                    InstallationFilterCheckbox(label = "Modded", checked = filterModded, onCheckedChange = { filterModded = it })
+                                }
+                            }
                         }
-
+                        Spacer(modifier = Modifier.height(10.dp))
+                        // New installation / Modpack: thin outlined buttons
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            listOf("New installation", "Modpack").forEachIndexed { index, label ->
+                                Box(
+                                    modifier = Modifier
+                                        .height(34.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .border(BorderStroke(1.dp, Color(0xFF8A8A8A)), RoundedCornerShape(4.dp))
+                                        .clickable {
+                                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
+                                            if (index == 0) showNewInstallationDialog = true
+                                            else backStackViewModel.navigateToDownload(backStackViewModel.downloadModPackScreen)
+                                        }
+                                        .padding(horizontal = 16.dp),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Text(label, color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                }
+                            }
+                        }
+                        Spacer(modifier = Modifier.height(10.dp))
+                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF3A3A3A)))
+                        Spacer(modifier = Modifier.height(4.dp))
                     }
                 }
-            }
-        }
-
-            item {
-                // Filters Row: Checkboxes for Releases, Snapshots, Modded
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 4.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "VERSIONS:",
-                        color = Color(0xFF888888),
-                        fontFamily = MinecraftFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    InstallationFilterCheckbox(
-                        label = "Releases",
-                        checked = filterReleases,
-                        onCheckedChange = { filterReleases = it }
-                    )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    InstallationFilterCheckbox(
-                        label = "Snapshots",
-                        checked = filterSnapshots,
-                        onCheckedChange = { filterSnapshots = it }
-                    )
-
-                    Spacer(modifier = Modifier.width(8.dp))
-
-                    InstallationFilterCheckbox(
-                        label = "Modded",
-                        checked = filterModded,
-                        onCheckedChange = { filterModded = it }
-                    )
-                }
-            }
-
-            val filtered = allVersions.filter { ver ->
+            val filtered = (when (sortMode) {
+                "Name (A-Z)" -> allVersions.sortedBy { it.getVersionName().lowercase() }
+                "Name (Z-A)" -> allVersions.sortedByDescending { it.getVersionName().lowercase() }
+                else -> allVersions
+            }).filter { ver ->
                 val name = ver.getVersionName()
                 val isModded = ver.getVersionInfo()?.loaderInfo?.loader?.isLoader == true
                 val isSnapshot = name.contains("snapshot", ignoreCase = true) || name.contains("w", ignoreCase = true)
@@ -657,7 +497,7 @@ fun MinecraftInstallationsScreen(
 
                                 Text(
 
-                                    text = "Click '+ New...' above to download and install any version of Minecraft!",
+                                    text = "Click 'New installation' above to download and install any version of Minecraft!",
 
                                     color = Color(0xFFAAAAAA),
 
@@ -1073,7 +913,7 @@ private fun InstallationCardItem(
 
             )
 
-            .clickable(onClick = onSelectClick)
+            .combinedClickable(onClick = onSelectClick, onLongClick = { showMenu = true })
 
             .padding(horizontal = 12.dp, vertical = 10.dp),
 
@@ -1293,15 +1133,43 @@ private fun InstallationCardItem(
 
 
 
-            DropdownMenu(
-
+            com.movtery.zalithlauncher.ui.components.McMenu(
                 expanded = showMenu,
-
-                onDismissRequest = { showMenu = false },
-
-                modifier = Modifier.background(Color(0xFF1E1E20))
-
+                onDismiss = { showMenu = false }
             ) {
+                com.movtery.zalithlauncher.ui.components.McMenuHeader("Tools")
+                com.movtery.zalithlauncher.ui.components.McMenuItem("Play installation", R.drawable.ic_play_arrow_filled) {
+                    showMenu = false
+                    onPlayClick()
+                }
+                com.movtery.zalithlauncher.ui.components.McMenuItem("Select as active", R.drawable.ic_check) {
+                    showMenu = false
+                    onSelectClick()
+                }
+                com.movtery.zalithlauncher.ui.components.McMenuItem("Manage installation", R.drawable.ic_settings_filled) {
+                    showMenu = false
+                    onManageClick()
+                }
+                com.movtery.zalithlauncher.ui.components.McMenuSubmenu("Customize...", R.drawable.ic_folder_filled) {
+                    com.movtery.zalithlauncher.ui.components.McMenuItem("Change icon", R.drawable.ic_image_outlined, indent = true) {
+                        showMenu = false
+                        onChangeIconClick()
+                    }
+                    com.movtery.zalithlauncher.ui.components.McMenuItem("Toggle / manage mods", R.drawable.ic_extension_outlined, indent = true) {
+                        showMenu = false
+                        onToggleModsClick()
+                    }
+                    com.movtery.zalithlauncher.ui.components.McMenuItem("Add shortcut to home screen", R.drawable.ic_add_box_outlined, indent = true) {
+                        showMenu = false
+                        com.movtery.zalithlauncher.utils.ShortcutHelper.createGameShortcut(context, name, false)
+                    }
+                }
+                com.movtery.zalithlauncher.ui.components.McMenuHeader("Danger")
+                com.movtery.zalithlauncher.ui.components.McMenuItem("Delete installation", R.drawable.ic_delete_outlined, danger = true) {
+                    showMenu = false
+                    onDeleteClick()
+                }
+            } {
 
                 DropdownMenuItem(
 

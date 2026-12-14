@@ -701,7 +701,7 @@ fun ZalithLauncherTheme(
             motionScheme = MotionScheme.expressive(),
             typography = AppTypography,
             shapes = CubiqShapes,
-            content = content
+            content = { com.movtery.zalithlauncher.ui.components.ProvideMcTextToolbar(content) }
         )
     }
 }

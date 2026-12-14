@@ -33,6 +33,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import com.movtery.zalithlauncher.ui.components.ShimmerBox
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -134,11 +136,60 @@ fun ResultListLayout(
 ) {
     when (searchState) {
         is SearchAssetsState.Searching -> {
-            Box(
-                modifier.padding(all = 12.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                com.movtery.zalithlauncher.ui.components.MinecraftLoadingBlock("SEARCHING...")
+            //骨架屏：与搜索结果完全相同的布局，加载完成后不会跳动
+            Column(modifier = modifier) {
+                Row(
+                    modifier = Modifier
+                        .then(if (searchBar != null) Modifier.fillMaxWidth() else Modifier.align(Alignment.End))
+                        .height(controllerHeight + 12.dp)
+                        .padding(top = 12.dp, start = 12.dp, end = 6.dp)
+                ) {
+                    searchBar?.invoke(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .padding(end = 6.dp)
+                    )
+                    Surface(
+                        modifier = (if (searchBar != null) Modifier.weight(1f).fillMaxHeight() else Modifier.width(220.dp).fillMaxHeight())
+                            .padding(end = 6.dp),
+                        shape = MaterialTheme.shapes.large,
+                        color = cardColor(true)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            ShimmerBox(
+                                modifier = Modifier.width(64.dp).height(12.dp),
+                                color = SKELETON_COLOR,
+                                shape = RoundedCornerShape(4.dp)
+                            )
+                            Spacer(modifier = Modifier.weight(1f))
+                            ShimmerBox(
+                                modifier = Modifier.size(20.dp),
+                                color = SKELETON_COLOR,
+                                shape = RoundedCornerShape(4.dp)
+                            )
+                            Spacer(modifier = Modifier.width(20.dp))
+                            ShimmerBox(
+                                modifier = Modifier.size(20.dp),
+                                color = SKELETON_COLOR,
+                                shape = RoundedCornerShape(4.dp)
+                            )
+                        }
+                    }
+                }
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f)
+                        .padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 6.dp)
+                        .clipToBounds()
+                ) {
+                    repeat(8) { ResultSkeletonCard(Modifier.fillMaxWidth().padding(vertical = 6.dp)) }
+                }
             }
         }
         is SearchAssetsState.Success -> {
@@ -610,5 +661,42 @@ fun ProjectTitleHead(
         }
         //平台标签
         PlatformIdentifier(platform = platform)
+    }
+}
+private val SKELETON_COLOR = Color(0xFF3A3A3E)
+
+/** 搜索结果卡片的骨架，尺寸与 [ResultProjectLayout] 一致 */
+@Composable
+fun ResultSkeletonCard(modifier: Modifier = Modifier) {
+    val shape = RoundedCornerShape(4.dp)
+    Surface(
+        modifier = modifier,
+        shape = shape,
+        color = Color(0xFF1A1A1C),
+        border = BorderStroke(1.dp, Color(0xFF333333))
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(all = 8.dp)
+                .height(IntrinsicSize.Min),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            ShimmerBox(
+                modifier = Modifier.size(72.dp),
+                color = SKELETON_COLOR,
+                shape = shape
+            )
+            Column(
+                modifier = Modifier.weight(1f).height(72.dp),
+                verticalArrangement = Arrangement.SpaceBetween
+            ) {
+                ShimmerBox(modifier = Modifier.fillMaxWidth(0.4f).height(14.dp), color = SKELETON_COLOR, shape = shape)
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    ShimmerBox(modifier = Modifier.fillMaxWidth(0.9f).height(10.dp), color = SKELETON_COLOR, shape = shape)
+                    ShimmerBox(modifier = Modifier.fillMaxWidth(0.6f).height(10.dp), color = SKELETON_COLOR, shape = shape)
+                }
+                ShimmerBox(modifier = Modifier.fillMaxWidth(0.25f).height(10.dp), color = SKELETON_COLOR, shape = shape)
+            }
+        }
     }
 }

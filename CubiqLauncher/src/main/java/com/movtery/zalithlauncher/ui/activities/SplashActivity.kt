@@ -81,12 +81,7 @@ class SplashActivity : BaseAppCompatActivity() {
         splashScreen.setOnExitAnimationListener { provider -> provider.remove() }
         super.onCreate(savedInstanceState)
 
-        val savedOrientation = AllSettings.launcherOrientationLock.getValue()
-        if (savedOrientation == "portrait") {
-            requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        }
+        requestedOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 
         com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.init(this)
         com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.init(this)

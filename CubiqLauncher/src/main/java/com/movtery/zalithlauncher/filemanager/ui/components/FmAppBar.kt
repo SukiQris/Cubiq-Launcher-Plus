@@ -161,20 +161,6 @@ fun FmAppBar(
                     )
                 }
             }
-            val isLandscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-            IconButton(onClick = onToggleOrientation) {
-                if (isLandscape) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_fullscreen_exit),
-                        contentDescription = null
-                    )
-                } else {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_mobile_rotate_filled),
-                        contentDescription = null
-                    )
-                }
-            }
             IconButton(onClick = { menuExpanded = true }) {
                 Icon(
                     painter = painterResource(R.drawable.ic_more_vert),

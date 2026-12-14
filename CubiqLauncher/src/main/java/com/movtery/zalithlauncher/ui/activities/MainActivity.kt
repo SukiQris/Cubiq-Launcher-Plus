@@ -274,14 +274,7 @@ class MainActivity : BaseAppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
-        // Apply saved orientation lock, defaulting to landscape mode
-        val savedOrientation = AllSettings.launcherOrientationLock.getValue()
-        if (savedOrientation == "portrait") {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        }
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
 
         //处理外部导入
         val isImporting = handleImportIfNeeded(intent)

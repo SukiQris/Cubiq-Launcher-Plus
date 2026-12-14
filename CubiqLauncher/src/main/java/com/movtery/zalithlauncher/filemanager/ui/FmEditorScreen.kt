@@ -302,19 +302,6 @@ fun FmEditorScreen(
                 }
             },
             actions = {
-                IconButton(
-                    onClick = onToggleOrientation
-                ) {
-                    Icon(
-                        painter = if (isLandscape) {
-                            painterResource(R.drawable.ic_fullscreen_exit)
-                        } else {
-                            painterResource(R.drawable.ic_mobile_rotate_filled)
-                        },
-                        contentDescription = null
-                    )
-                }
-
                 EditorMoreMenu(
                     editor = editor,
                     writable = writable,

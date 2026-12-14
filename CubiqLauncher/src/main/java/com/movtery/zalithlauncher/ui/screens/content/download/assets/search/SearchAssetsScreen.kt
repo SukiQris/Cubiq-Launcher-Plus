@@ -145,6 +145,7 @@ private class SearchScreenViewModel(
     val searchedVersions = _searchedVersions.asStateFlow()
 
     var currentSearchJob: Job? = null
+    private var currentPrefetchJob: Job? = null
     var currentSearchMCMODSJob: Job? = null
     var currentSearchVersionJob: Job? = null
 
@@ -233,6 +234,21 @@ private class SearchScreenViewModel(
             }
 
             searchResult = SearchAssetsState.Success(page)
+
+            //后台预取下一页，点击下一页时可直接命中缓存
+            if (!page.isLastPage && pages.getOrNull(page.pageNumber) == null) {
+                val nextFilter = searchFilter.copy(index = searchFilter.index + searchFilter.limit)
+                currentPrefetchJob?.cancel()
+                currentPrefetchJob = viewModelScope.launch {
+                    searchAssets(
+                        searchPlatform = searchPlatform,
+                        searchFilter = nextFilter,
+                        platformClasses = platformClasses,
+                        onSuccess = {},
+                        onError = {}
+                    )
+                }
+            }
         }
     }
 

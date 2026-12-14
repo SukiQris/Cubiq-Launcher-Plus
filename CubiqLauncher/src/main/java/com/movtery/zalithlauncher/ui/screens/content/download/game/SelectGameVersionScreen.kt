@@ -232,11 +232,17 @@ fun SelectGameVersionScreen(
         ) {
             when (val state = viewModel.versionState) {
                 is VersionState.Loading -> {
-                    Box(
-                        Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
+                    Column(
+                        Modifier.fillMaxSize().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        com.movtery.zalithlauncher.ui.components.MinecraftLoadingBlock("FETCHING VERSIONS...")
+                        repeat(9) {
+                            com.movtery.zalithlauncher.ui.components.ShimmerBox(
+                                modifier = Modifier.fillMaxWidth().height(48.dp),
+                                color = androidx.compose.ui.graphics.Color(0xFF3A3A3E),
+                                shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
+                            )
+                        }
                     }
                 }
 

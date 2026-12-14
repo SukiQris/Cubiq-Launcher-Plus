@@ -136,6 +136,17 @@ fun mirroredModrinthSource(
     }
 }
 
+private data class SearchCacheKey(
+    val platform: Platform,
+    val filter: PlatformSearchFilter,
+    val classes: PlatformClasses
+)
+
+private const val SEARCH_CACHE_TTL_MS = 5 * 60 * 1000L
+private val searchCache = object : LinkedHashMap<SearchCacheKey, Pair<Long, PlatformSearchResult>>(32, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<SearchCacheKey, Pair<Long, PlatformSearchResult>>?) = size > 40
+}
+
 suspend fun searchAssets(
     searchPlatform: Platform,
     searchFilter: PlatformSearchFilter,
@@ -143,6 +154,12 @@ suspend fun searchAssets(
     onSuccess: suspend (PlatformSearchResult) -> Unit,
     onError: (SearchAssetsState.Error) -> Unit
 ) {
+    val cacheKey = SearchCacheKey(searchPlatform, searchFilter, platformClasses)
+    //短时间内重复的搜索（翻页、返回、预取）直接使用缓存，更快出结果
+    synchronized(searchCache) { searchCache[cacheKey] }
+        ?.takeIf { System.currentTimeMillis() - it.first < SEARCH_CACHE_TTL_MS }
+        ?.let { onSuccess(it.second); return }
+
     runCatching {
         val (containsChinese, englishKeywords) = searchFilter.searchName.localizedModSearchKeywords(platformClasses)
         //参考源代码：[HMCL Github](https://github.com/HMCL-dev/HMCL/blob/d295e60/HMCL/src/main/java/org/jackhuang/hmcl/game/LocalizedRemoteModRepository.java#L56-L68)
@@ -191,10 +208,10 @@ suspend fun searchAssets(
 
         val result = lastResult ?: throw lastException ?: IOException("Failed to search for all queries")
 
-        onSuccess(
-            if (containsChinese) result.processChineseSearchResults(searchFilter.searchName, platformClasses)
-            else result
-        )
+        val finalResult = if (containsChinese) result.processChineseSearchResults(searchFilter.searchName, platformClasses)
+        else result
+        synchronized(searchCache) { searchCache[cacheKey] = System.currentTimeMillis() to finalResult }
+        onSuccess(finalResult)
     }.onFailure { e ->
         if (e !is CancellationException) {
             Logger.error(TAG, "An exception occurred while searching for assets.", e)

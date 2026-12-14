@@ -309,7 +309,12 @@ private fun ContentResult(
                 )
             }
             is SearchIdOperation.Loading -> {
-                com.movtery.zalithlauncher.ui.components.MinecraftLoadingBlock("SEARCHING PROJECT...")
+                com.movtery.zalithlauncher.ui.screens.content.download.assets.elements.ResultSkeletonCard(
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        .fillMaxWidth()
+                        .padding(12.dp)
+                )
             }
             is SearchIdOperation.Result -> {
                 ResultLayout(

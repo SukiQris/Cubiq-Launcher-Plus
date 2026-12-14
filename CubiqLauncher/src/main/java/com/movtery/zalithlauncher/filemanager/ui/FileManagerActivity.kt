@@ -85,12 +85,7 @@ class FileManagerActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         loadAllSettings(this, true)
-        val savedOrientation = com.movtery.zalithlauncher.setting.AllSettings.launcherOrientationLock.getValue()
-        if (savedOrientation == "portrait") {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        }
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         initializeFromIntent()
 
         setContent {
@@ -98,8 +93,7 @@ class FileManagerActivity : ComponentActivity() {
                 FileManagerRootScreen(
                     initResult = initResult,
                     vm = _vm,
-                    onExit = { finish() },
-                    onToggleOrientation = { toggleOrientation() }
+                    onExit = { finish() }
                 )
             }
         }
@@ -113,12 +107,7 @@ class FileManagerActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         loadAllSettings(this, true)
-        val savedOrientation = com.movtery.zalithlauncher.setting.AllSettings.launcherOrientationLock.getValue()
-        if (savedOrientation == "portrait") {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-        }
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         initializeFromIntent()
     }
 
@@ -180,15 +169,6 @@ class FileManagerActivity : ComponentActivity() {
         } else {
             window.clearFlags(WindowManager.LayoutParams.FLAG_FULLSCREEN)
             controller.show(WindowInsetsCompat.Type.systemBars())
-        }
-    }
-
-    private fun toggleOrientation() {
-        val current = resources.configuration.orientation
-        requestedOrientation = if (current == Configuration.ORIENTATION_LANDSCAPE) {
-            ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        } else {
-            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
         }
     }
 

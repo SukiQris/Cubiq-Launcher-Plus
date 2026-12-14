@@ -26,8 +26,10 @@
 | Search Name | Side panel, above filters | **Left of the page counter**, same look and height |
 | Game Version filter | Text box with suggestions | **Dropdown** like Sort by / Platform, includes **26.3** and **26.4** |
 | Import modpack | Filter panel | Button **below Game Version**, Modpack page only |
-| Download Hub header and tabs | Tall | **Shorter**, tabs share the full width |
-| Tab headers (Settings, Versions, Multiplayer, Home) | Mixed styles | **Same compact tab row** everywhere |
+| Download Hub header and tabs | Tall | **Shorter**, Minecraft Launcher style tabs |
+| Tab headers (Settings, Versions, Multiplayer, Home) | Mixed styles | **Same flat tab row** everywhere |
+| Screen orientation | Portrait or landscape | **Landscape only** |
+| Search loading | Spinner | **Skeleton cards**, cached results and next page prefetch |
 | Button corners | Mixed radii | **One 4dp radius** |
 | In-game chat (T) | Keyboard covers the chat box | **Game view lifts above the keyboard**, chat only |
 | Typing and deleting in chat | Text could turn random when deleting | **Fixed** |

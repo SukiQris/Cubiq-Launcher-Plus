@@ -179,16 +179,6 @@ fun FmTrashScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = onToggleOrientation) {
-                        Icon(
-                            painter = if (landscape) {
-                                painterResource(R.drawable.ic_fullscreen_exit)
-                            } else {
-                                painterResource(R.drawable.ic_mobile_rotate_filled)
-                            },
-                            contentDescription = null
-                        )
-                    }
                     FmTrashMoreMenu(
                         sortConfig = uiState.trashSortConfig,
                         onRefresh = { vm.refreshTrashList() },

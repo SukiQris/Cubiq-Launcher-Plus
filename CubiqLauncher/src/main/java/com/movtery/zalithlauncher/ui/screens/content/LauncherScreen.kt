@@ -2949,30 +2949,7 @@ private fun TopAccountHeader(
             ) {
                 // Orientation Toggle Button (Icon on the left of FILES)
                 val activity = context as? android.app.Activity
-                MinecraftButton(
-                    onClick = {
-                        com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                        val currentOrientation = activity?.resources?.configuration?.orientation
-                        if (currentOrientation == Configuration.ORIENTATION_PORTRAIT) {
-                            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
-                            com.movtery.zalithlauncher.setting.AllSettings.launcherOrientationLock.save("landscape")
-                        } else {
-                            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-                            com.movtery.zalithlauncher.setting.AllSettings.launcherOrientationLock.save("portrait")
-                        }
-                    },
-                    style = MinecraftButtonStyle.STONE,
-                    modifier = Modifier
-                        .height(36.dp)
-                        .width(36.dp)
-                ) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_screen_rotation),
-                        contentDescription = "Rotate Screen",
-                        tint = Color.White,
-                        modifier = Modifier.size(16.dp)
-                    )
-                }
+                
 
                 // Files Quick Action (3D Beveled Stone Button)
                 MinecraftButton(

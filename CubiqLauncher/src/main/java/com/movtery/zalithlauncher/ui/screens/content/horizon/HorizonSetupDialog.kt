@@ -377,7 +377,7 @@ fun HorizonSetupDialog(
                                             .fillMaxWidth()
                                             .padding(start = 28.dp, end = 4.dp)
                                             .height(4.dp)
-                                            .clip(RoundedCornerShape(2.dp)),
+                                            .clip(RoundedCornerShape(4.dp)),
                                         color = customColors.accent,
                                         trackColor = Color(0xFF2E323D)
                                     )
@@ -402,7 +402,7 @@ fun HorizonSetupDialog(
                                             .fillMaxWidth()
                                             .padding(start = 28.dp, end = 4.dp)
                                             .height(4.dp)
-                                            .clip(RoundedCornerShape(2.dp)),
+                                            .clip(RoundedCornerShape(4.dp)),
                                         color = customColors.accent,
                                         trackColor = Color(0xFF2E323D)
                                     )

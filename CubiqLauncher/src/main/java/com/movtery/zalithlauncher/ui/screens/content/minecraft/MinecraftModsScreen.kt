@@ -249,9 +249,9 @@ fun MinecraftModsScreen(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF1E1E20))
-                            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
                             .clickable(onClick = item.onClick)
                             .padding(12.dp)
                     ) {
@@ -264,9 +264,9 @@ fun MinecraftModsScreen(
                             Box(
                                 modifier = Modifier
                                     .size(44.dp)
-                                    .clip(RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(Color(0xFF28282B))
-                                    .border(BorderStroke(1.dp, Color(0xFF444444)), RoundedCornerShape(3.dp)),
+                                    .border(BorderStroke(1.dp, Color(0xFF444444)), RoundedCornerShape(4.dp)),
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
@@ -293,7 +293,7 @@ fun MinecraftModsScreen(
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Box(
                                         modifier = Modifier
-                                            .clip(RoundedCornerShape(2.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                             .background(catAccent.copy(alpha = 0.16f))
                                             .padding(horizontal = 5.dp, vertical = 2.dp)
                                     ) {

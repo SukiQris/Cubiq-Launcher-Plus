@@ -281,7 +281,7 @@ fun MinecraftPatchNotesScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(140.dp)
-                                    .clip(RoundedCornerShape(3.dp)),
+                                    .clip(RoundedCornerShape(4.dp)),
                                 contentScale = ContentScale.Crop
                             )
                         } else {
@@ -291,7 +291,7 @@ fun MinecraftPatchNotesScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(130.dp)
-                                    .clip(RoundedCornerShape(3.dp)),
+                                    .clip(RoundedCornerShape(4.dp)),
                                 contentScale = ContentScale.Crop
                             )
                         }
@@ -354,8 +354,8 @@ private fun PatchNoteGridCard(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
-            .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
+            .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(4.dp))
             .background(Color(0xFF0F0F10))
             .clickable(onClick = onClick)
     ) {

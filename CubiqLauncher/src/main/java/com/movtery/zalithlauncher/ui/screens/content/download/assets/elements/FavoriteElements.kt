@@ -64,7 +64,7 @@ fun FavoriteToggleLabel(
     modifier: Modifier = Modifier,
     iconSize: Dp = 14.dp,
     style: TextStyle = TextStyle(fontFamily = MinecraftFontFamily, fontSize = 10.sp),
-    shape: Shape = RoundedCornerShape(2.dp)
+    shape: Shape = RoundedCornerShape(4.dp)
 ) {
     val themeAccent = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent
     val tint = if (isFavorite) {
@@ -106,7 +106,7 @@ fun FavoriteIdentifier(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     iconSize: Dp = 12.dp,
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     textStyle: TextStyle = TextStyle(fontFamily = MinecraftFontFamily, fontSize = 10.sp),
     showText: Boolean = true
 ) {

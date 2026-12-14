@@ -273,9 +273,9 @@ fun CustomizationSettingsColumn(
                 }
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(accent.copy(alpha = 0.22f))
-                        .border(BorderStroke(1.dp, accent), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, accent), RoundedCornerShape(4.dp))
                         .clickable {
                             MinecraftSoundHelper.playClickSound()
                             importFontLauncher.launch("*/*")
@@ -312,11 +312,11 @@ fun CustomizationSettingsColumn(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isFontSel) accent.copy(alpha = 0.14f) else Color(0xFF242426))
                             .border(
                                 BorderStroke(1.dp, if (isFontSel) accent else Color(0xFF383838)),
-                                RoundedCornerShape(3.dp)
+                                RoundedCornerShape(4.dp)
                             )
                             .clickable {
                                 MinecraftSoundHelper.playClickSound()
@@ -392,11 +392,11 @@ fun CustomizationSettingsColumn(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(48.dp)
-                                    .clip(RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(if (selected) accent.copy(alpha = 0.16f) else Color(0xFF242426))
                                     .border(
                                         BorderStroke(1.dp, if (selected) accent else Color(0xFF383838)),
-                                        RoundedCornerShape(3.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable {
                                         MinecraftSoundHelper.playClickSound()
@@ -458,14 +458,14 @@ fun CustomizationSettingsColumn(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(58.dp)
-                                    .clip(RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(pack.baseColors.surface)
                                     .border(
                                         BorderStroke(
                                             if (selected) 1.5.dp else 1.dp,
                                             if (selected) pack.baseColors.accent else Color(0xFF383838)
                                         ),
-                                        RoundedCornerShape(3.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable {
                                         MinecraftSoundHelper.playClickSound()
@@ -567,11 +567,11 @@ fun CustomizationSettingsColumn(
                     modifier = Modifier
                         .weight(1f)
                         .height(38.dp)
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(Color(0xFF28282A))
                         .border(
                             BorderStroke(1.dp, if (customHexInput.isNotBlank()) accent else Color(0xFF3C3C3E)),
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
                         )
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.CenterStart
@@ -940,9 +940,9 @@ fun CustomizationSettingsColumn(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF242426))
-                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .padding(horizontal = 10.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -1051,9 +1051,9 @@ private fun CubiqSettingsCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color(0xFF1E1E20))
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         content = content
@@ -1102,11 +1102,11 @@ private fun CubiqUniformTileGrid(
                             .weight(1f)
                             .heightIn(min = 56.dp)
                             .height(56.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (item.selected) item.tileAccent.copy(alpha = 0.16f) else Color(0xFF242426))
                             .border(
                                 BorderStroke(1.dp, if (item.selected) item.tileAccent else Color(0xFF383838)),
-                                RoundedCornerShape(3.dp)
+                                RoundedCornerShape(4.dp)
                             )
                             .clickable {
                                 item.onClick()
@@ -1154,7 +1154,7 @@ private fun CubiqSwitchRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .clickable {
                 MinecraftSoundHelper.playClickSound()
                 onCheckedChange(!checked)
@@ -1241,9 +1241,9 @@ private fun CubiqSmallOrderBtn(
 ) {
     Box(
         modifier = Modifier
-            .clip(RoundedCornerShape(2.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(if (enabled) Color(0xFF2E2E32) else Color(0xFF1C1C1E))
-            .border(BorderStroke(1.dp, if (enabled) Color(0xFF444448) else Color(0xFF2A2A2D)), RoundedCornerShape(2.dp))
+            .border(BorderStroke(1.dp, if (enabled) Color(0xFF444448) else Color(0xFF2A2A2D)), RoundedCornerShape(4.dp))
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 8.dp, vertical = 4.dp),
         contentAlignment = Alignment.Center

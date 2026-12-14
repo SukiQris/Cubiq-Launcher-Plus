@@ -193,11 +193,11 @@ fun MinecraftNewsScreen(
                 Box(
                     modifier = Modifier
                         .height(34.dp)
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(if (selectedTab == 0) accent.copy(alpha = 0.24f) else Color(0xFF222428))
                         .border(
                             BorderStroke(1.dp, if (selectedTab == 0) accent else Color(0xFF3A3A3E)),
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
                         )
                         .clickable {
                             com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
@@ -219,11 +219,11 @@ fun MinecraftNewsScreen(
                 Box(
                     modifier = Modifier
                         .height(34.dp)
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(if (selectedTab == 1) accent.copy(alpha = 0.24f) else Color(0xFF222428))
                         .border(
                             BorderStroke(1.dp, if (selectedTab == 1) accent else Color(0xFF3A3A3E)),
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
                         )
                         .clickable {
                             com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
@@ -258,9 +258,9 @@ fun MinecraftNewsScreen(
                     Box(
                         modifier = Modifier
                             .height(34.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF222428))
-                            .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(4.dp))
                             .clickable(enabled = !isGitHubLoading) {
                                 com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
                                 CubiqGitHubManager.fetchReleases(force = true)
@@ -376,9 +376,9 @@ private fun NewsArticleCard(
             // Category Badge
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(badgeAccent.copy(alpha = 0.16f))
-                    .border(BorderStroke(1.dp, badgeAccent.copy(alpha = 0.55f)), RoundedCornerShape(2.dp))
+                    .border(BorderStroke(1.dp, badgeAccent.copy(alpha = 0.55f)), RoundedCornerShape(4.dp))
                     .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 Text(
@@ -449,9 +449,9 @@ private fun CubiqReleaseCard(
             // Tag / Version Badge
             Box(
                 modifier = Modifier
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(accent.copy(alpha = 0.18f))
-                    .border(BorderStroke(1.dp, accent.copy(alpha = 0.6f)), RoundedCornerShape(2.dp))
+                    .border(BorderStroke(1.dp, accent.copy(alpha = 0.6f)), RoundedCornerShape(4.dp))
                     .padding(horizontal = 8.dp, vertical = 3.dp)
             ) {
                 Text(

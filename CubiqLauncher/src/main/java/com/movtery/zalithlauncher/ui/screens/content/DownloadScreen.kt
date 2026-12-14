@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.ui.components.HubTabRow
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.basicMarquee
@@ -270,111 +271,12 @@ private fun HorizontalTabMenu(
         CategoryItem(backScreenViewModel.downloadFavoritesScreen, { CategoryIcon(R.drawable.ic_favorite_outlined, R.string.download_category_favorites) }, R.string.download_category_favorites),
     )
 
-    //横屏时标签均分整行宽度，直到最右侧
-    val fillRow = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
-            android.content.res.Configuration.ORIENTATION_LANDSCAPE
-    androidx.compose.foundation.lazy.LazyRow(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(androidx.compose.ui.graphics.Color(0xFF18181A))
-            .padding(horizontal = if (fillRow) 5.dp else 8.dp, vertical = 3.dp),
-        horizontalArrangement = Arrangement.spacedBy(if (fillRow) 0.dp else 6.dp)
-    ) {
-        items(downloadsList) { item ->
-          Box(
-            modifier = if (fillRow) Modifier.fillParentMaxWidth(1f / downloadsList.size).padding(horizontal = 3.dp) else Modifier
-          ) {
-            val isSelected = backScreenViewModel.downloadScreen.currentKey == item.key
-            val interactionSource = remember { MutableInteractionSource() }
-            val isPressed by interactionSource.collectIsPressedAsState()
-
-            val customState = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state
-            val tabAccent = remember(customState.themePackId, customState.accentId, customState.customAccentHex) {
-                customState.resolveColors().accent
-            }
-            val tabAccentDark = androidx.compose.ui.graphics.lerp(tabAccent, Color.Black, 0.55f)
-            val tabAccentLight = androidx.compose.ui.graphics.lerp(tabAccent, Color.White, 0.25f)
-            val tabAccentMid = androidx.compose.ui.graphics.lerp(tabAccent, Color.Black, 0.28f)
-            val tabAccentDeep = androidx.compose.ui.graphics.lerp(tabAccent, Color.Black, 0.42f)
-
-            val outerBorder = if (isSelected) tabAccentDark else Color(0xFF38383C)
-            val topHighlight = if (isSelected) {
-                if (isPressed) tabAccentDark else tabAccentLight
-            } else {
-                if (isPressed) Color(0xFF1E1E22) else Color(0xFF3E3E44)
-            }
-            val bottomShadow = if (isSelected) {
-                if (isPressed) tabAccentLight else tabAccentDark
-            } else {
-                if (isPressed) Color(0xFF3E3E44) else Color(0xFF141416)
-            }
-            val bgGradient = if (isSelected) {
-                if (isPressed) listOf(tabAccentDeep, tabAccentDark)
-                else listOf(tabAccentMid, tabAccentDeep)
-            } else {
-                if (isPressed) listOf(Color(0xFF1A1A1E), Color(0xFF161618))
-                else listOf(Color(0xFF2A2A2E), Color(0xFF202024))
-            }
-
-            Box(
-                modifier = Modifier
-                    .then(if (fillRow) Modifier.fillMaxWidth() else Modifier)
-                    .offset { IntOffset(0, if (isPressed) 2 else 0) }
-                    .clip(RoundedCornerShape(4.dp))
-                    .border(
-                        BorderStroke(1.dp, outerBorder),
-                        RoundedCornerShape(4.dp)
-                    )
-                    .background(Brush.verticalGradient(bgGradient))
-                    .drawWithContent {
-                        drawContent()
-                        val highlightThick = 2.dp.toPx()
-                        val shadowThick = 2.5.dp.toPx()
-                        // Top highlight
-                        drawRect(
-                            color = topHighlight,
-                            topLeft = Offset(0.5f, 0.5f),
-                            size = Size(size.width - 1f, highlightThick)
-                        )
-                        // Bottom shadow
-                        drawRect(
-                            color = bottomShadow,
-                            topLeft = Offset(0.5f, size.height - shadowThick),
-                            size = Size(size.width - 1f, shadowThick)
-                        )
-                    }
-                    .clickable(
-                        interactionSource = interactionSource,
-                        indication = null,
-                        onClick = {
-                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                            backStack.navigateOnce(item.key)
-                        }
-                    )
-                    .padding(horizontal = if (fillRow) 4.dp else 12.dp, vertical = 4.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = stringResource(item.textRes),
-                    color = if (isSelected) Color.White else Color(0xFFCCCCCC),
-                    fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                    fontSize = 12.sp,
-                    maxLines = 1,
-                    softWrap = false,
-                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
-                    style = TextStyle(
-                        shadow = Shadow(
-                            color = if (isSelected) tabAccentDark else Color.Black,
-                            offset = Offset(1.5f, 1.5f),
-                            blurRadius = 0f
-                        )
-                    )
-                )
-            }
-          }
-        }
-    }
+    val labels = downloadsList.map { stringResource(it.textRes) }
+    HubTabRow(
+        labels = labels,
+        selectedIndex = downloadsList.indexOfFirst { backScreenViewModel.downloadScreen.currentKey == it.key },
+        onSelect = { backStack.navigateOnce(downloadsList[it].key) }
+    )
 }
 
 @Composable

@@ -302,11 +302,11 @@ fun MinecraftInstallationsScreen(
 
                         .height(38.dp)
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF222428))
 
-                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(4.dp))
 
                         .clickable {
 
@@ -376,11 +376,11 @@ fun MinecraftInstallationsScreen(
 
                         .height(38.dp)
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF222428))
 
-                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF3A3A3E)), RoundedCornerShape(4.dp))
 
                         .clickable {
 
@@ -450,7 +450,7 @@ fun MinecraftInstallationsScreen(
 
                         .height(38.dp)
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF1E1E20))
 
@@ -464,7 +464,7 @@ fun MinecraftInstallationsScreen(
 
                             ),
 
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -623,11 +623,11 @@ fun MinecraftInstallationsScreen(
 
                                 .fillMaxWidth()
 
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(Color(0xFF1E1E20))
 
-                                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
                                 .padding(16.dp),
 
@@ -1053,7 +1053,7 @@ private fun InstallationCardItem(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(if (isCurrent) Color(0xFF222428) else Color(0xFF1B1C1E))
 
@@ -1067,7 +1067,7 @@ private fun InstallationCardItem(
 
                 ),
 
-                RoundedCornerShape(3.dp)
+                RoundedCornerShape(4.dp)
 
             )
 
@@ -1171,11 +1171,11 @@ private fun InstallationCardItem(
 
                         modifier = Modifier
 
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .background(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.16f))
 
-                            .border(BorderStroke(1.dp, com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent), RoundedCornerShape(4.dp))
 
                             .padding(horizontal = 4.dp, vertical = 1.dp)
 
@@ -1261,11 +1261,11 @@ private fun InstallationCardItem(
 
                     .size(34.dp)
 
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
                     .background(Color(0xFF28282A))
 
-                    .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(2.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(4.dp))
 
                     .clickable { showMenu = true },
 
@@ -1667,11 +1667,11 @@ fun InstallationModsDialog(
 
                                 .height(32.dp)
 
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(Color(0xFF28282A))
 
-                                .border(1.dp, Color(0xFF444444), RoundedCornerShape(2.dp))
+                                .border(1.dp, Color(0xFF444444), RoundedCornerShape(4.dp))
 
                                 .padding(horizontal = 8.dp, vertical = 6.dp),
 
@@ -1847,11 +1847,11 @@ fun InstallationModsDialog(
 
                                     .fillMaxWidth()
 
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
 
                                     .background(if (isEnabled) Color(0xFF25272B) else Color(0xFF1B1B1C))
 
-                                    .border(1.dp, if (isEnabled) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF333333), RoundedCornerShape(2.dp))
+                                    .border(1.dp, if (isEnabled) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF333333), RoundedCornerShape(4.dp))
 
                                     .clickable {
 
@@ -2333,11 +2333,11 @@ private fun NewInstallationDialog(
 
                         .height(40.dp)
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF28282A))
 
-                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
 
                         .padding(horizontal = 10.dp),
 
@@ -2417,11 +2417,11 @@ private fun NewInstallationDialog(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF28282A))
 
-                        .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(4.dp))
 
                         .clickable { showVersionPicker = !showVersionPicker }
 
@@ -2473,11 +2473,11 @@ private fun NewInstallationDialog(
 
                             .height(220.dp)
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .background(Color(0xFF18181A))
 
-                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
 
                             .padding(8.dp)
 
@@ -2493,11 +2493,11 @@ private fun NewInstallationDialog(
 
                                 .height(36.dp)
 
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(Color(0xFF222224))
 
-                                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(2.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
                                 .padding(horizontal = 8.dp),
 
@@ -2575,7 +2575,7 @@ private fun NewInstallationDialog(
 
                                     .weight(1f)
 
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
 
                                     .background(if (filterOnlyReleases) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF28282A))
 
@@ -2597,7 +2597,7 @@ private fun NewInstallationDialog(
 
                                     .weight(1f)
 
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
 
                                     .background(if (!filterOnlyReleases) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF28282A))
 
@@ -2641,7 +2641,7 @@ private fun NewInstallationDialog(
 
                                         .fillMaxWidth()
 
-                                        .clip(RoundedCornerShape(2.dp))
+                                        .clip(RoundedCornerShape(4.dp))
 
                                         .background(if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.16f) else Color(0xFF202022))
 
@@ -2655,7 +2655,7 @@ private fun NewInstallationDialog(
 
                                             ),
 
-                                            RoundedCornerShape(2.dp)
+                                            RoundedCornerShape(4.dp)
 
                                         )
 
@@ -2763,7 +2763,7 @@ private fun NewInstallationDialog(
 
                                         .weight(1f)
 
-                                        .clip(RoundedCornerShape(3.dp))
+                                        .clip(RoundedCornerShape(4.dp))
 
                                         .background(
 
@@ -2797,7 +2797,7 @@ private fun NewInstallationDialog(
 
                                             ),
 
-                                            RoundedCornerShape(3.dp)
+                                            RoundedCornerShape(4.dp)
 
                                         )
 
@@ -2869,11 +2869,11 @@ private fun NewInstallationDialog(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(Color(0xFF132230))
 
-                        .border(BorderStroke(1.dp, Color(0xFF1D4ED8)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF1D4ED8)), RoundedCornerShape(4.dp))
 
                         .clickable {
 

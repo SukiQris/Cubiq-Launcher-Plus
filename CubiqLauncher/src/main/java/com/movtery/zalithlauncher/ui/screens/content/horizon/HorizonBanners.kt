@@ -142,11 +142,11 @@ fun HorizonHomeBanner(
                         // Themed "NEW" Badge
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(accent.copy(alpha = 0.16f))
                                 .border(
                                     BorderStroke(1.dp, accent.copy(alpha = 0.55f)),
-                                    RoundedCornerShape(3.dp)
+                                    RoundedCornerShape(4.dp)
                                 )
                                 .padding(horizontal = 4.dp, vertical = 1.dp)
                         ) {
@@ -284,11 +284,11 @@ fun HorizonInstallationsBanner(
 
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(accent.copy(alpha = 0.16f))
                                 .border(
                                     BorderStroke(1.dp, accent.copy(alpha = 0.55f)),
-                                    RoundedCornerShape(3.dp)
+                                    RoundedCornerShape(4.dp)
                                 )
                                 .padding(horizontal = 4.dp, vertical = 1.dp)
                         ) {
@@ -315,9 +315,9 @@ fun HorizonInstallationsBanner(
                     Box(
                         modifier = Modifier
                             .padding(top = 2.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF222428))
-                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .padding(horizontal = 6.dp, vertical = 2.dp)
                     ) {
                         Text(

@@ -138,7 +138,7 @@ fun SimpleTextSlider(
                 .alpha(alpha = if (enabled) 1f else DisabledAlpha)
                 .padding(start = 12.dp)
                 .align(Alignment.CenterVertically),
-            shape = RoundedCornerShape(3.dp),
+            shape = RoundedCornerShape(4.dp),
             color = Color(0xFF26262B),
             contentColor = Color.White,
             border = BorderStroke(1.dp, Color(0xFF424248))

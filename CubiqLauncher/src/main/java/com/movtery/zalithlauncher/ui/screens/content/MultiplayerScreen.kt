@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.ui.components.HubTabRow
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.ScrollState
@@ -482,25 +483,11 @@ private fun TutorialMenu(
         }
 
         //顶贴标签栏
-        SecondaryTabRow(
-            containerColor = influencedByBackgroundColor(
-                color = cardTitleColor(),
-                influencedAlpha = 0.5f * (AllSettings.launcherBackgroundOpacity.state.toFloat() / 100f)
-            ),
-            selectedTabIndex = selectedTabIndex
-        ) {
-            tabs.forEachIndexed { index, item ->
-                Tab(
-                    selected = index == selectedTabIndex,
-                    onClick = {
-                        selectedTabIndex = index
-                    },
-                    text = {
-                        MarqueeText(text = stringResource(item.text))
-                    }
-                )
-            }
-        }
+        HubTabRow(
+            labels = tabs.map { stringResource(it.text) },
+            selectedIndex = selectedTabIndex,
+            onSelect = { selectedTabIndex = it }
+        )
 
         HorizontalPager(
             state = pagerState,

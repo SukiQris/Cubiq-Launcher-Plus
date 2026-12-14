@@ -812,9 +812,9 @@ private fun TaskItem(
 ) {
     Box(
         modifier = modifier
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp))
             .background(Color(0xFF141416))
-            .border(BorderStroke(1.dp, Color(0xFF383838)), androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF383838)), androidx.compose.foundation.shape.RoundedCornerShape(4.dp))
             .padding(10.dp)
     ) {
         Row(
@@ -891,7 +891,7 @@ private fun TaskItem(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(5.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp)),
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)),
                             color = Color(0xFF55FF55),
                             trackColor = Color(0xFF242426)
                         )
@@ -901,7 +901,7 @@ private fun TaskItem(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(5.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp)),
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)),
                             color = Color(0xFF55FF55),
                             trackColor = Color(0xFF242426)
                         )
@@ -940,7 +940,7 @@ private fun TaskItem(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(4.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp)),
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)),
                             color = Color(0xFF38BAFF),
                             trackColor = Color(0xFF242426)
                         )
@@ -950,7 +950,7 @@ private fun TaskItem(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(4.dp)
-                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(2.dp)),
+                                .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp)),
                             color = Color(0xFF38BAFF),
                             trackColor = Color(0xFF242426)
                         )

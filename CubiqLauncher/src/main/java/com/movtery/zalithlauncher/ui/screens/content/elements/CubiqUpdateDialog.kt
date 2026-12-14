@@ -337,9 +337,9 @@ fun CubiqUpdateDialog(
 
                                 Box(
                                     modifier = Modifier
-                                        .clip(RoundedCornerShape(3.dp))
+                                        .clip(RoundedCornerShape(4.dp))
                                         .background(Color(0xFF1E3A5F))
-                                        .border(BorderStroke(1.dp, Color(0xFF3B82F6)), RoundedCornerShape(3.dp))
+                                        .border(BorderStroke(1.dp, Color(0xFF3B82F6)), RoundedCornerShape(4.dp))
                                         .padding(horizontal = 6.dp, vertical = 2.dp)
                                 ) {
                                     Text(
@@ -573,7 +573,7 @@ fun CubiqUpdateDialog(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(6.dp)
-                                    .clip(RoundedCornerShape(2.dp)),
+                                    .clip(RoundedCornerShape(4.dp)),
                                 color = Color(0xFF3C8527),
                                 trackColor = Color(0xFF242A25)
                             )

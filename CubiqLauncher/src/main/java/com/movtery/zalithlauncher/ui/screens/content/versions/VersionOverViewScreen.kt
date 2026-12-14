@@ -817,7 +817,7 @@ private fun CubiqActionButton(
 
             .padding(end = 8.dp, bottom = 8.dp)
 
-            .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+            .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp))
 
             .background(
 
@@ -843,7 +843,7 @@ private fun CubiqActionButton(
 
                 ),
 
-                androidx.compose.foundation.shape.RoundedCornerShape(3.dp)
+                androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
 
             )
 

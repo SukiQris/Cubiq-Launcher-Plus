@@ -969,13 +969,13 @@ fun MinecraftProfileScreen(
 
                             .offset { IntOffset(0, if (isPressed) 2 else 0) }
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .border(
 
                                 BorderStroke(1.dp, outerBorder),
 
-                                RoundedCornerShape(3.dp)
+                                RoundedCornerShape(4.dp)
 
                             )
 
@@ -1818,11 +1818,11 @@ fun MicrosoftLoginDialog(
 
                             .fillMaxWidth()
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .background(Color(0xFF141416))
 
-                            .border(BorderStroke(1.dp, com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent), RoundedCornerShape(4.dp))
 
                             .padding(vertical = 10.dp, horizontal = 14.dp),
 
@@ -2508,8 +2508,8 @@ private fun ManageOfflineAccountDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(38.dp)
-                            .background(Color(0xFF141416), RoundedCornerShape(2.dp))
-                            .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(2.dp))
+                            .background(Color(0xFF141416), RoundedCornerShape(4.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(4.dp))
                             .padding(horizontal = 10.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
@@ -3152,7 +3152,7 @@ private fun CreateTouchLayoutDialog(
 
                             .fillMaxWidth()
 
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -3160,7 +3160,7 @@ private fun CreateTouchLayoutDialog(
 
                                 BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                                RoundedCornerShape(2.dp)
+                                RoundedCornerShape(4.dp)
 
                             )
 
@@ -3703,11 +3703,11 @@ private fun AccountSection(
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF1E1E20))
 
-                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
                 .padding(14.dp),
 
@@ -3737,11 +3737,11 @@ private fun AccountSection(
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF1E1E20))
 
-                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
                 .padding(horizontal = 8.dp, vertical = 6.dp),
 
@@ -3759,7 +3759,7 @@ private fun AccountSection(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -3767,7 +3767,7 @@ private fun AccountSection(
 
                             BorderStroke(1.dp, if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(2.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -3852,11 +3852,11 @@ private fun AccountSection(
 
                                 .height(26.dp)
 
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(Color(0xFF2C2C30))
 
-                                .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(2.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF4A4A50)), RoundedCornerShape(4.dp))
 
                                 .clickable {
 
@@ -3968,7 +3968,7 @@ private fun AccountSection(
 
                                 .size(32.dp)
 
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .clickable {
 
@@ -4066,11 +4066,11 @@ private fun GameSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -4124,11 +4124,11 @@ private fun GameSettingsTab(
 
                             .weight(1f)
 
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
                             .background(if (isPresetSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.25f) else Color(0xFF28282A))
 
-                            .border(BorderStroke(1.dp, if (isPresetSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF404040)), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, if (isPresetSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF404040)), RoundedCornerShape(4.dp))
 
                             .clickable {
 
@@ -4398,11 +4398,11 @@ private fun GameSettingsTab(
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(2.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF262629))
 
-                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(2.dp))
+                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(4.dp))
 
                 .clickable { showAdvancedGameOptions = !showAdvancedGameOptions }
 
@@ -4886,11 +4886,11 @@ private fun VideoSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -4955,7 +4955,7 @@ private fun VideoSettingsTab(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -4963,7 +4963,7 @@ private fun VideoSettingsTab(
 
                             BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(2.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -5007,7 +5007,7 @@ private fun VideoSettingsTab(
 
                                     modifier = Modifier
 
-                                        .clip(RoundedCornerShape(3.dp))
+                                        .clip(RoundedCornerShape(4.dp))
 
                                         .background(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.25f))
 
@@ -5283,11 +5283,11 @@ private fun VideoSettingsTab(
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(2.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF262629))
 
-                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(2.dp))
+                .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(4.dp))
 
                 .clickable { showAdvancedVideoOptions = !showAdvancedVideoOptions }
 
@@ -5573,7 +5573,7 @@ private fun VideoSettingsTab(
 
                             modifier = Modifier
 
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.25f))
 
@@ -5611,7 +5611,7 @@ private fun VideoSettingsTab(
 
                                 .fillMaxWidth()
 
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
                                 .background(if (isDriverSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -5619,7 +5619,7 @@ private fun VideoSettingsTab(
 
                                     BorderStroke(1.dp, if (isDriverSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                                    RoundedCornerShape(2.dp)
+                                    RoundedCornerShape(4.dp)
 
                                 )
 
@@ -5923,11 +5923,11 @@ private fun ControlsSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -5959,7 +5959,7 @@ private fun ControlsSettingsTab(
 
                         .weight(1f)
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
 
@@ -5967,7 +5967,7 @@ private fun ControlsSettingsTab(
 
                             BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(2.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -6413,11 +6413,11 @@ private fun GamepadSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -6497,7 +6497,7 @@ private fun GamepadSettingsTab(
 
                         .weight(1f)
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
 
@@ -6505,7 +6505,7 @@ private fun GamepadSettingsTab(
 
                             BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(2.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -6773,7 +6773,7 @@ private fun GamepadSettingsTab(
 
                     .weight(1f)
 
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
                     .background(if (editGamepadKeyInGame) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
 
@@ -6781,7 +6781,7 @@ private fun GamepadSettingsTab(
 
                         BorderStroke(1.dp, if (editGamepadKeyInGame) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                        RoundedCornerShape(2.dp)
+                        RoundedCornerShape(4.dp)
 
                     )
 
@@ -6817,7 +6817,7 @@ private fun GamepadSettingsTab(
 
                     .weight(1f)
 
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
                     .background(if (!editGamepadKeyInGame) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
 
@@ -6825,7 +6825,7 @@ private fun GamepadSettingsTab(
 
                         BorderStroke(1.dp, if (!editGamepadKeyInGame) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                        RoundedCornerShape(2.dp)
+                        RoundedCornerShape(4.dp)
 
                     )
 
@@ -6903,11 +6903,11 @@ private fun GamepadSettingsTab(
 
                     .fillMaxWidth()
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
                     .background(Color(0xFF242426))
 
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
 
                     .clickable { onSelectBinding(btn) }
 
@@ -7010,9 +7010,9 @@ private fun KeyboardMouseSettingsTab(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color(0xFF1E1E20))
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -7486,11 +7486,11 @@ private fun KeyboardMouseSettingsTab(
                                         val isChosen = selectedCategory == cat
                                         Box(
                                             modifier = Modifier
-                                                .clip(RoundedCornerShape(3.dp))
+                                                .clip(RoundedCornerShape(4.dp))
                                                 .background(if (isChosen) Color(0xFF2E7D32) else Color(0xFF22242B))
                                                 .border(
                                                     BorderStroke(1.dp, if (isChosen) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF353742)),
-                                                    RoundedCornerShape(3.dp)
+                                                    RoundedCornerShape(4.dp)
                                                 )
                                                 .clickable { selectedCategory = cat }
                                                 .padding(horizontal = 7.dp, vertical = 3.dp)
@@ -7520,7 +7520,7 @@ private fun KeyboardMouseSettingsTab(
                                         Row(
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .clip(RoundedCornerShape(3.dp))
+                                                .clip(RoundedCornerShape(4.dp))
                                                 .background(if (isSelected) Color(0xFF1E3825) else Color.Transparent)
                                                 .clickable {
                                                     selectedLabel = keyItem
@@ -7605,9 +7605,9 @@ private fun KeyboardMouseSettingsTab(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(Color(0xFF242426))
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                     .padding(horizontal = 10.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -7665,9 +7665,9 @@ private fun KeyboardMouseSettingsTab(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(Color(0xFF242426))
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                     .padding(horizontal = 10.dp, vertical = 7.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
@@ -7714,9 +7714,9 @@ private fun ScreenRecordingSettingsTab(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color(0xFF1E1E20))
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -7798,9 +7798,9 @@ private fun ScreenRecordingSettingsTab(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .background(androidx.compose.ui.graphics.lerp(recAccent, Color(0xFF141416), 0.85f))
-                .border(BorderStroke(1.dp, recAccent.copy(alpha = 0.55f)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, recAccent.copy(alpha = 0.55f)), RoundedCornerShape(4.dp))
                 .padding(horizontal = 10.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -7822,9 +7822,9 @@ private fun ScreenRecordingSettingsTab(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
-                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .clickable { onRecordResolutionChange(resKey) }
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
@@ -7845,9 +7845,9 @@ private fun ScreenRecordingSettingsTab(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
-                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .clickable { onRecordFpsChange(fpsVal) }
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
@@ -7890,9 +7890,9 @@ private fun ScreenRecordingSettingsTab(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF262628))
-                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(2.dp))
+                            .border(BorderStroke(1.dp, if (isSel) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .clickable { onRecordAudioSourceChange(srcKey) }
                             .padding(vertical = 8.dp),
                         contentAlignment = Alignment.Center
@@ -8071,11 +8071,11 @@ private fun JavaSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -8128,7 +8128,7 @@ private fun JavaSettingsTab(
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.25f))
                         .clickable { importJreLauncher.launch("*/*") }
                         .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -8145,9 +8145,9 @@ private fun JavaSettingsTab(
                 }
                 Box(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(Color(0xFF25282D))
-                        .border(BorderStroke(1.dp, Color(0xFF454950)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF454950)), RoundedCornerShape(4.dp))
                         .clickable { executeJarLauncher.launch("*/*") }
                         .padding(horizontal = 8.dp, vertical = 4.dp)
                 ) {
@@ -8217,7 +8217,7 @@ private fun JavaSettingsTab(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -8225,7 +8225,7 @@ private fun JavaSettingsTab(
 
                             BorderStroke(1.dp, if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(2.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -8337,11 +8337,11 @@ private fun LayoutsSettingsTab(
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(14.dp),
 
@@ -8602,7 +8602,7 @@ private fun LayoutsSettingsTab(
 
                         .fillMaxWidth()
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
                         .background(if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.14f) else Color(0xFF242426))
 
@@ -8610,7 +8610,7 @@ private fun LayoutsSettingsTab(
 
                             BorderStroke(1.dp, if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)),
 
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
 
                         )
 
@@ -8748,11 +8748,11 @@ private fun AboutSettingsTab(backStackViewModel: com.movtery.zalithlauncher.view
 
             .fillMaxWidth()
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
             .background(Color(0xFF1E1E20))
 
-            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
 
             .padding(16.dp),
 
@@ -8830,11 +8830,11 @@ private fun AboutSettingsTab(backStackViewModel: com.movtery.zalithlauncher.view
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF161618))
 
-                .border(BorderStroke(1.dp, Color(0xFF333336)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF333336)), RoundedCornerShape(4.dp))
 
                 .padding(12.dp)
 
@@ -8884,11 +8884,11 @@ private fun AboutSettingsTab(backStackViewModel: com.movtery.zalithlauncher.view
 
                 .fillMaxWidth()
 
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
 
                 .background(Color(0xFF161618))
 
-                .border(BorderStroke(1.dp, Color(0xFF223322)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF223322)), RoundedCornerShape(4.dp))
 
                 .padding(12.dp)
 

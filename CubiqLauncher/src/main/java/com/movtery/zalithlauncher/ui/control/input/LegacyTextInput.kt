@@ -202,9 +202,11 @@ private class TextInputNode(
         private var composingStart = -1
         private var composingEnd = -1
 
+        //组合区中已经存在于游戏内的字符数（通过 setComposingRegion 重新组合已发送的文本时产生）
+        private var composingSentLen = 0
+
         private var inBatchEdit = false
-        private var pendingBackspaceCount = 0
-        private var pendingTextToSend = StringBuilder()
+        private val pendingOps = ArrayList<() -> Unit>()
 
         private val isMicrosoftSwiftKey: Boolean
             get() = inputMethodIdentifier.contains("com.microsoft.swiftkey") ||
@@ -227,53 +229,64 @@ private class TextInputNode(
          * 批量编辑结束时，发送待处理的文本
          */
         private fun flushPendingText() {
-            repeat(pendingBackspaceCount) { sender.sendBackspace() }
-            pendingBackspaceCount = 0
+            if (pendingOps.isEmpty()) return
+            val ops = pendingOps.toList()
+            pendingOps.clear()
+            ops.forEach { it() }
+        }
 
-            if (pendingTextToSend.isNotEmpty()) {
-                sendText(pendingTextToSend.toString())
-                pendingTextToSend.clear()
+        /** 批量编辑中按顺序排队，否则立即执行，保证退格与文本的先后顺序不被打乱 */
+        private fun emit(op: () -> Unit) {
+            if (inBatchEdit) pendingOps.add(op) else op()
+        }
+
+        private fun emitBackspace(count: Int) {
+            if (count > 0) emit { repeat(count) { sender.sendBackspace() } }
+        }
+
+        private fun emitText(text: String) {
+            if (text.isNotEmpty()) emit { sendText(text) }
+        }
+
+        /**
+         * 把当前组合区同步给游戏：先删掉组合区中已发送的字符，再发送组合区的最终文本
+         */
+        private fun commitComposing() {
+            if (composingStart >= 0) {
+                val safeStart = composingStart.coerceIn(0, textBuffer.length)
+                val safeEnd = composingEnd.coerceIn(safeStart, textBuffer.length)
+                val composed = textBuffer.substring(safeStart, safeEnd)
+                emitBackspace(composingSentLen)
+                emitText(composed)
             }
+            composingStart = -1
+            composingEnd = -1
+            composingSentLen = 0
         }
 
         override fun commitText(text: CharSequence, newCursorPosition: Int): Boolean {
-            var composingLength = 0
+            var sentLen = 0
             //如果当前有组合文本，先删除组合区
-            if (composingStart in 0..<composingEnd) {
+            if (composingStart >= 0) {
                 val safeStart = composingStart.coerceIn(0, textBuffer.length)
-                val safeEnd = composingEnd.coerceIn(0, textBuffer.length)
-                composingLength = safeEnd - safeStart
+                val safeEnd = composingEnd.coerceIn(safeStart, textBuffer.length)
+                sentLen = composingSentLen
                 if (safeStart < safeEnd) {
                     textBuffer.delete(safeStart, safeEnd)
-                    cursorPosition = safeStart
                 }
+                cursorPosition = safeStart
                 composingStart = -1
                 composingEnd = -1
+                composingSentLen = 0
             }
 
             //插入提交的文本
             textBuffer.insert(cursorPosition, text)
             cursorPosition += text.length
 
-            val newText = text.toString()
-
-            if (isMicrosoftSwiftKey) {
-                sendText(newText)
-            } else {
-                if (inBatchEdit) {
-                    if (composingLength > 0) {
-                        pendingBackspaceCount += composingLength
-                    }
-                    pendingTextToSend.append(newText)
-                } else {
-                    if (composingLength > 0) {
-                        repeat(composingLength) { sender.sendBackspace() }
-                    }
-                    if (newText.isNotEmpty()) {
-                        sendText(newText)
-                    }
-                }
-            }
+            //只删除游戏里真实存在的字符，未发送的组合文本不需要退格
+            emitBackspace(sentLen)
+            emitText(text.toString())
 
             updateInputMethodState()
             return true
@@ -282,6 +295,8 @@ private class TextInputNode(
         override fun sendKeyEvent(event: KeyEvent): Boolean {
             when (event.action) {
                 KeyEvent.ACTION_DOWN -> {
+                    commitComposing()
+                    flushPendingText()
                     when (event.keyCode) {
                         KeyEvent.KEYCODE_ENTER -> {
                             sender.sendEnter()
@@ -318,8 +333,12 @@ private class TextInputNode(
 
         override fun setComposingRegion(start: Int, end: Int): Boolean {
             if (start in 0..textBuffer.length && end in 0..textBuffer.length && start <= end) {
+                //输入法重复设置同一个组合区时保持原状，否则先同步旧组合区，再重新组合已经发送的文本
+                if (composingStart == start && composingEnd == end) return true
+                commitComposing()
                 composingStart = start
                 composingEnd = end
+                composingSentLen = end - start
                 updateInputMethodState()
                 return true
             }
@@ -340,14 +359,15 @@ private class TextInputNode(
 
         override fun setComposingText(text: CharSequence, newCursorPosition: Int): Boolean {
             //删除当前组合区
-            if (composingStart in 0..<composingEnd) {
+            if (composingStart >= 0) {
                 val safeStart = composingStart.coerceIn(0, textBuffer.length)
-                val safeEnd = composingEnd.coerceIn(0, textBuffer.length)
-                if (isMicrosoftSwiftKey || safeStart < safeEnd) {
+                val safeEnd = composingEnd.coerceIn(safeStart, textBuffer.length)
+                if (safeStart < safeEnd) {
                     textBuffer.delete(safeStart, safeEnd)
-                    cursorPosition = safeStart
                 }
+                cursorPosition = safeStart
             } else {
+                composingSentLen = 0
                 //如果没有明确的组合区，但输入法重新开始组合，删除可能的末尾重复
                 if (cursorPosition < textBuffer.length) {
                     textBuffer.delete(cursorPosition, textBuffer.length)
@@ -366,27 +386,7 @@ private class TextInputNode(
         }
 
         override fun finishComposingText(): Boolean {
-            if (composingStart in 0..<composingEnd) {
-                //提交组合文本
-                val safeStart = composingStart.coerceIn(0, textBuffer.length)
-                val safeEnd = composingEnd.coerceIn(0, textBuffer.length)
-                if (safeStart < safeEnd) {
-                    val composedText = textBuffer.substring(safeStart, safeEnd)
-                    if (isMicrosoftSwiftKey) {
-                        sendText(composedText)
-                    } else {
-                        if (inBatchEdit) {
-                            pendingTextToSend.append(composedText)
-                        } else {
-                            sendText(composedText)
-                        }
-                    }
-                }
-
-                composingStart = -1
-                composingEnd = -1
-            }
-
+            commitComposing()
             updateInputMethodState()
             return true
         }
@@ -401,41 +401,26 @@ private class TextInputNode(
         }
 
         override fun deleteSurroundingText(beforeLength: Int, afterLength: Int): Boolean {
+            //先把还没发送的组合文本同步给游戏，避免退格删掉游戏里不属于组合区的字符
+            commitComposing()
             val deleteStart = max(0, cursorPosition - beforeLength)
             val deleteEnd = cursorPosition
             if (deleteStart < deleteEnd) {
                 textBuffer.delete(deleteStart, deleteEnd)
                 cursorPosition = deleteStart
-                if (isMicrosoftSwiftKey || !inBatchEdit) {
-                    repeat(beforeLength) { sender.sendBackspace() }
-                } else {
-                    pendingBackspaceCount += beforeLength
-                }
+                emitBackspace(deleteEnd - deleteStart)
             }
             updateInputMethodState()
             return true
         }
 
         override fun deleteSurroundingTextInCodePoints(beforeLength: Int, afterLength: Int): Boolean {
-            val deleteStart = max(0, cursorPosition - beforeLength)
-            val deleteEnd = cursorPosition
-            if (deleteStart < deleteEnd) {
-                textBuffer.delete(deleteStart, deleteEnd)
-                cursorPosition = deleteStart
-                if (isMicrosoftSwiftKey) {
-                    repeat(beforeLength) { sender.sendBackspace() }
-                }
-                updateInputMethodState()
-            }
-            return true
+            return deleteSurroundingText(beforeLength, afterLength)
         }
 
         override fun beginBatchEdit(): Boolean {
             if (!isMicrosoftSwiftKey) {
                 inBatchEdit = true
-                //重置待处理状态
-                pendingBackspaceCount = 0
-                pendingTextToSend.clear()
             }
             return true
         }
@@ -457,6 +442,8 @@ private class TextInputNode(
 
         override fun performEditorAction(editorAction: Int): Boolean {
             //用户点击了编辑器的操作按钮（可以视为用户按下回车）
+            commitComposing()
+            flushPendingText()
             sender.sendEnter()
             onCloseInputMethod()
             return true

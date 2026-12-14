@@ -110,7 +110,7 @@ fun VulkanChecker(
                             .padding(all = 6.dp)
                             .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
                             .wrapContentHeight(),
-                        shape = RoundedCornerShape(3.dp),
+                        shape = RoundedCornerShape(4.dp),
                         color = Color(0xFF1E1E20),
                         contentColor = Color.White,
                         border = BorderStroke(1.5.dp, Color(0xFF383838)),
@@ -160,9 +160,9 @@ fun VulkanChecker(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(2.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                             .background(Color(0xFF28282A))
-                                            .border(BorderStroke(1.dp, Color(0xFF3A3A3C)), RoundedCornerShape(2.dp))
+                                            .border(BorderStroke(1.dp, Color(0xFF3A3A3C)), RoundedCornerShape(4.dp))
                                             .padding(10.dp)
                                     ) {
                                         Text(
@@ -197,9 +197,9 @@ fun VulkanChecker(
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .clip(RoundedCornerShape(2.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                             .background(Color(0xFF1E281E))
-                                            .border(BorderStroke(1.dp, Color(0xFF2E4C22)), RoundedCornerShape(2.dp))
+                                            .border(BorderStroke(1.dp, Color(0xFF2E4C22)), RoundedCornerShape(4.dp))
                                             .padding(8.dp)
                                     ) {
                                         Text(

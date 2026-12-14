@@ -826,9 +826,9 @@ fun RemapBindingDialog(
                         )
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF233B26))
-                                .border(BorderStroke(1.dp, Color(0xFF55FF55)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF55FF55)), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
@@ -934,11 +934,11 @@ fun RemapBindingDialog(
                         val isTabSelected = selectedCategoryIndex == idx
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(if (isTabSelected) Color(0xFF2E7D32) else Color(0xFF1E1E22))
                                 .border(
                                     BorderStroke(1.dp, if (isTabSelected) Color(0xFF55FF55) else Color(0xFF38383E)),
-                                    RoundedCornerShape(3.dp)
+                                    RoundedCornerShape(4.dp)
                                 )
                                 .clickable { selectedCategoryIndex = idx }
                                 .padding(horizontal = 7.dp, vertical = 3.dp),
@@ -987,7 +987,7 @@ fun RemapBindingDialog(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(if (isSelected) Color(0xFF1E3825) else Color.Transparent)
                                 .clickable {
                                     selectedBinding = item

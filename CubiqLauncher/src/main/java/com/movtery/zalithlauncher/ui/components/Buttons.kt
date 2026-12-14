@@ -86,7 +86,7 @@ fun ScalingActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
+    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
     colors: ButtonColors = ButtonDefaults.buttonColors(
         containerColor = MaterialTheme.colorScheme.primary,
         contentColor = MaterialTheme.colorScheme.onPrimary
@@ -214,7 +214,7 @@ fun IconTextButton(
 fun BaseIconTextButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
+    shape: Shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
     icon: @Composable (Modifier) -> Unit,
     text: String,
     style: TextStyle = TextStyle(

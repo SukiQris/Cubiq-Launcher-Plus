@@ -145,49 +145,14 @@ fun ResultListLayout(
             val page = searchState.page
 
             val listState = rememberLazyListState()
-            val maxCollapsePx = with(LocalDensity.current) { controllerHeight.toPx() }
 
-            //计算缩放比例，滑动偏移限制在0 ~ maxCollapsePx之间
-            val fraction by remember {
-                derivedStateOf {
-                    val index = listState.firstVisibleItemIndex
-                    val offset = listState.firstVisibleItemScrollOffset.toFloat()
-
-                    when {
-                        index > 0 -> 1f
-                        else -> (offset.coerceIn(0f, maxCollapsePx) / maxCollapsePx)
-                    }
-                }
-            }
-
-            Box(modifier = modifier) {
-                ResultList(
-                    modifier = Modifier.fillMaxSize(),
-                    state = listState,
-                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = controllerHeight + 16.dp, bottom = 6.dp),
-                    classes = classes,
-                    data = page.data,
-                    swapToDownload = swapToDownload,
-                    installedInfo = installedInfo
-                )
-
-                val targetScale = 1f - (1f - controllerMinScale) * fraction
-                val animatedScale by animateFloatAsState(targetScale)
-                val targetAlpha = 1f - (1f - controllerMinAlpha) * fraction
-                val animatedAlpha by animateFloatAsState(targetAlpha)
-
+            //搜索栏和页码控制器固定在列表上方，不再悬浮覆盖在列表上
+            Column(modifier = modifier) {
                 Row(
                     modifier = Modifier
-                        .height(controllerHeight)
-                        .then(if (searchBar != null) Modifier.fillMaxWidth() else Modifier)
-                        .align(Alignment.TopEnd)
+                        .then(if (searchBar != null) Modifier.fillMaxWidth() else Modifier.align(Alignment.End))
+                        .height(controllerHeight + 12.dp)
                         .padding(top = 12.dp, start = 12.dp, end = 6.dp)
-                        .alpha(animatedAlpha)
-                        .graphicsLayer {
-                            scaleX = animatedScale
-                            scaleY = animatedScale
-                            transformOrigin = TransformOrigin(1f, 0f)
-                        }
                 ) {
                     searchBar?.invoke(
                         Modifier
@@ -209,6 +174,18 @@ fun ResultListLayout(
                         onNavigatePage = onNavigatePage,
                     )
                 }
+
+                ResultList(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    state = listState,
+                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 6.dp),
+                    classes = classes,
+                    data = page.data,
+                    swapToDownload = swapToDownload,
+                    installedInfo = installedInfo
+                )
             }
         }
         is SearchAssetsState.Error -> {
@@ -440,7 +417,7 @@ fun ResultProjectLayout(
     isInstalled: Boolean = false,
     isFavorite: Boolean = false,
     onFavoriteClick: (() -> Unit)? = null,
-    shape: Shape = RoundedCornerShape(3.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     influencedByBackground: Boolean = true,
     color: Color = Color(0xFF1A1A1C),
     contentColor: Color = Color.White,
@@ -471,7 +448,7 @@ fun ResultProjectLayout(
         ) {
             AssetsIcon(
                 modifier = Modifier
-                    .clip(shape = RoundedCornerShape(3.dp))
+                    .clip(shape = RoundedCornerShape(4.dp))
                     .align(Alignment.CenterVertically),
                 size = 72.dp,
                 iconUrl = iconUrl

@@ -265,9 +265,9 @@ fun RustInstallationCard(
                     Box(
                         modifier = Modifier
                             .size(34.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF2B2D33))
-                            .border(BorderStroke(1.dp, Color(0xFF3E414A)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF3E414A)), RoundedCornerShape(4.dp))
                             .clickable { menuExpanded = true },
                         contentAlignment = Alignment.Center
                     ) {

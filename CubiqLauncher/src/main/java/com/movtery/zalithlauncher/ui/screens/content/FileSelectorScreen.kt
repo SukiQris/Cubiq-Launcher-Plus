@@ -356,7 +356,7 @@ private fun FileItem(
         modifier = modifier.graphicsLayer(scaleY = scale.value, scaleX = scale.value),
         color = color,
         contentColor = contentColor,
-        shape = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
+        shape = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
         border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF3C3B3B)),
         onClick = onClick
     ) {

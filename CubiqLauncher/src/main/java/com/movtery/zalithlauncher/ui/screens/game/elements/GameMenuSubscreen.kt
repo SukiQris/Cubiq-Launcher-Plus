@@ -174,7 +174,7 @@ fun GameMenuSubscreen(
                                             .padding(top = 4.dp)
                                             .width(20.dp)
                                             .height(2.5.dp)
-                                            .clip(RoundedCornerShape(2.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                             .background(MaterialTheme.colorScheme.primary)
                                     )
                                 }

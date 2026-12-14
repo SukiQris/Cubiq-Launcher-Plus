@@ -664,9 +664,9 @@ private fun ServerListHeader(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .background(Color(0xFF1E1E20))
-                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                 .padding(horizontal = 10.dp, vertical = 6.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -805,8 +805,8 @@ private fun ServerItem(
             ) {
                 ServerIcon(
                     modifier = Modifier
-                        .clip(RoundedCornerShape(3.dp))
-                        .border(BorderStroke(1.dp, Color(0xFF444444)), RoundedCornerShape(3.dp)),
+                        .clip(RoundedCornerShape(4.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF444444)), RoundedCornerShape(4.dp)),
                     server = item,
                     size = 54.dp,
                 )

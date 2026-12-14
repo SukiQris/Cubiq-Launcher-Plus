@@ -166,8 +166,8 @@ fun MinecraftRealmsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(130.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                 ) {
                     Image(
                         painter = painterResource(R.drawable.img_mc_hero_latest),
@@ -264,8 +264,8 @@ fun MinecraftRealmsScreen(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(3.dp))
-                                .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(4.dp))
                                 .background(Color(0xFF1A1A1C))
                                 .padding(10.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -326,8 +326,8 @@ fun MinecraftRealmsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(130.dp)
-                        .clip(RoundedCornerShape(3.dp))
-                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                 ) {
                     Image(
                         painter = painterResource(R.drawable.img_mc_hero_latest),
@@ -442,8 +442,8 @@ fun MinecraftRealmsScreen(
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clip(RoundedCornerShape(3.dp))
-                                    .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .border(BorderStroke(1.dp, Color(0xFF2C2C2E)), RoundedCornerShape(4.dp))
                                     .background(Color(0xFF1A1A1C))
                                     .padding(10.dp),
                                 verticalAlignment = Alignment.CenterVertically,
@@ -588,9 +588,9 @@ fun MinecraftRealmsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(38.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF28282A))
-                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.CenterStart
                         ) {
@@ -618,9 +618,9 @@ fun MinecraftRealmsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(38.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF28282A))
-                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.CenterStart
                         ) {
@@ -705,9 +705,9 @@ fun MinecraftRealmsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(38.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF28282A))
-                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.CenterStart
                         ) {
@@ -735,9 +735,9 @@ fun MinecraftRealmsScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(38.dp)
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF28282A))
-                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                 .padding(horizontal = 10.dp),
                             contentAlignment = Alignment.CenterStart
                         ) {

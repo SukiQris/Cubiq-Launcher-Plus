@@ -443,7 +443,7 @@ private fun FavoritesFilter(
 ) {
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(3.dp),
+        shape = RoundedCornerShape(4.dp),
         color = Color(0xFF1E1E20),
         border = BorderStroke(1.dp, Color(0xFF383838))
     ) {
@@ -474,7 +474,7 @@ private fun FavoritesFilter(
                         modifier = Modifier.size(16.dp)
                     )
                 },
-                shape = RoundedCornerShape(3.dp)
+                shape = RoundedCornerShape(4.dp)
             )
 
             val favAccent = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent
@@ -493,11 +493,11 @@ private fun FavoritesFilter(
                         modifier = Modifier
                             .weight(1f)
                             .height(28.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSel) favAccentBtn else Color(0xFF262628))
                             .border(
                                 BorderStroke(1.dp, if (isSel) favAccent else Color(0xFF383838)),
-                                RoundedCornerShape(2.dp)
+                                RoundedCornerShape(4.dp)
                             )
                             .clickable { viewModel.platformFilter = p },
                         contentAlignment = Alignment.Center
@@ -520,11 +520,11 @@ private fun FavoritesFilter(
                         modifier = Modifier
                             .weight(0.9f)
                             .height(28.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSel) favAccentBtn else Color(0xFF262628))
                             .border(
                                 BorderStroke(1.dp, if (isSel) favAccent else Color(0xFF383838)),
-                                RoundedCornerShape(2.dp)
+                                RoundedCornerShape(4.dp)
                             )
                             .clickable { viewModel.sortBy = s },
                         contentAlignment = Alignment.Center
@@ -559,11 +559,11 @@ private fun FavoritesFilter(
                         val isSel = viewModel.modloaderFilter.contains(loader)
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(if (isSel) favAccentBtn else Color(0xFF262628))
                                 .border(
                                     BorderStroke(1.dp, if (isSel) favAccent else Color(0xFF383838)),
-                                    RoundedCornerShape(2.dp)
+                                    RoundedCornerShape(4.dp)
                                 )
                                 .clickable {
                                     viewModel.modloaderFilter = if (isSel) {

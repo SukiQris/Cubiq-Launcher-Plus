@@ -1,8 +1,10 @@
 <div align="center">
 
-# Cubiq Launcher Plus
+# Cubiq Launcher Plus (Unofficial)
 
-**Fork of Cubiq Launcher for Android with a cleaner Download Hub, fresh icons, and release builds.**
+**Unofficial fork of Cubiq Launcher for Android with a cleaner Download Hub, fresh icons, and release builds.**
+
+> ⚠️ **Unofficial build.** Not made, endorsed, or supported by the original Cubiq Launcher team. Do not report bugs of this build to them.
 
 [![Release](https://img.shields.io/github/v/release/SukiQris/Cubiq-Launcher-Plus?style=flat-square&color=f5b301)](https://github.com/SukiQris/Cubiq-Launcher-Plus/releases/latest)
 [![Platform](https://img.shields.io/badge/Android-8.0+-green?style=flat-square&logo=android&logoColor=white)](https://github.com/SukiQris/Cubiq-Launcher-Plus)
@@ -24,7 +26,11 @@
 | Search Name | Side panel, above filters | **Left of the page counter**, same look and height |
 | Game Version filter | Text box with suggestions | **Dropdown** like Sort by / Platform, includes **26.3** and **26.4** |
 | Import modpack | Filter panel | Button **below Game Version**, Modpack page only |
-| Download Hub header and tabs | Tall | **Shorter** |
+| Download Hub header and tabs | Tall | **Shorter**, tabs share the full width |
+| Tab headers (Settings, Versions, Multiplayer, Home) | Mixed styles | **Same compact tab row** everywhere |
+| Button corners | Mixed radii | **One 4dp radius** |
+| In-game chat (T) | Keyboard covers the chat box | **Game view lifts above the keyboard**, chat only |
+| Typing and deleting in chat | Text could turn random when deleting | **Fixed** |
 | Result cards | Padded on the right | **Wider**, reach the right edge |
 | Project page (Mod, Modpack, etc.) | Left and right panels at different heights | **Same height and style** |
 | CI build | Debug APK | **Release APK** |

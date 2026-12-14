@@ -278,8 +278,8 @@ fun MinecraftButton(
     Box(
         modifier = modifier
             .offset { IntOffset(0, if (actuallyPressed) 2 else 0) }
-            .clip(RoundedCornerShape(3.dp))
-            .border(BorderStroke(1.5.dp, outerBorder), RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
+            .border(BorderStroke(1.5.dp, outerBorder), RoundedCornerShape(4.dp))
             .background(Brush.verticalGradient(gradientBody))
             .drawWithContent {
                 drawContent()
@@ -406,8 +406,8 @@ fun MinecraftBlockCard(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(3.dp))
-            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
+            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(4.dp))
             .background(backgroundColor)
             .drawWithContent {
                 drawContent()
@@ -523,7 +523,7 @@ fun MinecraftPCBottomNavBar(
                         contentDescription = "Settings",
                         modifier = Modifier
                             .size(26.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                     )
                 },
                 label = "Settings",
@@ -684,9 +684,9 @@ fun MinecraftLinearProgressBar(
     BoxWithConstraints(
         modifier = modifier
             .height(height)
-            .clip(RoundedCornerShape(2.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(trackColor)
-            .border(BorderStroke(1.dp, borderColor), RoundedCornerShape(2.dp))
+            .border(BorderStroke(1.dp, borderColor), RoundedCornerShape(4.dp))
     ) {
         val totalWidth = maxWidth
         if (progress != null) {
@@ -759,8 +759,8 @@ fun MinecraftPixelBorderContainer(
 ) {
     Box(
         modifier = modifier
-            .clip(RoundedCornerShape(3.dp))
-            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
+            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(4.dp))
     ) {
         content()
     }

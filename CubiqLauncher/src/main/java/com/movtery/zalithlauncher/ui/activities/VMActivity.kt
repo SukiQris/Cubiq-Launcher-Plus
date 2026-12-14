@@ -1843,6 +1843,8 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
         val inputArea by withHandler { inputArea }.collectAsStateWithLifecycle()
 
+        val chatOpen by com.movtery.zalithlauncher.game.input.ChatInputState.isOpen.collectAsStateWithLifecycle()
+
         val density = LocalDensity.current
 
 
@@ -1917,9 +1919,14 @@ class VMActivity : BaseAppCompatActivity(), SurfaceTextureListener, SurfaceHolde
 
                     .absoluteOffset {
 
+                        val imeHeight = imeInsets.getBottom(this@absoluteOffset)
+
+                        //聊天框打开时，游戏画面整体上移到键盘上方
+
+                        if (chatOpen && imeHeight > 0) return@absoluteOffset IntOffset(0, -imeHeight)
+
                         val area = inputArea ?: return@absoluteOffset IntOffset.Zero
 
-                        val imeHeight = imeInsets.getBottom(this@absoluteOffset)
 
                         val bottomDistance = screenSize.height - area.bottom
 

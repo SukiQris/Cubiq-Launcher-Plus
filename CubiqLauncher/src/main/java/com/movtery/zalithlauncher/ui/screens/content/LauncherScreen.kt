@@ -1782,7 +1782,7 @@ fun LauncherScreen(
 
 
 
-                                                            .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                                            .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
 
 
 
@@ -2496,7 +2496,7 @@ private fun MinecraftLaunchLoadingOverlay() {
 
 
 
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -2504,7 +2504,7 @@ private fun MinecraftLaunchLoadingOverlay() {
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(2.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
 
 
 
@@ -3173,7 +3173,7 @@ private fun TopAccountHeader(
 
 
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3281,7 +3281,7 @@ private fun TopAccountHeader(
 
 
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3289,7 +3289,7 @@ private fun TopAccountHeader(
 
 
 
-                        .border(BorderStroke(1.dp, Color(0xFF2A2A2D)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF2A2A2D)), RoundedCornerShape(4.dp))
 
 
 
@@ -3377,7 +3377,7 @@ private fun TopAccountHeader(
 
 
 
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3405,7 +3405,7 @@ private fun TopAccountHeader(
 
 
 
-                                    RoundedCornerShape(3.dp)
+                                    RoundedCornerShape(4.dp)
 
 
 
@@ -3525,7 +3525,7 @@ private fun TopAccountHeader(
 
 
 
-                                        .clip(RoundedCornerShape(2.dp))
+                                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3657,7 +3657,7 @@ private fun TopAccountHeader(
 
 
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3665,7 +3665,7 @@ private fun TopAccountHeader(
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF2563EB)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF2563EB)), RoundedCornerShape(4.dp))
 
 
 
@@ -3849,7 +3849,7 @@ private fun TopAccountHeader(
 
 
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3969,7 +3969,7 @@ private fun TopAccountHeader(
 
 
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -3977,7 +3977,7 @@ private fun TopAccountHeader(
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF0284C7)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF0284C7)), RoundedCornerShape(4.dp))
 
 
 
@@ -4021,7 +4021,7 @@ private fun TopAccountHeader(
 
 
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -4141,7 +4141,7 @@ private fun TopAccountHeader(
 
 
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -4149,7 +4149,7 @@ private fun TopAccountHeader(
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF16A34A)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF16A34A)), RoundedCornerShape(4.dp))
 
 
 
@@ -4193,7 +4193,7 @@ private fun TopAccountHeader(
 
 
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -4313,7 +4313,7 @@ private fun TopAccountHeader(
 
 
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -4321,7 +4321,7 @@ private fun TopAccountHeader(
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF38383B)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF38383B)), RoundedCornerShape(4.dp))
 
 
 
@@ -4846,141 +4846,21 @@ private fun TopAccountHeader(
 
 
 private fun SubNavigationTabs(
-
-
-
     activeTab: Int,
-
-
-
     onTabSelected: (Int) -> Unit
-
-
-
 ) {
-
-
-
     // -1: Play, 0: Installations, 1: Skins, 2: Patch Notes
-
-
-
     val tabs = listOf(
-
-
-
         Pair("Play", -1),
-
-
-
         Pair("Installations", 0),
-
-
-
         Pair("Skins", 1),
-
-
-
         Pair("Patch Notes", 2)
-
-
-
     )
-
-
-
-
-
-
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.Transparent)
-            .padding(horizontal = 6.dp, vertical = 2.dp),
-        horizontalArrangement = Arrangement.SpaceEvenly,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        tabs.forEach { (title, tabIndex) ->
-            val isSelected = activeTab == tabIndex
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .clip(RoundedCornerShape(3.dp))
-                    .clickable {
-                        com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                        onTabSelected(tabIndex)
-                    }
-                    .padding(horizontal = 4.dp, vertical = 5.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = title,
-                    color = if (isSelected) Color.White else Color(0xFF9E9E9E),
-                    fontFamily = MinecraftFontFamily,
-                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-                    fontSize = 11.5.sp,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                )
-                Spacer(modifier = Modifier.height(3.dp))
-                if (isSelected) {
-
-
-
-                    Box(
-
-
-
-                        modifier = Modifier
-
-
-
-                            .width(36.dp)
-
-
-
-                            .height(2.5.dp)
-
-
-
-                            .clip(RoundedCornerShape(1.dp))
-
-
-
-                            .background(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent)
-
-
-
-                    )
-
-
-
-                } else {
-
-
-
-                    Spacer(modifier = Modifier.height(2.5.dp))
-
-
-
-                }
-
-
-
-            }
-
-
-
-        }
-
-
-
-    }
-
-
-
+    com.movtery.zalithlauncher.ui.components.HubTabRow(
+        labels = tabs.map { it.first },
+        selectedIndex = tabs.indexOfFirst { it.second == activeTab },
+        onSelect = { onTabSelected(tabs[it].second) }
+    )
 }
 
 
@@ -5164,11 +5044,11 @@ private fun HeroMinecraftCard(
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .padding(10.dp)
-                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(3.dp))
+                    .clip(androidx.compose.foundation.shape.RoundedCornerShape(4.dp))
                     .background(Color(0xCC1A1A1C))
                     .border(
                         androidx.compose.foundation.BorderStroke(1.dp, if (autoScroll) heroColors.accent else Color(0xFF444444)),
-                        androidx.compose.foundation.shape.RoundedCornerShape(3.dp)
+                        androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
                     )
                     .clickable {
                         com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
@@ -5307,7 +5187,7 @@ private fun HeroMinecraftCard(
 
 
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -5315,7 +5195,7 @@ private fun HeroMinecraftCard(
 
 
 
-                        .border(BorderStroke(1.5.dp, Color(0xFF444444)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.5.dp, Color(0xFF444444)), RoundedCornerShape(4.dp))
 
 
 
@@ -5775,7 +5655,7 @@ private fun InstalledVersionsSection(
 
 
 
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -6092,7 +5972,7 @@ private fun InstalledVersionsSection(
 
 
 
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -6100,7 +5980,7 @@ private fun InstalledVersionsSection(
 
 
 
-                                .border(BorderStroke(1.dp, if (isSelected) selectedAccent else Color(0xFF383838)), RoundedCornerShape(3.dp)),
+                                .border(BorderStroke(1.dp, if (isSelected) selectedAccent else Color(0xFF383838)), RoundedCornerShape(4.dp)),
 
 
 
@@ -6287,7 +6167,7 @@ private fun InstalledVersionsSection(
                                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                     if (modCount > 0) {
                                         androidx.compose.material3.Surface(
-                                            shape = RoundedCornerShape(3.dp),
+                                            shape = RoundedCornerShape(4.dp),
                                             color = Color(0xFF28223D),
                                             border = BorderStroke(1.dp, Color(0xFF534680))
                                         ) {
@@ -6302,7 +6182,7 @@ private fun InstalledVersionsSection(
                                     }
                                     if (hasOptions) {
                                         androidx.compose.material3.Surface(
-                                            shape = RoundedCornerShape(3.dp),
+                                            shape = RoundedCornerShape(4.dp),
                                             color = Color(0xFF1A2E22),
                                             border = BorderStroke(1.dp, Color(0xFF3A7D4E))
                                         ) {
@@ -6488,11 +6368,11 @@ internal fun MinecraftPixelBorderContainer(
 
 
 
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
 
 
 
-            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.5.dp, borderColor), RoundedCornerShape(4.dp))
 
 
 
@@ -7086,7 +6966,7 @@ private fun NewsSecurityDialog(
 
 
 
-                        .clip(RoundedCornerShape(3.dp)),
+                        .clip(RoundedCornerShape(4.dp)),
 
 
 
@@ -7412,9 +7292,9 @@ fun CompactBackgroundDownloadBar(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 3.dp)
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color(0xFF1E1E20))
-            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
             .clickable {
                 if (isHorizonOnly) {
                     HorizonSetupNavState.showDialog = true
@@ -7818,7 +7698,7 @@ fun CompactBackgroundDownloadBar(
 
 
 
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -7910,7 +7790,7 @@ fun CompactBackgroundDownloadBar(
 
 
 
-                    .clip(RoundedCornerShape(2.dp))
+                    .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -7918,7 +7798,7 @@ fun CompactBackgroundDownloadBar(
 
 
 
-                    .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(2.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF444448)), RoundedCornerShape(4.dp))
 
 
 
@@ -8141,7 +8021,7 @@ fun PersistentCrashDialog(
 
 
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -8149,7 +8029,7 @@ fun PersistentCrashDialog(
 
 
 
-                            .border(BorderStroke(1.dp, Color(0xFFEF4444)), RoundedCornerShape(3.dp)),
+                            .border(BorderStroke(1.dp, Color(0xFFEF4444)), RoundedCornerShape(4.dp)),
 
 
 
@@ -8315,7 +8195,7 @@ fun PersistentCrashDialog(
 
 
 
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -8323,7 +8203,7 @@ fun PersistentCrashDialog(
 
 
 
-                        .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(3.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(4.dp))
 
 
 

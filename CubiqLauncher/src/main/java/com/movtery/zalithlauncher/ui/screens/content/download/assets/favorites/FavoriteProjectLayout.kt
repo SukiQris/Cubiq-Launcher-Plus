@@ -74,7 +74,7 @@ fun FavoriteProjectLayout(
     onClick: () -> Unit,
     onUnfavorite: () -> Unit,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(3.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     influencedByBackground: Boolean = true,
     color: Color = Color(0xFF1A1A1C),
     contentColor: Color = Color.White,
@@ -116,7 +116,7 @@ fun FavoriteProjectLayout(
         ) {
             AssetsIcon(
                 modifier = Modifier
-                    .clip(shape = RoundedCornerShape(3.dp))
+                    .clip(shape = RoundedCornerShape(4.dp))
                     .align(Alignment.CenterVertically),
                 size = 72.dp,
                 iconUrl = iconUrl

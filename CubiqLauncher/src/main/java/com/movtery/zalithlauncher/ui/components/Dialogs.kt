@@ -137,7 +137,7 @@ fun MinecraftDialogContainer(
                     .widthIn(min = 310.dp, max = 480.dp)
                     .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
                     .wrapContentHeight(),
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(4.dp),
                 color = Color(0xFF1E1E20),
                 contentColor = Color.White,
                 border = BorderStroke(1.5.dp, Color(0xFF3C3B3B)),
@@ -386,7 +386,7 @@ fun SimpleEditDialog(
                     .widthIn(min = 310.dp, max = 460.dp)
                     .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
                     .wrapContentHeight(),
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(4.dp),
                 color = Color(0xFF1E1E20),
                 contentColor = Color.White,
                 border = BorderStroke(1.5.dp, Color(0xFF3C3B3B)),
@@ -471,7 +471,7 @@ fun SimpleEditDialog(
                     .widthIn(min = 310.dp, max = 460.dp)
                     .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
                     .wrapContentHeight(),
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(4.dp),
                 color = Color(0xFF1E1E20),
                 contentColor = Color.White,
                 border = BorderStroke(1.5.dp, Color(0xFF3C3B3B)),
@@ -673,7 +673,7 @@ fun <T> SimpleListDialog(
                     .widthIn(min = 310.dp, max = 460.dp)
                     .heightIn(max = (maxHeight - 12.dp).coerceAtMost(rememberDialogMaxHeight()))
                     .wrapContentHeight(),
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(4.dp),
                 color = Color(0xFF1E1E20),
                 contentColor = Color.White,
                 border = BorderStroke(1.5.dp, Color(0xFF3C3B3B)),
@@ -779,7 +779,7 @@ fun ProgressDialog(
     Dialog(onDismissRequest = {}) {
         Surface(
             modifier = Modifier.widthIn(min = 280.dp, max = 420.dp),
-            shape = RoundedCornerShape(3.dp),
+            shape = RoundedCornerShape(4.dp),
             color = Color(0xFF1E1E20),
             contentColor = Color.White,
             border = BorderStroke(1.5.dp, Color(0xFF3C3B3B)),
@@ -842,9 +842,9 @@ fun OpenLinkDialog(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(3.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .background(Color(0xFF141416))
-                .border(BorderStroke(1.dp, Color(0xFF2E3038)), RoundedCornerShape(3.dp))
+                .border(BorderStroke(1.dp, Color(0xFF2E3038)), RoundedCornerShape(4.dp))
                 .padding(horizontal = 12.dp, vertical = 10.dp)
         ) {
             val scrollState = rememberScrollState()

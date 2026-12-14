@@ -83,7 +83,7 @@ fun InstalledModBadge(
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(2.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(color),
         contentAlignment = Alignment.Center
     ) {
@@ -106,7 +106,7 @@ fun PlatformIdentifier(
     iconSize: Dp = 12.dp,
     color: Color = platform.getBrandColor(),
     contentColor: Color = platform.getBrandContentColor(),
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     textStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily)
 ) {
     BasicIdentifier(
@@ -155,7 +155,7 @@ fun ClassesIdentifier(
     iconSize: Dp = 12.dp,
     color: Color = Color(0xFF262628),
     contentColor: Color = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent,
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     textStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily)
 ) {
     BasicIdentifier(
@@ -194,7 +194,7 @@ private fun BasicIdentifier(
     iconSize: Dp = 12.dp,
     color: Color = Color(0xFF262628),
     contentColor: Color = Color.White,
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     textStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily),
 ) {
     Surface(
@@ -307,7 +307,7 @@ fun PackIdentifier(
     iconSize: Dp = 12.dp,
     color: Color = Color(0xFF262628),
     contentColor: Color = Color.White,
-    shape: Shape = RoundedCornerShape(2.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     textStyle: TextStyle = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp, fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily)
 ) {
     Surface(

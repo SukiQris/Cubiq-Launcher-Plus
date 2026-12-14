@@ -601,11 +601,11 @@ private fun customDark(
 }
 
 val CubiqShapes = androidx.compose.material3.Shapes(
-    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
-    small = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
-    medium = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
-    large = androidx.compose.foundation.shape.RoundedCornerShape(3.dp),
-    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(3.dp)
+    extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+    small = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+    medium = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+    large = androidx.compose.foundation.shape.RoundedCornerShape(4.dp),
+    extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(4.dp)
 )
 
 @Composable

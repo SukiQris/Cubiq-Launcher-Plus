@@ -450,7 +450,7 @@ fun DownloadAssetsScreen(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (selectedPortraitTab == 0) dlAccentBg else Color(0xFF28282A))
                             .clickable { selectedPortraitTab = 0 }
                             .padding(vertical = 8.dp),
@@ -467,7 +467,7 @@ fun DownloadAssetsScreen(
                     Box(
                         modifier = Modifier
                             .weight(1f)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (selectedPortraitTab == 1) dlAccentBg else Color(0xFF28282A))
                             .clickable { selectedPortraitTab = 1 }
                             .padding(vertical = 8.dp),
@@ -643,9 +643,9 @@ private fun VersionsContent(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(32.dp)
-                                    .clip(RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(Color(0xFF222224))
-                                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                     .padding(horizontal = 6.dp),
                                 contentAlignment = Alignment.CenterStart
                             ) {
@@ -671,11 +671,11 @@ private fun VersionsContent(
                             Box(
                                 modifier = Modifier
                                     .height(32.dp)
-                                    .clip(RoundedCornerShape(3.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(if (viewModel.showOnlyMCRelease) verAccentBg else Color(0xFF222224))
                                     .border(
                                         BorderStroke(1.dp, if (viewModel.showOnlyMCRelease) verAccent else Color(0xFF383838)),
-                                        RoundedCornerShape(3.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable {
                                         viewModel.filterWith(showOnlyMCRelease = !viewModel.showOnlyMCRelease)
@@ -845,13 +845,13 @@ private fun ProjectInfo(
                                         modifier = Modifier
                                             .fillMaxWidth(0.6f)
                                             .height(20.dp)
-                                            .clip(RoundedCornerShape(3.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                     )
                                     ShimmerBox(
                                         modifier = Modifier
                                             .fillMaxWidth(0.9f)
                                             .height(16.dp)
-                                            .clip(RoundedCornerShape(3.dp))
+                                            .clip(RoundedCornerShape(4.dp))
                                     )
                                 }
                             }

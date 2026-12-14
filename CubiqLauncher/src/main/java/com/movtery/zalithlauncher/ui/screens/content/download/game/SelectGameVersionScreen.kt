@@ -373,14 +373,14 @@ private fun VersionHeader(
                 modifier = Modifier
                     .weight(1f)
                     .height(36.dp)
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(Color(0xFF1E1E20))
                     .border(
                         BorderStroke(
                             1.dp,
                             if (versionFilter.id.isNotEmpty()) headerAccent else Color(0xFF383838)
                         ),
-                        RoundedCornerShape(3.dp)
+                        RoundedCornerShape(4.dp)
                     )
                     .padding(horizontal = 8.dp),
                 contentAlignment = Alignment.CenterStart
@@ -429,9 +429,9 @@ private fun VersionHeader(
                 },
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(3.dp))
+                    .clip(RoundedCornerShape(4.dp))
                     .background(Color(0xFF1E1E20))
-                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                    .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
             ) {
                 Icon(
                     painter = painterResource(R.drawable.ic_refresh),
@@ -490,10 +490,10 @@ private fun VersionTypeItem(
     Box(
         modifier = modifier
             .offset { IntOffset(0, if (isPressed) 2 else 0) }
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .border(
                 BorderStroke(1.dp, outerBorder),
-                RoundedCornerShape(3.dp)
+                RoundedCornerShape(4.dp)
             )
             .background(Brush.verticalGradient(bgGradient))
             .drawWithContent {
@@ -586,7 +586,7 @@ private fun VersionItemLayout(
     version: MinecraftVersion,
     onClick: () -> Unit = {},
     onAccessWiki: (String) -> Unit = {},
-    shape: Shape = RoundedCornerShape(3.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     influencedByBackground: Boolean = true,
     color: Color = Color(0xFF1A1A1C),
     contentColor: Color = Color.White,

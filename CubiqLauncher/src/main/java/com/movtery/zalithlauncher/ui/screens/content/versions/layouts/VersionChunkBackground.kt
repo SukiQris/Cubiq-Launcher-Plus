@@ -37,7 +37,7 @@ import androidx.compose.ui.unit.dp
 fun VersionChunkBackground(
     modifier: Modifier = Modifier,
     paddingValues: PaddingValues = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-    shape: Shape = RoundedCornerShape(3.dp),
+    shape: Shape = RoundedCornerShape(4.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(

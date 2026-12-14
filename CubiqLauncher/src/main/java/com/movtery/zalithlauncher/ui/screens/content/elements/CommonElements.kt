@@ -413,7 +413,7 @@ fun TitleTaskFlowDialog(
                             Modifier.fillMaxWidth(0.85f)
                         } else Modifier.widthIn(min = 300.dp, max = 440.dp)
                     ),
-                shape = RoundedCornerShape(3.dp),
+                shape = RoundedCornerShape(4.dp),
                 color = Color(0xFF1E1E20),
                 contentColor = Color.White,
                 border = BorderStroke(1.5.dp, Color(0xFF383838)),
@@ -592,9 +592,9 @@ private fun InstallingTaskItem(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(7.dp)
-                        .clip(RoundedCornerShape(2.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(Color(0xFF141414))
-                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(2.dp))
+                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                 ) {
                     Box(
                         modifier = Modifier

@@ -147,9 +147,9 @@ fun CubiqOnboardingOverlay(
 
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF242428))
-                            .border(BorderStroke(1.dp, Color(0xFF3E3E44)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF3E3E44)), RoundedCornerShape(4.dp))
                             .clickable {
                                 MinecraftSoundHelper.playClickSound()
                                 onFinished()
@@ -173,7 +173,7 @@ fun CubiqOnboardingOverlay(
                             modifier = Modifier
                                 .weight(1f)
                                 .height(4.dp)
-                                .clip(RoundedCornerShape(1.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(if (i <= step) colors.accent else Color(0xFF34343A))
                         )
                     }
@@ -202,11 +202,11 @@ fun CubiqOnboardingOverlay(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .clip(RoundedCornerShape(3.dp))
+                                        .clip(RoundedCornerShape(4.dp))
                                         .background(if (selected) colors.accent.copy(alpha = 0.22f) else Color(0xFF222226))
                                         .border(
                                             BorderStroke(1.2.dp, if (selected) colors.accent else Color(0xFF3A3A40)),
-                                            RoundedCornerShape(3.dp),
+                                            RoundedCornerShape(4.dp),
                                         )
                                         .clickable {
                                             MinecraftSoundHelper.playClickSound()
@@ -294,11 +294,11 @@ fun CubiqOnboardingOverlay(
                                             modifier = Modifier
                                                 .weight(1f)
                                                 .height(52.dp)
-                                                .clip(RoundedCornerShape(3.dp))
+                                                .clip(RoundedCornerShape(4.dp))
                                                 .background(if (selected) colors.accent.copy(alpha = 0.24f) else Color(0xFF222226))
                                                 .border(
                                                     BorderStroke(1.2.dp, if (selected) colors.accent else Color(0xFF3A3A40)),
-                                                    RoundedCornerShape(3.dp),
+                                                    RoundedCornerShape(4.dp),
                                                 )
                                                 .clickable {
                                                     MinecraftSoundHelper.playClickSound()
@@ -360,9 +360,9 @@ fun CubiqOnboardingOverlay(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(3.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF222226))
-                                .border(BorderStroke(1.dp, Color(0xFF3E3E44)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF3E3E44)), RoundedCornerShape(4.dp))
                                 .padding(12.dp),
                         ) {
                             Row(
@@ -443,9 +443,9 @@ private fun CubiqOnboardingToggleRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(3.dp))
+            .clip(RoundedCornerShape(4.dp))
             .background(Color(0xFF222226))
-            .border(BorderStroke(1.dp, if (checked) accent.copy(alpha = 0.6f) else Color(0xFF3A3A40)), RoundedCornerShape(3.dp))
+            .border(BorderStroke(1.dp, if (checked) accent.copy(alpha = 0.6f) else Color(0xFF3A3A40)), RoundedCornerShape(4.dp))
             .clickable {
                 MinecraftSoundHelper.playClickSound()
                 onToggle()
@@ -471,9 +471,9 @@ private fun CubiqOnboardingToggleRow(
         }
         Box(
             modifier = Modifier
-                .clip(RoundedCornerShape(2.dp))
+                .clip(RoundedCornerShape(4.dp))
                 .background(if (checked) accent else Color(0xFF323238))
-                .border(BorderStroke(1.dp, if (checked) Color.White.copy(alpha = 0.5f) else Color(0xFF55555E)), RoundedCornerShape(2.dp))
+                .border(BorderStroke(1.dp, if (checked) Color.White.copy(alpha = 0.5f) else Color(0xFF55555E)), RoundedCornerShape(4.dp))
                 .padding(horizontal = 10.dp, vertical = 4.dp),
             contentAlignment = Alignment.Center,
         ) {

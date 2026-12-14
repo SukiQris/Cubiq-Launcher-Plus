@@ -144,9 +144,9 @@ fun UnpackScreen(
                 item {
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(customColors.accentSoft)
-                            .border(BorderStroke(1.dp, customColors.accent.copy(alpha = 0.7f)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, customColors.accent.copy(alpha = 0.7f)), RoundedCornerShape(4.dp))
                             .padding(horizontal = 14.dp, vertical = 4.dp)
                     ) {
                         Text(

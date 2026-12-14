@@ -91,9 +91,9 @@ fun ChangeInstallationIconDialog(
                 items(IsometricBlockIcons.ICONS) { icon ->
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF28282A))
-                            .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(4.dp))
                             .clickable {
                                 MinecraftSoundHelper.playClickSound()
                                 runCatching {

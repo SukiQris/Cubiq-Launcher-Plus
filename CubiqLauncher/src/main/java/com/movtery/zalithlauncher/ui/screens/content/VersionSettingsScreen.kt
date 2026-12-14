@@ -18,6 +18,7 @@
 
 package com.movtery.zalithlauncher.ui.screens.content
 
+import com.movtery.zalithlauncher.ui.components.HubTabRow
 import android.content.Context
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
@@ -365,117 +366,32 @@ private fun VersionSettingsHorizontalTabMenu(
     canUpdateLoader: Boolean,
     isUpdateLoader: Boolean
 ) {
-    val scrollState = rememberScrollState()
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color(0xFF18181A))
-            .horizontalScroll(scrollState)
-            .padding(horizontal = 8.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        settingItems.forEach { item ->
-            if (item.key == NormalNavKey.Versions.UpdateLoader && !canUpdateLoader) {
-                return@forEach
-            }
-            val isSelected = versionsScreenKey === item.key
-            val labelText = if (item.key == NormalNavKey.Versions.UpdateLoader) {
-                if (isUpdateLoader) stringResource(item.textRes) else stringResource(R.string.versions_install_loader)
-            } else {
-                stringResource(item.textRes)
-            }
-
-            val interactionSource = remember { MutableInteractionSource() }
-            val isPressed by interactionSource.collectIsPressedAsState()
-
-            val outerBorder = if (isSelected) Color(0xFF1B4E12) else Color(0xFF38383C)
-            val topHighlight = if (isSelected) {
-                if (isPressed) Color(0xFF194411) else Color(0xFF5AC636)
-            } else {
-                if (isPressed) Color(0xFF1E1E22) else Color(0xFF3E3E44)
-            }
-            val bottomShadow = if (isSelected) {
-                if (isPressed) Color(0xFF5AC636) else Color(0xFF194411)
-            } else {
-                if (isPressed) Color(0xFF3E3E44) else Color(0xFF141416)
-            }
-            val bgGradient = if (isSelected) {
-                if (isPressed) listOf(Color(0xFF286D19), Color(0xFF205814))
-                else listOf(Color(0xFF388E23), Color(0xFF2C741B))
-            } else {
-                if (isPressed) listOf(Color(0xFF1A1A1E), Color(0xFF161618))
-                else listOf(Color(0xFF2A2A2E), Color(0xFF202024))
-            }
-
-            Box(
-                modifier = Modifier
-                    .offset { IntOffset(0, if (isPressed) 2 else 0) }
-                    .clip(RoundedCornerShape(4.dp))
-                    .border(
-                        BorderStroke(1.dp, outerBorder),
-                        RoundedCornerShape(4.dp)
-                    )
-                    .background(Brush.verticalGradient(bgGradient))
-                    .drawWithContent {
-                        drawContent()
-                        val highlightThick = 2.dp.toPx()
-                        val shadowThick = 2.5.dp.toPx()
-                        // Top highlight
-                        drawRect(
-                            color = topHighlight,
-                            topLeft = Offset(0.5f, 0.5f),
-                            size = Size(size.width - 1f, highlightThick)
-                        )
-                        // Bottom shadow
-                        drawRect(
-                            color = bottomShadow,
-                            topLeft = Offset(0.5f, size.height - shadowThick),
-                            size = Size(size.width - 1f, shadowThick)
-                        )
-                    }
-                    .clickable(
-                        interactionSource = interactionSource,
-                        indication = null,
-                        onClick = {
-                            com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-                            if (item.key == NormalNavKey.Versions.UpdateLoader) {
-                                if (isUpdateLoader) {
-                                    NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_update_loader)
-                                } else {
-                                    NormalNavKey.Versions.UpdateLoader.title = androidText(R.string.versions_install_loader)
-                                }
-                            }
-                            backStack.navigateOnce(item.key)
-                        }
-                    )
-                    .padding(horizontal = 11.dp, vertical = 7.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    item.icon()
-                    Text(
-                        text = labelText,
-                        color = if (isSelected) Color.White else Color(0xFFCCCCCC),
-                        fontFamily = MinecraftFontFamily,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
-                        fontSize = 11.5.sp,
-                        style = TextStyle(
-                            shadow = Shadow(
-                                color = if (isSelected) Color(0xFF0F2B0A) else Color.Black,
-                                offset = Offset(1.5f, 1.5f),
-                                blurRadius = 0f
-                            )
-                        )
-                    )
-                }
-            }
+    val items = settingItems.filter { it.key != NormalNavKey.Versions.UpdateLoader || canUpdateLoader }
+    val labels = items.map { item ->
+        if (item.key == NormalNavKey.Versions.UpdateLoader) {
+            if (isUpdateLoader) stringResource(item.textRes) else stringResource(R.string.versions_install_loader)
+        } else {
+            stringResource(item.textRes)
         }
     }
+    HubTabRow(
+        labels = labels,
+        selectedIndex = items.indexOfFirst { versionsScreenKey === it.key },
+        onSelect = { index ->
+            val item = items[index]
+            if (item.key == NormalNavKey.Versions.UpdateLoader) {
+                NormalNavKey.Versions.UpdateLoader.title = if (isUpdateLoader) {
+                    androidText(R.string.versions_update_loader)
+                } else {
+                    androidText(R.string.versions_install_loader)
+                }
+            }
+            backStack.navigateOnce(item.key)
+        },
+        maxDistributed = 6
+    )
 }
+
 
 @Composable
 private fun NavigationUI(

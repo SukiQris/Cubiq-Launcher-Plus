@@ -431,9 +431,9 @@ fun SearchAssetsScreen(
                         modifier = Modifier
                             .weight(1f)
                             .height(36.dp)
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(Color(0xFF262628))
-                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                             .padding(horizontal = 8.dp),
                         contentAlignment = Alignment.CenterStart
                     ) {
@@ -514,11 +514,11 @@ fun SearchAssetsScreen(
                                 modifier = Modifier
                                     .weight(1f)
                                     .height(28.dp)
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(if (isSelected) searchAccentBtn else Color(0xFF262628))
                                     .border(
                                         BorderStroke(1.dp, if (isSelected) searchAccent else Color(0xFF383838)),
-                                        RoundedCornerShape(2.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable {
                                         if (viewModel.searchPlatform != p) {
@@ -556,11 +556,11 @@ fun SearchAssetsScreen(
                         val curVer = viewModel.searchFilter.gameVersion.ifBlank { "All Versions" }
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(if (viewModel.searchFilter.gameVersion.isNotBlank()) searchAccentChip else Color(0xFF262628))
                                 .border(
                                     BorderStroke(1.dp, if (viewModel.searchFilter.gameVersion.isNotBlank()) searchAccent else Color(0xFF383838)),
-                                    RoundedCornerShape(2.dp)
+                                    RoundedCornerShape(4.dp)
                                 )
                                 .clickable { showVerDialog = true }
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -607,7 +607,7 @@ fun SearchAssetsScreen(
                                             listOf("26.4", "26.3", "1.21.4", "1.20.1", "1.19.2", "1.16.5").forEach { v ->
                                                 Box(
                                                     modifier = Modifier
-                                                        .clip(RoundedCornerShape(2.dp))
+                                                        .clip(RoundedCornerShape(4.dp))
                                                         .background(Color(0xFF28282A))
                                                         .clickable {
                                                             verInput = v
@@ -657,11 +657,11 @@ fun SearchAssetsScreen(
                             val currentLoaderName = viewModel.searchFilter.modloader?.getDisplayName() ?: "All Loaders"
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(if (viewModel.searchFilter.modloader != null) searchAccentChip else Color(0xFF262628))
                                     .border(
                                         BorderStroke(1.dp, if (viewModel.searchFilter.modloader != null) searchAccent else Color(0xFF383838)),
-                                        RoundedCornerShape(2.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable { showLoaderMenu = true }
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -707,11 +707,11 @@ fun SearchAssetsScreen(
                             val currentCategoryName = currentCategory?.let { stringResource(it.getDisplayName()) } ?: "All Categories"
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(2.dp))
+                                    .clip(RoundedCornerShape(4.dp))
                                     .background(if (currentCategory != null) searchAccentChip else Color(0xFF262628))
                                     .border(
                                         BorderStroke(1.dp, if (currentCategory != null) searchAccent else Color(0xFF383838)),
-                                        RoundedCornerShape(2.dp)
+                                        RoundedCornerShape(4.dp)
                                     )
                                     .clickable { showCatMenu = true }
                                     .padding(horizontal = 8.dp, vertical = 4.dp)
@@ -758,9 +758,9 @@ fun SearchAssetsScreen(
                         val currentSortName = viewModel.searchFilter.sortField.name
                         Box(
                             modifier = Modifier
-                                .clip(RoundedCornerShape(2.dp))
+                                .clip(RoundedCornerShape(4.dp))
                                 .background(Color(0xFF262628))
-                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(2.dp))
+                                .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                                 .clickable { showSortMenu = true }
                                 .padding(horizontal = 8.dp, vertical = 4.dp)
                         ) {

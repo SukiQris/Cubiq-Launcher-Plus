@@ -508,7 +508,7 @@ private fun ContentFilter(
     val idAccentChip = androidx.compose.ui.graphics.lerp(idAccent, Color(0xFF18181A), 0.78f)
     Surface(
         modifier = modifier,
-        shape = RoundedCornerShape(3.dp),
+        shape = RoundedCornerShape(4.dp),
         color = Color(0xFF1E1E20),
         border = BorderStroke(1.dp, Color(0xFF383838))
     ) {
@@ -528,14 +528,14 @@ private fun ContentFilter(
                     modifier = Modifier
                         .weight(1f)
                         .height(44.dp)
-                        .clip(RoundedCornerShape(3.dp))
+                        .clip(RoundedCornerShape(4.dp))
                         .background(Color(0xFF28282A))
                         .border(
                             BorderStroke(
                                 1.dp,
                                 if (projectId.isNotEmpty()) idAccent else Color(0xFF444444)
                             ),
-                            RoundedCornerShape(3.dp)
+                            RoundedCornerShape(4.dp)
                         )
                         .padding(horizontal = 10.dp),
                     contentAlignment = Alignment.CenterStart
@@ -589,11 +589,11 @@ private fun ContentFilter(
                         modifier = Modifier
                             .weight(1f)
                             .height(32.dp)
-                            .clip(RoundedCornerShape(2.dp))
+                            .clip(RoundedCornerShape(4.dp))
                             .background(if (isSelected) idAccentChip else Color(0xFF222224))
                             .border(
                                 BorderStroke(1.dp, if (isSelected) idAccent else Color(0xFF383838)),
-                                RoundedCornerShape(2.dp)
+                                RoundedCornerShape(4.dp)
                             )
                             .clickable { onPlatformChange(plat) },
                         contentAlignment = Alignment.Center

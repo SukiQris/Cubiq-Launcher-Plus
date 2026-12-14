@@ -463,6 +463,8 @@ public class CallbackBridge {
 
 
     public static void sendKeycode(int keycode, char keychar, int scancode, int modifiers, boolean isDown) {
+        com.movtery.zalithlauncher.game.input.ChatInputState.onKey(keycode, isDown,
+                com.movtery.zalithlauncher.ui.control.input.TouchCharInput.isActive());
         if (sNativeInputListener != null) {
             sNativeInputListener.onKey(keycode, keychar, scancode, modifiers, isDown);
             return;

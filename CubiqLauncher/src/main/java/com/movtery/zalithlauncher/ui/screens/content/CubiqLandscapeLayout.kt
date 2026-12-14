@@ -1847,7 +1847,7 @@ fun LandscapePlayScreen(
                             modifier = Modifier
                                 .width(280.dp)
                                 .background(Color(0xFF1C1C1E))
-                                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(3.dp))
+                                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
                         ) {
                             if (allVersions.isEmpty()) {
                                 DropdownMenuItem(
@@ -2435,7 +2435,7 @@ fun ForkWarningDialog(
 
 
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -2443,7 +2443,7 @@ fun ForkWarningDialog(
 
 
 
-                            .border(BorderStroke(1.dp, Color(0xFFFFCC00)), RoundedCornerShape(3.dp)),
+                            .border(BorderStroke(1.dp, Color(0xFFFFCC00)), RoundedCornerShape(4.dp)),
 
 
 
@@ -2631,7 +2631,7 @@ fun ForkWarningDialog(
 
 
 
-                            .clip(RoundedCornerShape(3.dp))
+                            .clip(RoundedCornerShape(4.dp))
 
 
 
@@ -2639,7 +2639,7 @@ fun ForkWarningDialog(
 
 
 
-                            .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(3.dp))
+                            .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(4.dp))
 
 
 

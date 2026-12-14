@@ -38,6 +38,8 @@ import androidx.compose.foundation.layout.Box
 
 import androidx.compose.foundation.layout.Column
 
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Row
 
 import androidx.compose.foundation.layout.Spacer
@@ -2072,938 +2074,441 @@ private fun isVersionSupportedForLoader(version: String, loader: String): Boolea
 
 
 @Composable
-
 private fun NewInstallationDialog(
-
     latestVersion: String,
-
     onDismiss: () -> Unit,
-
     onAddModPackClick: () -> Unit,
-
     onCreate: (name: String, version: String, loader: String, iconRes: Int, iconId: String) -> Unit
-
 ) {
-
     var name by remember { mutableStateOf("") }
-
     var selectedVersion by remember { mutableStateOf(if (latestVersion.isNotBlank()) latestVersion else "1.21.4") }
-
     var selectedLoader by remember { mutableStateOf("Vanilla") }
-
     var selectedIconId by remember { mutableStateOf("grass") }
-
     val blockIcons = IsometricBlockIcons.ICONS
-
     val selectedIconRes = IsometricBlockIcons.getDrawableById(selectedIconId)
-
+    var showIconPicker by remember { mutableStateOf(false) }
     var showVersionPicker by remember { mutableStateOf(false) }
-
     var versionSearchQuery by remember { mutableStateOf("") }
-
     var filterOnlyReleases by remember { mutableStateOf(true) }
 
-
-
     var allManifestVersions by remember {
-
         mutableStateOf<List<com.movtery.zalithlauncher.game.versioninfo.models.VersionManifest.Version>>(emptyList())
-
     }
-
-
 
     LaunchedEffect(Unit) {
-
         runCatching {
-
             val manifest = MinecraftVersions.getVersionManifest(false)
-
             allManifestVersions = manifest.versions
-
         }.onFailure {
-
             // Offline fallback
-
             allManifestVersions = listOf(
-
                 "1.21.4", "1.21.3", "1.21.2", "1.21.1", "1.21",
-
                 "1.20.6", "1.20.4", "1.20.2", "1.20.1", "1.20",
-
                 "1.19.4", "1.19.2", "1.18.2", "1.16.5", "1.12.2", "1.10", "1.8.9", "1.7.10"
-
             ).map { id ->
-
                 com.movtery.zalithlauncher.game.versioninfo.models.VersionManifest.Version(
-
                     id = id,
-
                     type = "release",
-
                     url = "",
-
                     time = "",
-
                     releaseTime = ""
-
                 )
-
             }
-
         }
-
     }
-
-
 
     val filteredVersions = remember(allManifestVersions, versionSearchQuery, filterOnlyReleases) {
-
         allManifestVersions.filter { ver ->
-
             val matchesType = !filterOnlyReleases || ver.type == "release"
-
             val matchesQuery = versionSearchQuery.isBlank() || ver.id.contains(versionSearchQuery.trim(), ignoreCase = true)
-
             matchesType && matchesQuery
-
         }
-
     }
-
-
 
     val allLoaders = listOf("Vanilla", "OptiFine", "Fabric", "Forge", "NeoForge", "Quilt")
-
     val availableLoaders = remember(selectedVersion) {
-
         allLoaders.filter { isVersionSupportedForLoader(selectedVersion, it) }
-
     }
-
-
-
     LaunchedEffect(availableLoaders) {
-
-        if (selectedLoader !in availableLoaders) {
-
-            selectedLoader = "Vanilla"
-
-        }
-
+        if (selectedLoader !in availableLoaders) selectedLoader = "Vanilla"
     }
 
+    val accent = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent
+    val mcGreen = Color(0xFF0B8A3F)
+    val fieldBg = Color(0xFF121212)
+    val labelStyle = TextStyle(color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp)
 
-
-    AlertDialog(
-
+    androidx.compose.ui.window.Dialog(
         onDismissRequest = onDismiss,
-
-        containerColor = Color(0xFF1E1E20),
-
-        title = {
-
-            Text(
-
-                text = "CREATE NEW INSTALLATION",
-
-                color = Color.White,
-
-                fontFamily = MinecraftFontFamily,
-
-                fontWeight = FontWeight.Bold,
-
-                fontSize = 15.sp
-
-            )
-
-        },
-
-        text = {
-
-            Column(
-
-                modifier = Modifier
-
-                    .fillMaxWidth()
-
-                    .verticalScrollWithBar(rememberScrollState()),
-
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-
-            ) {
-
-                // 1. Icon Selection Grid
-
-                Text(
-
-                    text = "INSTALLATION ICON",
-
-                    color = Color(0xFFAAAAAA),
-
-                    fontFamily = MinecraftFontFamily,
-
-                    fontSize = 11.sp
-
-                )
-
-                Row(
-
-                    modifier = Modifier
-
-                        .fillMaxWidth()
-
-                        .horizontalScroll(rememberScrollState()),
-
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-
-                ) {
-
-                    blockIcons.forEach { iconItem ->
-
-                        val isSelected = selectedIconId == iconItem.id
-
-                        Box(
-
-                            modifier = Modifier
-
-                                .size(48.dp)
-
-                                .clip(RoundedCornerShape(4.dp))
-
-                                .background(if (isSelected) Color(0xFF2E4C22) else Color(0xFF262628))
-
-                                .border(
-
-                                    BorderStroke(
-
-                                        if (isSelected) 2.dp else 1.dp,
-
-                                        if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF383838)
-
-                                    ),
-
-                                    RoundedCornerShape(4.dp)
-
-                                )
-
-                                .clickable { selectedIconId = iconItem.id },
-
-                            contentAlignment = Alignment.Center
-
-                        ) {
-
-                            Image(
-
-                                painter = painterResource(iconItem.drawableRes),
-
-                                contentDescription = iconItem.name,
-
-                                modifier = Modifier.size(36.dp)
-
-                            )
-
-                        }
-
-                    }
-
-                }
-
-
-
-                // 2. Name
-
-                Text(
-
-                    text = "INSTALLATION NAME",
-
-                    color = Color(0xFFAAAAAA),
-
-                    fontFamily = MinecraftFontFamily,
-
-                    fontSize = 11.sp
-
-                )
-
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false
+        )
+    ) {
+        androidx.compose.material3.Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Color(0xFF313233)
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                // Header: centered title + close
                 Box(
-
                     modifier = Modifier
-
                         .fillMaxWidth()
-
-                        .height(40.dp)
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF28282A))
-
-                        .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
-
-                        .padding(horizontal = 10.dp),
-
-                    contentAlignment = Alignment.CenterStart
-
+                        .height(44.dp)
+                        .background(Color(0xFF2B2C2D)),
+                    contentAlignment = Alignment.Center
                 ) {
-
-                    BasicTextField(
-
-                        value = name,
-
-                        onValueChange = { name = it },
-
-                        modifier = Modifier.fillMaxWidth(),
-
-                        singleLine = true,
-
-                        textStyle = TextStyle(
-
-                            color = Color.White,
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontSize = 12.sp
-
-                        ),
-
-                        cursorBrush = SolidColor(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent),
-
-                        decorationBox = { innerTextField ->
-
-                            if (name.isEmpty()) {
-
-                                Text(
-
-                                    text = "$selectedVersion $selectedLoader",
-
-                                    color = Color(0xFF666666),
-
-                                    fontFamily = MinecraftFontFamily,
-
-                                    fontSize = 12.sp
-
-                                )
-
-                            }
-
-                            innerTextField()
-
-                        }
-
-                    )
-
-                }
-
-
-
-                // 3. Version Picker Selector
-
-                Text(
-
-                    text = "MINECRAFT VERSION",
-
-                    color = Color(0xFFAAAAAA),
-
-                    fontFamily = MinecraftFontFamily,
-
-                    fontSize = 11.sp
-
-                )
-
-
-
-                Row(
-
-                    modifier = Modifier
-
-                        .fillMaxWidth()
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF28282A))
-
-                        .border(BorderStroke(1.dp, Color(0xFF3C3C3E)), RoundedCornerShape(4.dp))
-
-                        .clickable { showVersionPicker = !showVersionPicker }
-
-                        .padding(horizontal = 12.dp, vertical = 10.dp),
-
-                    horizontalArrangement = Arrangement.SpaceBetween,
-
-                    verticalAlignment = Alignment.CenterVertically
-
-                ) {
-
                     Text(
-
-                        text = "Minecraft $selectedVersion",
-
-                        color = com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent,
-
-                        fontFamily = MinecraftFontFamily,
-
-                        fontWeight = FontWeight.Bold,
-
-                        fontSize = 13.sp
-
-                    )
-
-                    Text(
-
-                        text = if (showVersionPicker) "▲" else "▼",
-
+                        text = "Create new installation",
                         color = Color.White,
-
-                        fontSize = 11.sp
-
+                        fontFamily = MinecraftFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 14.sp
                     )
-
-                }
-
-
-
-                // If Version Picker Expanded: Show real versions list with search & release filter
-
-                if (showVersionPicker) {
-
-                    Column(
-
-                        modifier = Modifier
-
-                            .fillMaxWidth()
-
-                            .height(220.dp)
-
-                            .clip(RoundedCornerShape(4.dp))
-
-                            .background(Color(0xFF18181A))
-
-                            .border(BorderStroke(1.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
-
-                            .padding(8.dp)
-
+                    androidx.compose.material3.IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.align(Alignment.CenterEnd).padding(end = 6.dp).size(36.dp)
                     ) {
-
-                        // Version Search Input
-
-                        Box(
-
-                            modifier = Modifier
-
-                                .fillMaxWidth()
-
-                                .height(36.dp)
-
-                                .clip(RoundedCornerShape(4.dp))
-
-                                .background(Color(0xFF222224))
-
-                                .border(BorderStroke(1.dp, Color(0xFF333333)), RoundedCornerShape(4.dp))
-
-                                .padding(horizontal = 8.dp),
-
-                            contentAlignment = Alignment.CenterStart
-
-                        ) {
-
-                            BasicTextField(
-
-                                value = versionSearchQuery,
-
-                                onValueChange = { versionSearchQuery = it },
-
-                                modifier = Modifier.fillMaxWidth(),
-
-                                singleLine = true,
-
-                                textStyle = TextStyle(
-
-                                    color = Color.White,
-
-                                    fontFamily = MinecraftFontFamily,
-
-                                    fontSize = 11.sp
-
-                                ),
-
-                                cursorBrush = SolidColor(com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent),
-
-                                decorationBox = { innerTextField ->
-
-                                    if (versionSearchQuery.isEmpty()) {
-
-                                        Text(
-
-                                            text = "Search version (1.20, 1.16, 1.10...)",
-
-                                            color = Color(0xFF777777),
-
-                                            fontFamily = MinecraftFontFamily,
-
-                                            fontSize = 11.sp
-
-                                        )
-
-                                    }
-
-                                    innerTextField()
-
-                                }
-
-                            )
-
-                        }
-
-
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-
-
-                        // Type Filter Chips: Releases vs Snapshots
-
-                        Row(
-
-                            modifier = Modifier.fillMaxWidth(),
-
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-
-                        ) {
-
-                            Box(
-
-                                modifier = Modifier
-
-                                    .weight(1f)
-
-                                    .clip(RoundedCornerShape(4.dp))
-
-                                    .background(if (filterOnlyReleases) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF28282A))
-
-                                    .clickable { filterOnlyReleases = true }
-
-                                    .padding(vertical = 4.dp),
-
-                                contentAlignment = Alignment.Center
-
-                            ) {
-
-                                Text("Releases", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 10.sp)
-
-                            }
-
-                            Box(
-
-                                modifier = Modifier
-
-                                    .weight(1f)
-
-                                    .clip(RoundedCornerShape(4.dp))
-
-                                    .background(if (!filterOnlyReleases) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.85f) else Color(0xFF28282A))
-
-                                    .clickable { filterOnlyReleases = false }
-
-                                    .padding(vertical = 4.dp),
-
-                                contentAlignment = Alignment.Center
-
-                            ) {
-
-                                Text("All (Snapshots)", color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 10.sp)
-
-                            }
-
-                        }
-
-
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
-
-
-                        // Scrollable Versions List
-
-                        LazyColumn(
-
-                            modifier = Modifier.fillMaxSize(),
-
-                            verticalArrangement = Arrangement.spacedBy(4.dp)
-
-                        ) {
-
-                            items(filteredVersions) { ver ->
-
-                                val isSelected = selectedVersion == ver.id
-
-                                Row(
-
-                                    modifier = Modifier
-
-                                        .fillMaxWidth()
-
-                                        .clip(RoundedCornerShape(4.dp))
-
-                                        .background(if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.16f) else Color(0xFF202022))
-
-                                        .border(
-
-                                            BorderStroke(
-
-                                                1.dp,
-
-                                                if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color(0xFF303030)
-
-                                            ),
-
-                                            RoundedCornerShape(4.dp)
-
-                                        )
-
-                                        .clickable {
-
-                                            selectedVersion = ver.id
-
-                                            showVersionPicker = false
-
-                                        }
-
-                                        .padding(horizontal = 8.dp, vertical = 6.dp),
-
-                                    horizontalArrangement = Arrangement.SpaceBetween,
-
-                                    verticalAlignment = Alignment.CenterVertically
-
-                                ) {
-
-                                    Text(
-
-                                        text = ver.id,
-
-                                        color = if (isSelected) com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent else Color.White,
-
-                                        fontFamily = MinecraftFontFamily,
-
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-
-                                        fontSize = 11.5.sp
-
-                                    )
-
-                                    Text(
-
-                                        text = ver.type.uppercase(),
-
-                                        color = Color(0xFF888888),
-
-                                        fontSize = 9.sp
-
-                                    )
-
-                                }
-
-                            }
-
-                        }
-
-                    }
-
-                }
-
-
-
-                // 4. Mod Loader (Filtered dynamically by version)
-
-                Text(
-
-                    text = "MOD LOADER",
-
-                    color = Color(0xFFAAAAAA),
-
-                    fontFamily = MinecraftFontFamily,
-
-                    fontSize = 11.sp
-
-                )
-
-                val loaderRows = listOf(
-
-                    listOf("Vanilla", "Fabric", "Forge"),
-
-                    listOf("NeoForge", "Quilt", "OptiFine")
-
-                )
-
-                Column(
-
-                    modifier = Modifier.fillMaxWidth(),
-
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-
-                ) {
-
-                    loaderRows.forEach { rowLoaders ->
-
-                        Row(
-
-                            modifier = Modifier.fillMaxWidth(),
-
-                            horizontalArrangement = Arrangement.spacedBy(6.dp)
-
-                        ) {
-
-                            rowLoaders.forEach { loader ->
-
-                                val isSupported = isVersionSupportedForLoader(selectedVersion, loader)
-
-                                val isSelected = selectedLoader == loader && isSupported
-
-                                Box(
-
-                                    modifier = Modifier
-
-                                        .weight(1f)
-
-                                        .clip(RoundedCornerShape(4.dp))
-
-                                        .background(
-
-                                            when {
-
-                                                isSelected -> com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent.copy(alpha = 0.78f)
-
-                                                !isSupported -> Color(0xFF1B1B1D)
-
-                                                else -> Color(0xFF28282A)
-
-                                            }
-
-                                        )
-
-                                        .border(
-
-                                            BorderStroke(
-
-                                                1.dp,
-
-                                                when {
-
-                                                    isSelected -> com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager.state.resolveColors().accent
-
-                                                    !isSupported -> Color(0xFF252528)
-
-                                                    else -> Color(0xFF3C3C3E)
-
-                                                }
-
-                                            ),
-
-                                            RoundedCornerShape(4.dp)
-
-                                        )
-
-                                        .then(
-
-                                            if (isSupported) {
-
-                                                Modifier.clickable { selectedLoader = loader }
-
-                                            } else {
-
-                                                Modifier
-
-                                            }
-
-                                        )
-
-                                        .padding(vertical = 8.dp),
-
-                                    contentAlignment = Alignment.Center
-
-                                ) {
-
-                                    Text(
-
-                                        text = loader,
-
-                                        color = when {
-
-                                            isSelected -> Color.White
-
-                                            !isSupported -> Color(0xFF555555)
-
-                                            else -> Color(0xFFE2E2E2)
-
-                                        },
-
-                                        fontFamily = MinecraftFontFamily,
-
-                                        fontSize = 11.sp,
-
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
-
-                                        maxLines = 1
-
-                                    )
-
-                                }
-
-                            }
-
-                        }
-
-                    }
-
-                }
-
-
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-
-
-                // 5. Direct Option to Create/Add a Modpack Profile
-
-                Box(
-
-                    modifier = Modifier
-
-                        .fillMaxWidth()
-
-                        .clip(RoundedCornerShape(4.dp))
-
-                        .background(Color(0xFF132230))
-
-                        .border(BorderStroke(1.dp, Color(0xFF1D4ED8)), RoundedCornerShape(4.dp))
-
-                        .clickable {
-
-                            onDismiss()
-
-                            onAddModPackClick()
-
-                        }
-
-                        .padding(horizontal = 10.dp, vertical = 8.dp)
-
-                ) {
-
-                    Row(
-
-                        modifier = Modifier.fillMaxWidth(),
-
-                        verticalAlignment = Alignment.CenterVertically,
-
-                        horizontalArrangement = Arrangement.SpaceBetween
-
-                    ) {
-
-                        Column(modifier = Modifier.weight(1f)) {
-
-                            Text(
-
-                                text = "WANT A MODPACK PROFILE?",
-
-                                color = Color(0xFF60A5FA),
-
-                                fontFamily = MinecraftFontFamily,
-
-                                fontWeight = FontWeight.Bold,
-
-                                fontSize = 11.sp
-
-                            )
-
-                            Text(
-
-                                text = "Browse CurseForge & Modrinth modpacks directly",
-
-                                color = Color(0xFFA1A1AA),
-
-                                fontFamily = MinecraftFontFamily,
-
-                                fontSize = 9.5.sp
-
-                            )
-
-                        }
-
-                        Text(
-
-                            text = "BROWSE →",
-
-                            color = Color(0xFF93C5FD),
-
-                            fontFamily = MinecraftFontFamily,
-
-                            fontWeight = FontWeight.Bold,
-
-                            fontSize = 11.sp
-
+                        androidx.compose.material3.Icon(
+                            painter = painterResource(com.movtery.zalithlauncher.R.drawable.ic_close),
+                            contentDescription = "Close",
+                            tint = Color.White,
+                            modifier = Modifier.size(20.dp)
                         )
-
                     }
-
                 }
 
+                // Form
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth()
+                        .verticalScrollWithBar(rememberScrollState())
+                        .padding(vertical = 14.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 380.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        // Icon with dropdown arrow
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.CenterHorizontally)
+                                .clip(RoundedCornerShape(4.dp))
+                                .clickable { showIconPicker = !showIconPicker }
+                                .padding(6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Image(
+                                painter = painterResource(selectedIconRes),
+                                contentDescription = null,
+                                modifier = Modifier.size(48.dp)
+                            )
+                            androidx.compose.material3.Icon(
+                                painter = painterResource(com.movtery.zalithlauncher.R.drawable.ic_keyboard_arrow_down),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        if (showIconPicker) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                blockIcons.forEach { iconItem ->
+                                    val isSelected = selectedIconId == iconItem.id
+                                    Box(
+                                        modifier = Modifier
+                                            .size(46.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(fieldBg)
+                                            .border(
+                                                BorderStroke(if (isSelected) 2.dp else 1.dp, if (isSelected) mcGreen else Color(0xFF3C3C3C)),
+                                                RoundedCornerShape(4.dp)
+                                            )
+                                            .clickable {
+                                                selectedIconId = iconItem.id
+                                                showIconPicker = false
+                                            },
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Image(
+                                            painter = painterResource(iconItem.drawableRes),
+                                            contentDescription = iconItem.name,
+                                            modifier = Modifier.size(34.dp)
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                        // NAME
+                        Text("NAME", style = labelStyle)
+                        val nameInteraction = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }
+                        val nameFocused = nameInteraction.collectIsFocusedAsState().value
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(fieldBg)
+                                .border(BorderStroke(if (nameFocused) 2.dp else 1.dp, if (nameFocused) mcGreen else Color(0xFF3C3C3C)), RoundedCornerShape(4.dp))
+                                .padding(horizontal = 10.dp),
+                            contentAlignment = Alignment.CenterStart
+                        ) {
+                            BasicTextField(
+                                value = name,
+                                onValueChange = { name = it },
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                                interactionSource = nameInteraction,
+                                textStyle = TextStyle(color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 12.sp),
+                                cursorBrush = SolidColor(Color.White),
+                                decorationBox = { innerTextField ->
+                                    if (name.isEmpty()) {
+                                        Text(
+                                            text = "$selectedVersion $selectedLoader",
+                                            color = Color(0xFF777777),
+                                            fontFamily = MinecraftFontFamily,
+                                            fontSize = 12.sp
+                                        )
+                                    }
+                                    innerTextField()
+                                }
+                            )
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                        // VERSION
+                        Text("VERSION", style = labelStyle)
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(38.dp)
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(fieldBg)
+                                .border(BorderStroke(if (showVersionPicker) 1.dp else 0.dp, Color.White), RoundedCornerShape(4.dp))
+                                .clickable { showVersionPicker = !showVersionPicker }
+                                .padding(horizontal = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Release $selectedVersion",
+                                color = Color.White,
+                                fontFamily = MinecraftFontFamily,
+                                fontSize = 12.sp
+                            )
+                            androidx.compose.material3.Icon(
+                                painter = painterResource(com.movtery.zalithlauncher.R.drawable.ic_keyboard_arrow_down),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(18.dp)
+                            )
+                        }
+                        if (showVersionPicker) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(230.dp)
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(fieldBg)
+                                    .padding(6.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(32.dp)
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(Color(0xFF1E1E1E))
+                                        .padding(horizontal = 8.dp),
+                                    contentAlignment = Alignment.CenterStart
+                                ) {
+                                    BasicTextField(
+                                        value = versionSearchQuery,
+                                        onValueChange = { versionSearchQuery = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        singleLine = true,
+                                        textStyle = TextStyle(color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 11.sp),
+                                        cursorBrush = SolidColor(Color.White),
+                                        decorationBox = { innerTextField ->
+                                            if (versionSearchQuery.isEmpty()) {
+                                                Text(
+                                                    text = "Search version",
+                                                    color = Color(0xFF777777),
+                                                    fontFamily = MinecraftFontFamily,
+                                                    fontSize = 11.sp
+                                                )
+                                            }
+                                            innerTextField()
+                                        }
+                                    )
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(14.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    listOf("Releases" to true, "Snapshots" to false).forEach { (label, releasesOnly) ->
+                                        val on = filterOnlyReleases == releasesOnly
+                                        Row(
+                                            modifier = Modifier.clickable { filterOnlyReleases = releasesOnly },
+                                            verticalAlignment = Alignment.CenterVertically,
+                                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                                        ) {
+                                            Box(
+                                                modifier = Modifier
+                                                    .size(14.dp)
+                                                    .border(BorderStroke(1.dp, if (on) mcGreen else Color(0xFF777777)), RoundedCornerShape(2.dp))
+                                                    .background(if (on) mcGreen else Color.Transparent, RoundedCornerShape(2.dp))
+                                            )
+                                            Text(label, color = Color.White, fontFamily = MinecraftFontFamily, fontSize = 11.sp)
+                                        }
+                                    }
+                                }
+                                Spacer(modifier = Modifier.height(6.dp))
+                                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                                    items(filteredVersions) { ver ->
+                                        val isSelected = selectedVersion == ver.id
+                                        Row(
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .background(if (isSelected) mcGreen else Color.Transparent)
+                                                .clickable {
+                                                    selectedVersion = ver.id
+                                                    showVersionPicker = false
+                                                }
+                                                .padding(horizontal = 10.dp, vertical = 8.dp),
+                                            horizontalArrangement = Arrangement.SpaceBetween,
+                                            verticalAlignment = Alignment.CenterVertically
+                                        ) {
+                                            Text(
+                                                text = if (ver.type == "release") "Release ${ver.id}" else "${ver.type.replaceFirstChar { it.uppercase() }} ${ver.id}",
+                                                color = Color.White,
+                                                fontFamily = MinecraftFontFamily,
+                                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                                fontSize = 11.5.sp
+                                            )
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(6.dp))
+                        // MOD LOADER
+                        Text("MOD LOADER", style = labelStyle)
+                        listOf(
+                            listOf("Vanilla", "Fabric", "Forge"),
+                            listOf("NeoForge", "Quilt", "OptiFine")
+                        ).forEach { rowLoaders ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                rowLoaders.forEach { loader ->
+                                    val isSupported = isVersionSupportedForLoader(selectedVersion, loader)
+                                    val isSelected = selectedLoader == loader && isSupported
+                                    Box(
+                                        modifier = Modifier
+                                            .weight(1f)
+                                            .height(34.dp)
+                                            .clip(RoundedCornerShape(4.dp))
+                                            .background(if (isSelected) mcGreen else fieldBg)
+                                            .then(if (isSupported) Modifier.clickable { selectedLoader = loader } else Modifier),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Text(
+                                            text = loader,
+                                            color = if (isSupported) Color.White else Color(0xFF555555),
+                                            fontFamily = MinecraftFontFamily,
+                                            fontSize = 11.sp,
+                                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
+                                            maxLines = 1
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(10.dp))
+                        // Modpack shortcut
+                        Row(
+                            modifier = Modifier
+                                .align(Alignment.End)
+                                .clickable {
+                                    onDismiss()
+                                    onAddModPackClick()
+                                }
+                                .padding(vertical = 4.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "BROWSE MODPACKS",
+                                color = Color.White,
+                                fontFamily = MinecraftFontFamily,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 11.sp
+                            )
+                            androidx.compose.material3.Icon(
+                                painter = painterResource(com.movtery.zalithlauncher.R.drawable.ic_arrow_right_rounded),
+                                contentDescription = null,
+                                tint = Color.White,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
+
+                // Footer: Cancel / Create
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .background(Color(0xFF2B2C2D))
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.End),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .width(100.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .border(BorderStroke(1.dp, Color.White), RoundedCornerShape(4.dp))
+                            .clickable { onDismiss() },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Cancel", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                    Box(
+                        modifier = Modifier
+                            .height(36.dp)
+                            .width(100.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(mcGreen)
+                            .clickable {
+                                val finalName = if (name.isBlank()) "$selectedVersion $selectedLoader" else name
+                                onCreate(finalName, selectedVersion, selectedLoader, selectedIconRes, selectedIconId)
+                            },
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("Create", color = Color.White, fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    }
+                }
             }
-
-        },
-
-        confirmButton = {
-
-            MinecraftButton(
-
-                onClick = {
-
-                    val finalName = if (name.isBlank()) "$selectedVersion $selectedLoader" else name
-
-                    onCreate(finalName, selectedVersion, selectedLoader, selectedIconRes, selectedIconId)
-
-                },
-
-                style = MinecraftButtonStyle.GREEN,
-
-                text = "CREATE",
-
-                fontSize = 11.sp,
-
-                modifier = Modifier
-
-                    .width(100.dp)
-
-                    .height(36.dp)
-
-            )
-
-        },
-
-        dismissButton = {
-
-            MinecraftButton(
-
-                onClick = onDismiss,
-
-                style = MinecraftButtonStyle.STONE,
-
-                text = "CANCEL",
-
-                fontSize = 11.sp,
-
-                modifier = Modifier
-
-                    .width(90.dp)
-
-                    .height(36.dp)
-
-            )
-
         }
-
-    )
-
+    }
 }
-
-
 
 /**
 

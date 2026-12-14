@@ -1,5 +1,4 @@
 package com.movtery.zalithlauncher.ui.screens.content
-
 import com.movtery.zalithlauncher.setting.AllSettings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
@@ -27,582 +26,151 @@ import com.movtery.zalithlauncher.ui.theme.CardStyleMode
 import com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager
 import com.movtery.zalithlauncher.ui.theme.SidebarSide
 import com.movtery.zalithlauncher.ui.theme.StageBackdrop
-
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.ui.draw.drawWithContent
-
-
-
-
-
-
-
-
 import android.content.Context
-
-
-
 import android.content.Intent
-
-
-
 import android.widget.Toast
-
-
-
 import androidx.compose.foundation.BorderStroke
-
-
-
 import androidx.compose.foundation.Image
-
 import kotlinx.coroutines.launch
-
 import androidx.compose.runtime.rememberCoroutineScope
-
 import androidx.compose.runtime.LaunchedEffect
-
-
-
 import androidx.compose.foundation.background
-
-
-
 import androidx.compose.foundation.border
-
-
-
 import androidx.compose.foundation.clickable
-
-
-
 import androidx.compose.foundation.layout.Arrangement
-
-
-
 import androidx.compose.foundation.layout.Box
-
-
-
 import androidx.compose.foundation.layout.Column
-
-
-
 import androidx.compose.foundation.layout.Row
-
-
-
 import androidx.compose.foundation.layout.Spacer
-
-
-
 import androidx.compose.foundation.layout.fillMaxHeight
-
-
-
 import androidx.compose.foundation.layout.fillMaxSize
-
-
-
 import androidx.compose.foundation.layout.fillMaxWidth
-
-
-
 import androidx.compose.foundation.layout.height
-
-
-
 import androidx.compose.foundation.layout.padding
-
-
-
 import androidx.compose.foundation.layout.size
-
-
-
 import androidx.compose.foundation.layout.width
-
-
-
 import androidx.compose.foundation.layout.widthIn
-
-
-
 import androidx.compose.foundation.lazy.grid.GridCells
-
-
-
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-
-
-
 import androidx.compose.foundation.lazy.grid.items
-
-
-
 import androidx.compose.foundation.rememberScrollState
-
-
-
 import androidx.compose.foundation.shape.RoundedCornerShape
-
-
-
 import androidx.compose.foundation.verticalScroll
-
-
-
 import androidx.compose.material3.AlertDialog
-
-
-
 import androidx.compose.material3.Checkbox
-
-
-
 import androidx.compose.material3.CheckboxDefaults
-
-
-
 import androidx.compose.material3.DropdownMenu
-
-
-
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MenuDefaults
-
-
-
 import androidx.compose.material3.Icon
-
-
-
 import androidx.compose.material3.OutlinedTextField
-
-
-
 import androidx.compose.material3.OutlinedTextFieldDefaults
-
-
-
 import androidx.compose.material3.Text
-
-
-
 import androidx.compose.runtime.Composable
-
-
-
 import androidx.compose.runtime.getValue
-
-
-
 import androidx.compose.runtime.mutableStateOf
-
-
-
 import androidx.compose.runtime.remember
-
-
-
 import androidx.compose.runtime.setValue
-
-
-
 import androidx.compose.ui.Alignment
-
-
-
 import androidx.compose.ui.Modifier
-
-
-
 import androidx.compose.ui.draw.clip
-
-
-
 import androidx.compose.ui.graphics.Brush
-
-
-
 import androidx.compose.ui.graphics.Color
-
-
-
 import androidx.compose.ui.layout.ContentScale
-
-
-
 import androidx.compose.ui.platform.LocalContext
-
-
-
 import androidx.compose.ui.res.painterResource
-
-
-
 import androidx.compose.ui.text.font.FontWeight
-
-
-
 import androidx.compose.ui.text.style.TextOverflow
-
-
-
 import androidx.compose.ui.unit.dp
-
-
-
 import androidx.compose.ui.unit.sp
-
-
-
 import com.movtery.zalithlauncher.ui.components.verticalScrollWithBar
-
-
-
 import com.movtery.zalithlauncher.R
-
-
-
 import com.movtery.zalithlauncher.game.account.Account
-
-
-
 import com.movtery.zalithlauncher.game.account.AccountsManager
-
-
-
 import com.movtery.zalithlauncher.game.account.getAccountTypeName
-
-
-
 import com.movtery.zalithlauncher.game.version.installed.Version
-
-
-
 import com.movtery.zalithlauncher.game.version.installed.VersionsManager
-
-
-
 import com.movtery.zalithlauncher.path.PathManager
-
-
-
 import com.movtery.zalithlauncher.ui.components.MinecraftButton
-
-
-
 import com.movtery.zalithlauncher.ui.components.MinecraftButtonStyle
-
-
-
 import com.movtery.zalithlauncher.ui.screens.NormalNavKey
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.elements.CommonVersionInfoLayout
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.elements.PlayerFace
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.InstallationDownloadManager
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftInstallationsScreen
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftModsScreen
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftNewsScreen
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftProfileScreen
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftSkinsScreen
-
-
-
 import com.movtery.zalithlauncher.ui.screens.content.minecraft.MinecraftPatchNotesScreen
-
-
-
 import com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily
-
-
-
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-
-
-
 import com.movtery.zalithlauncher.game.versioninfo.MinecraftOfficialContentManager
-
-
-
 import com.movtery.zalithlauncher.viewmodel.ScreenBackStackViewModel
 import com.movtery.zalithlauncher.ui.screens.content.horizon.HorizonHomeBanner
 import com.movtery.zalithlauncher.ui.screens.content.horizon.HorizonSetupDialog
-
-
-
-
-
-
-
 /**
-
-
-
  * Landscape Mode Layout strictly matching Image 2 collage:
-
-
-
  * - Left vertical sidebar: Avatar, Username, Status, Play, Installations, Skins, Patch Notes, News, Versions, Mods, Settings
-
-
-
  * - Top-right: FILES & MULTIPLAYER buttons
-
-
-
  * - Main content: Play screen hero banner + floating bottom dock, or the respective sub-screen
-
-
-
  */
-
-
-
 @Composable
-
-
-
 fun LandscapeLauncherLayout(
-
-
-
     account: Account?,
-
-
-
     accountsList: List<Account>,
-
-
-
     currentVersion: Version?,
-
-
-
     allVersions: List<Version>,
-
-
-
     isRefreshingVersions: Boolean,
-
-
-
     selectedBottomNav: Int,
-
-
-
     activeTab: Int,
-
-
-
     onSelectTab: (bottomNav: Int, tab: Int) -> Unit,
-
-
-
     handlePlayClick: () -> Unit,
-
-
-
     handlePlayVersion: (Version) -> Unit,
-
-
-
     backStackViewModel: ScreenBackStackViewModel,
-
-
-
     navigateToVersions: (Version) -> Unit,
-
-
-
     onLaunchGame: (Version?) -> Unit,
-
-
-
     onOpenLink: (String) -> Unit
-
-
-
 ) {
-
-
-
     val context = LocalContext.current
-
-
-
     var showVersionMenu by remember { mutableStateOf(false) }
     var showHorizonSetup by remember { mutableStateOf(false) }
-
-
-
-
-
-
-
     // Map the active view:
-
-
-
     // 0: Play
-
-
-
     // 1: Installations
-
-
-
     // 2: Skins
-
-
-
     // 3: Patch Notes
-
-
-
     // 4: News
-
-
-
     // 5: Mods
-
-
-
     // 6: Settings
-
-
-
     val activeLandscapeIndex = when {
-
-
-
         selectedBottomNav == 0 -> 4 // News
-
-
-
         selectedBottomNav == 2 -> 5 // Mods
-
-
-
         selectedBottomNav == 3 -> 6 // Settings
-
-
-
         selectedBottomNav == 1 && activeTab == 0 -> 1 // Installations
-
-
-
         selectedBottomNav == 1 && activeTab == 1 -> 2 // Skins
-
-
-
         selectedBottomNav == 1 && activeTab == 2 -> 3 // Patch Notes
-
-
-
         else -> 0 // Play
-
-
-
     }
-
-
-
-
-
-
-
     val onOpenFiles: () -> Unit = {
-
-
-
         com.movtery.zalithlauncher.filemanager.FileManagerLauncher.launch(
-
-
-
             context = context,
-
-
-
             rootPath = PathManager.DIR_FILES_EXTERNAL.absolutePath,
-
-
-
             currentPath = null,
-
-
-
             logsDir = PathManager.DIR_LAUNCHER_LOGS.absolutePath
-
-
-
         )
-
-
-
     }
-
-
-
-
-
-
-
     val onOpenMultiplayer: () -> Unit = {
-
-
-
         backStackViewModel.mainScreen.removeAndNavigateTo(
-
-
-
             removes = backStackViewModel.clearBeforeNavKeys,
-
-
-
             screenKey = NormalNavKey.Multiplayer
-
-
-
         )
-
-
-
     }
-
-
-
-
-
-
-
     val customState = CubiqCustomizationManager.state
     val customColors = remember(customState.themePackId, customState.accentId, customState.customAccentHex) {
         customState.resolveColors()
@@ -613,7 +181,6 @@ fun LandscapeLauncherLayout(
         label = "sidebarWidth"
     )
     val surfaceAlpha = (customState.cardOpacityPct.coerceIn(40, 100) / 100f)
-
     Row(
         modifier = Modifier
             .fillMaxSize()
@@ -648,8 +215,7 @@ fun LandscapeLauncherLayout(
                             .width(sidebarWidth)
                             .fillMaxHeight()
                             .background(customColors.surface.copy(alpha = surfaceAlpha))
-                            .border(BorderStroke(1.dp, customColors.borderStrong))
-                            .padding(vertical = 8.dp, horizontal = 8.dp)
+                            .padding(vertical = 8.dp, horizontal = 0.dp)
                     }
                 ),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -686,7 +252,6 @@ fun LandscapeLauncherLayout(
                             .clip(RoundedCornerShape(4.dp))
                     )
                 }
-
                 if (!customState.sidebarCollapsed) {
                     val activeAccountTitle = account?.username ?: CubiqSessionStore.session.value?.username ?: "Player"
                     val activeAccountSub = account?.let { "(${getAccountTypeName(it)})" }
@@ -730,23 +295,19 @@ fun LandscapeLauncherLayout(
                     }
                 }
             }
-
             Spacer(modifier = Modifier.height(if (customState.sidebarCollapsed) 8.dp else 6.dp))
-
             // Navigation rail — all 7 items stay visible at once without scrolling
             val railAccentRight = customState.sidebarSide == SidebarSide.LEFT
-
             BoxWithConstraints(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth(),
                 contentAlignment = Alignment.Center
             ) {
-                val navCount = 7
+                val navCount = 5
                 val railGap = if (maxHeight < 250.dp) 2.dp else 4.dp
                 val railTile = ((maxHeight - railGap * (navCount - 1)) / navCount)
-                    .coerceIn(26.dp, 42.dp)
-
+                    .coerceIn(34.dp, 44.dp)
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     verticalArrangement = Arrangement.spacedBy(railGap, Alignment.CenterVertically),
@@ -764,7 +325,6 @@ fun LandscapeLauncherLayout(
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(1, -1) }
                 )
-
                 LandscapeNavButton(
                     label = "Installations",
                     iconRes = R.drawable.ic_dashboard_filled,
@@ -777,7 +337,6 @@ fun LandscapeLauncherLayout(
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(1, 0) }
                 )
-
                 LandscapeNavButton(
                     label = "Skins",
                     iconRes = R.drawable.ic_checkroom,
@@ -790,7 +349,6 @@ fun LandscapeLauncherLayout(
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(1, 1) }
                 )
-
                 LandscapeNavButton(
                     label = "Patch Notes",
                     iconRes = R.drawable.ic_list_alt_check_outlined,
@@ -803,20 +361,6 @@ fun LandscapeLauncherLayout(
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(1, 2) }
                 )
-
-                LandscapeNavButton(
-                    label = "News",
-                    iconRes = R.drawable.ic_article_outlined,
-                    iconTint = Color(0xFFFB7185),
-                    isActive = activeLandscapeIndex == 4,
-                    collapsed = customState.sidebarCollapsed,
-                    collapsedTile = railTile,
-                    expandedHeight = railTile,
-                    railAccentRight = railAccentRight,
-                    accentColor = customColors.accent,
-                    onClick = { onSelectTab(0, -1) }
-                )
-
                 LandscapeNavButton(
                     label = "Mods",
                     iconRes = R.drawable.ic_extension_outlined,
@@ -829,22 +373,38 @@ fun LandscapeLauncherLayout(
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(2, -1) }
                 )
-
+                }
+            }
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                LandscapeNavButton(
+                    label = "What's New",
+                    iconRes = R.drawable.ic_article_outlined,
+                    iconTint = Color(0xFFFB7185),
+                    isActive = activeLandscapeIndex == 4,
+                    collapsed = customState.sidebarCollapsed,
+                    collapsedTile = 40.dp,
+                    expandedHeight = 44.dp,
+                    railAccentRight = railAccentRight,
+                    accentColor = customColors.accent,
+                    onClick = { onSelectTab(0, -1) }
+                )
                 LandscapeNavButton(
                     label = "Settings",
                     iconRes = R.drawable.ic_settings_filled,
                     iconTint = Color(0xFF93C5FD),
                     isActive = activeLandscapeIndex == 6,
                     collapsed = customState.sidebarCollapsed,
-                    collapsedTile = railTile,
-                    expandedHeight = railTile,
+                    collapsedTile = 40.dp,
+                    expandedHeight = 44.dp,
                     railAccentRight = railAccentRight,
                     accentColor = customColors.accent,
                     onClick = { onSelectTab(3, -1) }
                 )
-                }
             }
-
             if (customState.sidebarCollapsed) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Row(
@@ -872,353 +432,92 @@ fun LandscapeLauncherLayout(
                     )
                 }
             }
-
-
-
         }
         }
-
         if (customState.sidebarSide == SidebarSide.LEFT) {
             sidebarContent()
         }
-
-
-
-
-
-
-
         // 2. Main Content Area
-
-
-
         Box(
-
-
-
             modifier = Modifier
-
-
-
                 .weight(1f)
-
-
-
                 .fillMaxHeight()
-
-
-
         ) {
-
-
-
             when (activeLandscapeIndex) {
-
-
-
                 // 0: Play Screen (Full Hero banner + Centered Logo + Floating Bottom Dock)
-
-
-
                 0 -> {
-
-
-
                     LandscapePlayScreen(
-
-
-
                         currentVersion = currentVersion,
-
-
-
                         allVersions = allVersions,
-
-
-
                         account = account,
-
-
-
                         isRefreshingVersions = isRefreshingVersions,
-
-
-
                         showVersionMenu = showVersionMenu,
-
-
-
                         onShowVersionMenuChange = { showVersionMenu = it },
-
-
-
                         onPlayClick = handlePlayClick,
-
-
-
                         onManageInstallations = { onSelectTab(1, 0) },
-
-
-
                         onOpenFiles = onOpenFiles,
-
-
-
                         onOpenMultiplayer = onOpenMultiplayer,
-
-
-
                         onSelectTab = onSelectTab,
                     onOpenHorizonSetup = { showHorizonSetup = true }
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 1: Installations
-
-
-
                 1 -> {
-
-
-
                     MinecraftInstallationsScreen(
-
-
-
                         currentVersion = currentVersion,
-
-
-
                         backStackViewModel = backStackViewModel,
-
-
-
                         navigateToVersions = navigateToVersions,
-
-
-
                         onLaunchGame = onLaunchGame,
-
-
-
                         onBackClick = { onSelectTab(1, -1) }
-
-
-
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 2: Skins
-
-
-
                 2 -> {
-
-
-
                     MinecraftSkinsScreen(
-
-
-
                         account = account,
-
-
-
                         onBackClick = { onSelectTab(1, -1) }
-
-
-
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 3: Patch Notes
-
-
-
                 3 -> {
-
-
-
                     MinecraftPatchNotesScreen(
-
-
-
                         onOpenLink = onOpenLink,
-
-
-
                         onBackClick = { onSelectTab(1, -1) }
-
-
-
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 4: News
-
-
-
                 4 -> {
-
-
-
                     MinecraftNewsScreen(
-
-
-
                         onOpenLink = onOpenLink,
-
-
-
                         onBackClick = { onSelectTab(1, -1) }
-
-
-
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 5: Mods
-
-
-
                 5 -> {
-
-
-
                     MinecraftModsScreen(
-
-
-
                         currentVersion = currentVersion,
-
-
-
                         backStackViewModel = backStackViewModel,
-
-
-
                         navigateToVersions = navigateToVersions,
-
-
-
                         onBackClick = { onSelectTab(1, -1) }
-
-
-
                     )
-
-
-
                 }
-
-
-
-
-
-
-
                 // 6: Settings
-
-
-
                 6 -> {
-
-
-
                     MinecraftProfileScreen(
                         account = account,
                         backStackViewModel = backStackViewModel,
                         onBackClick = { onSelectTab(1, -1) },
                         requestedTabIndex = activeTab
                     )
-
-
-
                 }
-
-
-
             }
-
-
-
-
-
-
-
             if (activeLandscapeIndex != 0) {
-
-
-
                 Box(
-
-
-
                     modifier = Modifier
-
-
-
                         .align(Alignment.BottomCenter)
-
-
-
                         .fillMaxWidth()
-
-
-
                         .padding(horizontal = 16.dp, vertical = 8.dp)
-
-
-
                 ) {
-
-
-
                     CompactBackgroundDownloadBar(
                         onExpand = {
                             val hState = com.movtery.zalithlauncher.game.horizon.HorizonManager.installState.value
@@ -1233,31 +532,13 @@ fun LandscapeLauncherLayout(
                             }
                         }
                     )
-
-
-
                 }
-
-
-
             }
-
-
-
         }
-
         if (customState.sidebarSide == SidebarSide.RIGHT) {
             sidebarContent()
         }
-
-
-
     }
-
-
-
-
-
     if (showHorizonSetup) {
         HorizonSetupDialog(
             onDismiss = { showHorizonSetup = false },
@@ -1267,69 +548,20 @@ fun LandscapeLauncherLayout(
         )
     }
 }
-
-
-
-
-
-
-
 /**
-
-
-
  * Landscape Play Screen matching Image 2 top-left:
-
-
-
  * - Full hero art banner
-
-
-
  * - Centered Minecraft Java Edition logo
-
-
-
  * - Top-right FILES & MULTIPLAYER buttons
-
-
-
  * - Floating bottom dock with Selected Version card & Green PLAY button
-
-
-
  */
-
-
-
 /**
-
-
-
  * Landscape Play Screen:
-
-
-
  * - Centered high-resolution Wilderness Bound hero art banner
-
-
-
  * - Centered Minecraft Java Edition logo
-
-
-
  * - Top-right Screen Rotation, FILES & MULTIPLAYER buttons
-
-
-
  * - Floating bottom dock with Selected Version card & textured Green PLAY button
-
-
-
  */
-
-
-
 @Composable
 fun LandscapePlayScreen(
     currentVersion: Version?,
@@ -1350,7 +582,6 @@ fun LandscapePlayScreen(
         customState.resolveColors()
     }
     val hasMultipleVersions = allVersions.size > 1
-
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1396,7 +627,6 @@ fun LandscapePlayScreen(
             } else {
                 R.drawable.art_wilderness_bound
             }
-
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -1431,7 +661,6 @@ fun LandscapePlayScreen(
                             contentScale = ContentScale.Crop,
                             alignment = Alignment.Center
                         )
-
                         val isTrailsAndTales = pageArt == R.drawable.img_mc_hero_1_20 ||
                                 singleVersion?.getVersionName()?.contains("1.20") == true
                         if (!isTrailsAndTales) {
@@ -1446,7 +675,6 @@ fun LandscapePlayScreen(
                                 contentScale = ContentScale.Fit
                             )
                         }
-
                         androidx.compose.material3.Surface(
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
@@ -1468,7 +696,6 @@ fun LandscapePlayScreen(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
-
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -1481,7 +708,6 @@ fun LandscapePlayScreen(
                                     )
                                 )
                         )
-
                         if (customState.showRustCard) {
                             val heroBannerContext = androidx.compose.ui.platform.LocalContext.current
                             HorizonHomeBanner(
@@ -1507,7 +733,6 @@ fun LandscapePlayScreen(
             val landscapePagerState = rememberPagerState(
                 initialPage = (5000 - (5000 % allVersions.size)) + initialVersionIndex
             ) { 10000 }
-
             val autoScroll = AllSettings.heroCardAutoScroll.state
             LaunchedEffect(landscapePagerState, allVersions.size, autoScroll) {
                 if (!autoScroll) return@LaunchedEffect
@@ -1524,7 +749,6 @@ fun LandscapePlayScreen(
                     }
                 }
             }
-
             // Two-Way Sync: Carousel page settled -> Selected Version
             LaunchedEffect(landscapePagerState) {
                 androidx.compose.runtime.snapshotFlow { landscapePagerState.settledPage }.collect { settledPage ->
@@ -1537,7 +761,6 @@ fun LandscapePlayScreen(
                     }
                 }
             }
-
             // Two-Way Sync: Dropdown selection -> Carousel page
             LaunchedEffect(currentVersion?.getVersionName()) {
                 if (currentVersion != null && allVersions.isNotEmpty()) {
@@ -1562,8 +785,6 @@ fun LandscapePlayScreen(
                     }
                 }
             }
-
-
             Box(
                 modifier = Modifier
                     .fillMaxSize()
@@ -1581,12 +802,10 @@ fun LandscapePlayScreen(
                     val pageIndex = virtualPage % allVersions.size
                     val pageVersion = allVersions[pageIndex]
                     val pageArt = com.movtery.zalithlauncher.game.versioninfo.VersionArtworkResolver.getArtworkForVersion(pageVersion)
-
                     val pageOffset = ((landscapePagerState.currentPage - virtualPage) + landscapePagerState.currentPageOffsetFraction).let { kotlin.math.abs(it) }
                     val fraction = (1f - pageOffset.coerceIn(0f, 1f))
                     val scale = 0.93f + 0.07f * fraction
                     val alpha = 0.65f + 0.35f * fraction
-
                     androidx.compose.material3.Surface(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1614,7 +833,6 @@ fun LandscapePlayScreen(
                                 contentScale = ContentScale.Crop,
                                 alignment = Alignment.Center
                             )
-
                             val isTrailsAndTales = pageArt == R.drawable.img_mc_hero_1_20 ||
                                     pageVersion.getVersionName().contains("1.20")
                             if (!isTrailsAndTales) {
@@ -1629,7 +847,6 @@ fun LandscapePlayScreen(
                                     contentScale = ContentScale.Fit
                                 )
                             }
-
                             androidx.compose.material3.Surface(
                                 modifier = Modifier
                                     .align(Alignment.TopEnd)
@@ -1651,7 +868,6 @@ fun LandscapePlayScreen(
                                     modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                 )
                             }
-
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1664,7 +880,6 @@ fun LandscapePlayScreen(
                                         )
                                     )
                             )
-
                             if (customState.showRustCard) {
                                 val heroBannerContext = androidx.compose.ui.platform.LocalContext.current
                                 HorizonHomeBanner(
@@ -1721,7 +936,6 @@ fun LandscapePlayScreen(
                 )
             }
         }
-
         // Top Bar: Clean Top-Right Actions (AUTO, FILES, COMPRESS BAR, FRIENDS & PARTY, Rotation)
         Row(
             modifier = Modifier
@@ -1736,7 +950,6 @@ fun LandscapePlayScreen(
                 onOpenMultiplayer = onOpenMultiplayer,
             )
         }
-
         if (customState.showQuickPlayDock) {
         // Floating Bottom Dock (Selected Version on Left + Inline Download Bar in Middle + PLAY Button on Right)
         Box(
@@ -1757,7 +970,6 @@ fun LandscapePlayScreen(
             val dockHasActiveDownload = dockRunningTasks.any { it.id != com.movtery.zalithlauncher.game.account.MICROSOFT_LOGGING_TASK } ||
                 ((dockActiveInstaller != null || dockIsPreparing) && !dockShowDialog) ||
                 dockIsHorizonActive
-
             // Dock Container (shared by both Hero Card mode & Lobby mode)
             Row(
                 modifier = Modifier
@@ -1782,7 +994,6 @@ fun LandscapePlayScreen(
                         activeVer?.getVersionName() ?: latestReleaseVersion
                     }
                     val verIconFile = activeVer?.let { com.movtery.zalithlauncher.game.version.installed.getVersionIconFile(it.getVersionPath()) }?.takeIf { it.exists() }
-
                     Box {
                         Row(
                             modifier = Modifier
@@ -1811,7 +1022,6 @@ fun LandscapePlayScreen(
                                     modifier = Modifier.size(24.dp)
                                 )
                             }
-
                             Column {
                                 Text(
                                     text = verTitle,
@@ -1829,9 +1039,7 @@ fun LandscapePlayScreen(
                                     overflow = TextOverflow.Ellipsis
                                 )
                             }
-
                             Spacer(modifier = Modifier.width(6.dp))
-
                             Icon(
                                 painter = painterResource(R.drawable.ic_keyboard_arrow_down),
                                 contentDescription = null,
@@ -1839,7 +1047,6 @@ fun LandscapePlayScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                         }
-
                         // Version Dropdown
                         DropdownMenu(
                             expanded = showVersionMenu,
@@ -1887,7 +1094,6 @@ fun LandscapePlayScreen(
                                     )
                                 }
                             }
-
                             DropdownMenuItem(
                                 text = {
                                     Text(
@@ -1904,7 +1110,6 @@ fun LandscapePlayScreen(
                             )
                         }
                     }
-
                     // Middle: Inline Background Download Progress Bar (both Hero Card & Lobby mode)
                     if (!dockHasActiveDownload) {
                         Spacer(modifier = Modifier.weight(1f))
@@ -1933,7 +1138,6 @@ fun LandscapePlayScreen(
                             }
                         )
                     }
-
                     // Right: Textured Minecraft Green PLAY Button
                     MinecraftButton(
                         onClick = {
@@ -1954,60 +1158,19 @@ fun LandscapePlayScreen(
         }
     }
 }
-
 @Composable
 fun LandscapeTopRightActions(
-
-
-
     onOpenFiles: () -> Unit,
-
-
-
     onOpenMultiplayer: () -> Unit,
-
-
-
     modifier: Modifier = Modifier
-
-
-
 ) {
-
-
-
     val context = LocalContext.current
-
-
-
     val activity = context as? android.app.Activity
-
-
-
-
-
-
-
     Row(
-
-
-
         modifier = modifier,
-
-
-
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-
-
-
         verticalAlignment = Alignment.CenterVertically
-
-
-
     ) {
-
-
-
         // AUTO SCROLL Toggle Button (Left of FILES)
         val autoScroll = AllSettings.heroCardAutoScroll.state
         MinecraftButton(
@@ -2022,67 +1185,20 @@ fun LandscapeTopRightActions(
                 .height(36.dp)
                 .widthIn(min = 72.dp)
         )
-
-
-
         // FILES Button
-
-
-
         MinecraftButton(
-
-
-
             onClick = {
-
-
-
                 com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
-
-
-
                 onOpenFiles()
-
-
-
             },
-
-
-
             style = MinecraftButtonStyle.STONE,
-
-
-
             text = "FILES",
-
-
-
             fontSize = 11.sp,
-
-
-
             modifier = Modifier
-
-
-
                 .height(36.dp)
-
-
-
                 .widthIn(min = 64.dp)
-
-
-
         )
-
-
-
-
-
-
-
         val customStateTop = CubiqCustomizationManager.state
-
         // Sidebar compress toggle right on Landscape Home screen
         MinecraftButton(
             onClick = {
@@ -2096,7 +1212,6 @@ fun LandscapeTopRightActions(
                 .height(36.dp)
                 .widthIn(min = 84.dp)
         )
-
         // FRIENDS & PARTY Button
         MinecraftButton(
             onClick = {
@@ -2110,48 +1225,12 @@ fun LandscapeTopRightActions(
                 .height(36.dp)
                 .widthIn(min = 108.dp)
         )
-
-
-
-
-
-
-
         // Orientation Toggle Button (placed at far right edge)
-
-
-
-        
-
-
-
     }
-
-
-
-
-
-
 }
-
-
-
-
-
-
-
 /**
-
-
-
  * Navigation button in the left sidebar with authentic pixel icons
-
-
-
  */
-
-
-
 @Composable
 private fun LandscapeNavButton(
     label: String,
@@ -2172,584 +1251,178 @@ private fun LandscapeNavButton(
     ) {
         CubiqCustomizationManager.state.resolveColors()
     }
-    val shape = RoundedCornerShape(if (collapsed) 10.dp else 8.dp)
-    val iconSize = if (collapsed) 20.dp else if (expandedHeight < 33.dp) 17.dp else 19.dp
-
-    Row(
+    val shape = RoundedCornerShape(4.dp)
+    Box(
         modifier = Modifier
             .then(
-                if (collapsed) Modifier.size(collapsedTile.coerceIn(30.dp, 40.dp))
-                else Modifier
-                    .fillMaxWidth()
-                    .height(expandedHeight.coerceIn(26.dp, 42.dp))
+                if (collapsed) Modifier.size(collapsedTile.coerceIn(30.dp, 40.dp)).clip(shape)
+                else Modifier.fillMaxWidth().height(expandedHeight.coerceIn(34.dp, 46.dp))
             )
-            .clip(shape)
-            .then(
-                if (isActive) Modifier
-                    .background(accentColor.copy(alpha = 0.24f), shape)
-                    .border(
-                        BorderStroke(1.5.dp, accentColor.copy(alpha = 0.85f)),
-                        shape
-                    )
-                else Modifier
-            )
+            .then(if (isActive) Modifier.background(Color.White.copy(alpha = 0.07f), if (collapsed) shape else RoundedCornerShape(0.dp)) else Modifier)
             .clickable {
                 com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper.playClickSound()
                 onClick()
             }
-            .padding(horizontal = if (collapsed) 0.dp else 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = if (collapsed) Arrangement.Center else Arrangement.spacedBy(10.dp)
     ) {
-        Icon(
-            painter = painterResource(iconRes),
-            contentDescription = label,
-            tint = iconTint,
-            modifier = Modifier.size(iconSize)
-        )
-        if (!collapsed) {
-            Text(
-                text = label,
-                color = if (isActive) themeColors.fg else themeColors.fgMuted,
-                fontFamily = MinecraftFontFamily,
-                fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
-                fontSize = if (expandedHeight < 33.dp) 11.5.sp else 12.5.sp,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+        //Minecraft Launcher 风格：选中项左侧一条白色竖线
+        if (isActive && !collapsed) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.CenterStart)
+                    .width(3.dp)
+                    .fillMaxHeight(0.6f)
+                    .background(Color.White)
             )
         }
-    }
-}
-
-
-
-
-
-
-
-/**
-
-
-
- * Startup Unofficial Fork Notice Modal Dialog (Requirement #11)
-
-
-
- */
-
-
-
-@Composable
-
-
-
-fun ForkWarningDialog(
-
-
-
-    onDismiss: () -> Unit,
-
-
-
-    onDontShowAgain: () -> Unit
-
-
-
-) {
-
-
-
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
-
-
-
-        Box(
-
-
-
+        Row(
             modifier = Modifier
-
-
-
-                .fillMaxWidth(0.92f)
-
-
-
-                .clip(RoundedCornerShape(4.dp))
-
-
-
-                .background(Color(0xFF1E1E20))
-
-
-
-                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
-
-
-
-                .padding(18.dp)
-
-
-
+                .align(if (collapsed) Alignment.Center else Alignment.CenterStart)
+                .padding(start = if (collapsed) 0.dp else 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-
-
-
-            Column(
-
-
-
-                modifier = Modifier.fillMaxWidth(),
-
-
-
-                verticalArrangement = Arrangement.spacedBy(14.dp)
-
-
-
-            ) {
-
-
-
-                // Header with Warning Icon
-
-
-
-                Row(
-
-
-
-                    verticalAlignment = Alignment.CenterVertically,
-
-
-
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-
-
-
-                ) {
-
-
-
-                    Box(
-
-
-
-                        modifier = Modifier
-
-
-
-                            .size(32.dp)
-
-
-
-                            .clip(RoundedCornerShape(4.dp))
-
-
-
-                            .background(Color(0xFF3D3200))
-
-
-
-                            .border(BorderStroke(1.dp, Color(0xFFFFCC00)), RoundedCornerShape(4.dp)),
-
-
-
-                        contentAlignment = Alignment.Center
-
-
-
-                    ) {
-
-
-
-                        Icon(
-
-
-
-                            painter = painterResource(id = R.drawable.ic_chat_info),
-
-
-
-                            contentDescription = null,
-
-
-
-                            tint = Color(0xFFFFCC00),
-
-
-
-                            modifier = Modifier.size(20.dp)
-
-
-
-                        )
-
-
-
-                    }
-
-
-
-                    Column {
-
-
-
-                        Text(
-
-
-
-                            text = "UNOFFICIAL FORK NOTICE",
-
-
-
-                            color = Color.White,
-
-
-
-                            fontFamily = MinecraftFontFamily,
-
-
-
-                            fontWeight = FontWeight.Bold,
-
-
-
-                            fontSize = 14.sp
-
-
-
-                        )
-
-
-
-                        Text(
-
-
-
-                            text = "GPLv3 Open Source Attribution",
-
-
-
-                            color = Color(0xFFAAAAAA),
-
-
-
-                            fontFamily = MinecraftFontFamily,
-
-
-
-                            fontSize = 10.sp
-
-
-
-                        )
-
-
-
-                    }
-
-
-
-                }
-
-
-
-
-
-
-
-                Box(
-
-
-
-                    modifier = Modifier
-
-
-
-                        .fillMaxWidth()
-
-
-
-                        .height(1.dp)
-
-
-
-                        .background(Color(0xFF333333))
-
-
-
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = label,
+                tint = iconTint,
+                modifier = Modifier.size(if (collapsed) 20.dp else 24.dp)
+            )
+            if (!collapsed) {
+                Text(
+                    text = label,
+                    color = if (isActive) Color.White else themeColors.fgMuted,
+                    fontFamily = MinecraftFontFamily,
+                    fontWeight = if (isActive) FontWeight.Bold else FontWeight.Medium,
+                    fontSize = 13.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
-
-
-
-
-
-
-
-                // Body content
-
-
-
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-
-
-
-                    Text(
-
-
-
-                        text = "Cubiq Launcher is an independent, unofficial fork of Zalith Launcher 2, licensed under the GNU General Public License v3.0 (GPLv3).",
-
-
-
-                        color = Color(0xFFE2E2E2),
-
-
-
-                        fontFamily = MinecraftFontFamily,
-
-
-
-                        fontSize = 11.5.sp,
-
-
-
-                        lineHeight = 16.sp
-
-
-
-                    )
-
-
-
-
-
-
-
-                    Box(
-
-
-
-                        modifier = Modifier
-
-
-
-                            .fillMaxWidth()
-
-
-
-                            .clip(RoundedCornerShape(4.dp))
-
-
-
-                            .background(Color(0xFF161618))
-
-
-
-                            .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(4.dp))
-
-
-
-                            .padding(10.dp)
-
-
-
-                    ) {
-
-
-
-                        Text(
-
-
-
-                            text = "This launcher is NOT affiliated with, endorsed by, or supported by the original Zalith Launcher authors, Mojang Studios, or Microsoft Corporation.",
-
-
-
-                            color = Color(0xFFFFAA00),
-
-
-
-                            fontFamily = MinecraftFontFamily,
-
-
-
-                            fontSize = 10.5.sp,
-
-
-
-                            lineHeight = 15.sp
-
-
-
-                        )
-
-
-
-                    }
-
-
-
-
-
-
-
-                    Text(
-
-
-
-                        text = "All modifications and source code comply with GPLv3. For support or bug reports, please use the official Cubiq Launcher community.",
-
-
-
-                        color = Color(0xFF888888),
-
-
-
-                        fontFamily = MinecraftFontFamily,
-
-
-
-                        fontSize = 10.sp,
-
-
-
-                        lineHeight = 14.sp
-
-
-
-                    )
-
-
-
-                }
-
-
-
-
-
-
-
-                Spacer(modifier = Modifier.height(2.dp))
-
-
-
-
-
-
-
-                // Balanced Side-by-Side Action Buttons
-
-
-
-                Row(
-
-
-
-                    modifier = Modifier.fillMaxWidth(),
-
-
-
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-
-
-
-                ) {
-
-
-
-                    MinecraftButton(
-
-
-
-                        onClick = onDontShowAgain,
-
-
-
-                        text = "DON'T SHOW AGAIN",
-
-
-
-                        style = MinecraftButtonStyle.STONE,
-
-
-
-                        fontSize = 11.sp,
-
-
-
-                        modifier = Modifier
-
-
-
-                            .weight(1f)
-
-
-
-                            .height(36.dp)
-
-
-
-                    )
-
-
-
-
-
-
-
-                    MinecraftButton(
-
-
-
-                        onClick = onDismiss,
-
-
-
-                        text = "I UNDERSTOOD",
-
-
-
-                        style = MinecraftButtonStyle.GREEN,
-
-
-
-                        fontSize = 11.sp,
-
-
-
-                        modifier = Modifier
-
-
-
-                            .weight(1f)
-
-
-
-                            .height(36.dp)
-
-
-
-                    )
-
-
-
-                }
-
-
-
             }
-
-
-
         }
-
-
-
     }
-
-
-
 }
-
+/**
+ * Startup Unofficial Fork Notice Modal Dialog (Requirement #11)
+ */
+@Composable
+fun ForkWarningDialog(
+    onDismiss: () -> Unit,
+    onDontShowAgain: () -> Unit
+) {
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(0.92f)
+                .clip(RoundedCornerShape(4.dp))
+                .background(Color(0xFF1E1E20))
+                .border(BorderStroke(1.5.dp, Color(0xFF383838)), RoundedCornerShape(4.dp))
+                .padding(18.dp)
+        ) {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                // Header with Warning Icon
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(32.dp)
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(Color(0xFF3D3200))
+                            .border(BorderStroke(1.dp, Color(0xFFFFCC00)), RoundedCornerShape(4.dp)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            painter = painterResource(id = R.drawable.ic_chat_info),
+                            contentDescription = null,
+                            tint = Color(0xFFFFCC00),
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = "UNOFFICIAL FORK NOTICE",
+                            color = Color.White,
+                            fontFamily = MinecraftFontFamily,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        )
+                        Text(
+                            text = "GPLv3 Open Source Attribution",
+                            color = Color(0xFFAAAAAA),
+                            fontFamily = MinecraftFontFamily,
+                            fontSize = 10.sp
+                        )
+                    }
+                }
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(1.dp)
+                        .background(Color(0xFF333333))
+                )
+                // Body content
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "Cubiq Launcher is an independent, unofficial fork of Zalith Launcher 2, licensed under the GNU General Public License v3.0 (GPLv3).",
+                        color = Color(0xFFE2E2E2),
+                        fontFamily = MinecraftFontFamily,
+                        fontSize = 11.5.sp,
+                        lineHeight = 16.sp
+                    )
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(4.dp))
+                            .background(Color(0xFF161618))
+                            .border(BorderStroke(1.dp, Color(0xFF2E2E32)), RoundedCornerShape(4.dp))
+                            .padding(10.dp)
+                    ) {
+                        Text(
+                            text = "This launcher is NOT affiliated with, endorsed by, or supported by the original Zalith Launcher authors, Mojang Studios, or Microsoft Corporation.",
+                            color = Color(0xFFFFAA00),
+                            fontFamily = MinecraftFontFamily,
+                            fontSize = 10.5.sp,
+                            lineHeight = 15.sp
+                        )
+                    }
+                    Text(
+                        text = "All modifications and source code comply with GPLv3. For support or bug reports, please use the official Cubiq Launcher community.",
+                        color = Color(0xFF888888),
+                        fontFamily = MinecraftFontFamily,
+                        fontSize = 10.sp,
+                        lineHeight = 14.sp
+                    )
+                }
+                Spacer(modifier = Modifier.height(2.dp))
+                // Balanced Side-by-Side Action Buttons
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    MinecraftButton(
+                        onClick = onDontShowAgain,
+                        text = "DON'T SHOW AGAIN",
+                        style = MinecraftButtonStyle.STONE,
+                        fontSize = 11.sp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(36.dp)
+                    )
+                    MinecraftButton(
+                        onClick = onDismiss,
+                        text = "I UNDERSTOOD",
+                        style = MinecraftButtonStyle.GREEN,
+                        fontSize = 11.sp,
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(36.dp)
+                    )
+                }
+            }
+        }
+    }
+}

@@ -391,8 +391,8 @@ fun CubiqOnboardingOverlay(
                                         onClick = { showCubiqAuth = true },
                                         style = MinecraftButtonStyle.STONE,
                                         text = "SIGN IN / UP",
-                                        fontSize = 10.sp,
-                                        modifier = Modifier.height(34.dp).widthIn(min = 96.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.height(36.dp).widthIn(min = 96.dp),
                                     )
                                 }
                             }
@@ -411,7 +411,7 @@ fun CubiqOnboardingOverlay(
                             style = MinecraftButtonStyle.STONE,
                             text = "< BACK",
                             fontSize = 11.sp,
-                            modifier = Modifier.height(38.dp).width(96.dp),
+                            modifier = Modifier.height(36.dp).width(96.dp),
                         )
                     } else {
                         Spacer(Modifier.width(96.dp))
@@ -424,7 +424,7 @@ fun CubiqOnboardingOverlay(
                         style = MinecraftButtonStyle.GREEN,
                         text = if (step < 2) "NEXT STEP >" else "ENTER LAUNCHER",
                         fontSize = 11.sp,
-                        modifier = Modifier.height(38.dp).widthIn(min = 148.dp),
+                        modifier = Modifier.height(36.dp).widthIn(min = 148.dp),
                     )
                 }
             }

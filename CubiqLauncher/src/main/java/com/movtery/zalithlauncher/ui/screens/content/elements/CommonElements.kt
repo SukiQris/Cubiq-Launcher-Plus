@@ -524,7 +524,7 @@ private fun TaskFlowListColumn(
                 onClick = onCancel,
                 style = MinecraftButtonStyle.STONE,
                 text = stringResource(R.string.generic_cancel).uppercase(),
-                fontSize = 12.sp
+                fontSize = 11.sp
             )
         }
     }

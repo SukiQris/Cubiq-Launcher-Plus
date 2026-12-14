@@ -387,8 +387,7 @@ private fun VersionSettingsHorizontalTabMenu(
                 }
             }
             backStack.navigateOnce(item.key)
-        },
-        maxDistributed = 6
+        }
     )
 }
 

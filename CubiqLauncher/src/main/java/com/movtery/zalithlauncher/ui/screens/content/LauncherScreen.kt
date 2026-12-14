@@ -2963,7 +2963,7 @@ private fun TopAccountHeader(
                     },
                     style = MinecraftButtonStyle.STONE,
                     modifier = Modifier
-                        .height(34.dp)
+                        .height(36.dp)
                         .width(36.dp)
                 ) {
                     Icon(
@@ -2989,7 +2989,7 @@ private fun TopAccountHeader(
                     text = "FILES",
                     fontSize = 11.sp,
                     modifier = Modifier
-                        .height(34.dp)
+                        .height(36.dp)
                         .widthIn(min = 52.dp)
                 )
 
@@ -3001,9 +3001,9 @@ private fun TopAccountHeader(
                     },
                     style = MinecraftButtonStyle.GREEN,
                     text = "FRIENDS & PARTY",
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier
-                        .height(34.dp)
+                        .height(36.dp)
                 )
             }
 
@@ -4745,7 +4745,7 @@ private fun TopAccountHeader(
 
 
 
-                    fontSize = 11.5.sp,
+                    fontSize = 11.sp,
 
 
 
@@ -4757,7 +4757,7 @@ private fun TopAccountHeader(
 
 
 
-                        .height(34.dp)
+                        .height(36.dp)
 
 
 
@@ -4789,7 +4789,7 @@ private fun TopAccountHeader(
 
 
 
-                    fontSize = 11.5.sp,
+                    fontSize = 11.sp,
 
 
 
@@ -4801,7 +4801,7 @@ private fun TopAccountHeader(
 
 
 
-                        .height(34.dp)
+                        .height(36.dp)
 
 
 
@@ -5835,7 +5835,7 @@ private fun InstalledVersionsSection(
 
 
 
-                            .height(34.dp)
+                            .height(36.dp)
 
 
 
@@ -6284,7 +6284,7 @@ private fun InstalledVersionsSection(
 
 
 
-                                .height(32.dp)
+                                .height(36.dp)
 
 
 
@@ -6758,7 +6758,7 @@ private fun PatchNotesDialog(
 
 
 
-                fontSize = 12.sp,
+                fontSize = 11.sp,
 
 
 
@@ -6770,7 +6770,7 @@ private fun PatchNotesDialog(
 
 
 
-                    .height(38.dp)
+                    .height(36.dp)
 
 
 
@@ -6802,7 +6802,7 @@ private fun PatchNotesDialog(
 
 
 
-                fontSize = 12.sp,
+                fontSize = 11.sp,
 
 
 
@@ -6814,7 +6814,7 @@ private fun PatchNotesDialog(
 
 
 
-                    .height(38.dp)
+                    .height(36.dp)
 
 
 
@@ -7046,7 +7046,7 @@ private fun NewsSecurityDialog(
 
 
 
-                fontSize = 12.sp,
+                fontSize = 11.sp,
 
 
 
@@ -7058,7 +7058,7 @@ private fun NewsSecurityDialog(
 
 
 
-                    .height(38.dp)
+                    .height(36.dp)
 
 
 
@@ -7090,7 +7090,7 @@ private fun NewsSecurityDialog(
 
 
 
-                fontSize = 12.sp,
+                fontSize = 11.sp,
 
 
 
@@ -7102,7 +7102,7 @@ private fun NewsSecurityDialog(
 
 
 
-                    .height(38.dp)
+                    .height(36.dp)
 
 
 
@@ -8315,7 +8315,7 @@ fun PersistentCrashDialog(
 
 
 
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
 
 
 
@@ -8383,7 +8383,7 @@ fun PersistentCrashDialog(
 
 
 
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
 
 
 
@@ -8423,7 +8423,7 @@ fun PersistentCrashDialog(
 
 
 
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
 
 
 

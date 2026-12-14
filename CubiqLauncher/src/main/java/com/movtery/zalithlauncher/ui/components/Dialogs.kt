@@ -223,20 +223,20 @@ fun SimpleAlertDialog(
             MinecraftButton(
                 modifier = Modifier
                     .weight(1f)
-                    .height(38.dp),
+                    .height(36.dp),
                 onClick = onDismiss,
                 style = MinecraftButtonStyle.STONE,
                 text = dismissText.uppercase(),
-                fontSize = 13.sp
+                fontSize = 11.sp
             )
             MinecraftButton(
                 modifier = Modifier
                     .weight(1f)
-                    .height(38.dp),
+                    .height(36.dp),
                 onClick = onConfirm,
                 style = MinecraftButtonStyle.GREEN,
                 text = confirmText.uppercase(),
-                fontSize = 13.sp
+                fontSize = 11.sp
             )
         }
     }
@@ -289,11 +289,11 @@ fun SimpleAlertDialog(
         MinecraftButton(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(38.dp),
+                .height(36.dp),
             onClick = onDismiss,
             style = MinecraftButtonStyle.GREEN,
             text = confirmText.uppercase(),
-            fontSize = 13.sp
+            fontSize = 11.sp
         )
     }
 }
@@ -334,16 +334,16 @@ fun SimpleAlertDialog(
             MinecraftButton(
                 modifier = Modifier
                     .weight(if (confirmText.length > 10) 0.85f else 1f)
-                    .height(38.dp),
+                    .height(36.dp),
                 onClick = onCancel,
                 style = MinecraftButtonStyle.STONE,
                 text = dismissText.uppercase(),
-                fontSize = 11.5.sp
+                fontSize = 11.sp
             )
             MinecraftButton(
                 modifier = Modifier
                     .weight(if (confirmText.length > 10) 1.25f else 1f)
-                    .height(38.dp),
+                    .height(36.dp),
                 onClick = onConfirm,
                 style = MinecraftButtonStyle.GREEN,
                 text = confirmText.uppercase(),
@@ -418,20 +418,20 @@ fun SimpleEditDialog(
                         MinecraftButton(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp),
+                                .height(36.dp),
                             onClick = onCancel,
                             style = MinecraftButtonStyle.STONE,
                             text = stringResource(R.string.generic_cancel).uppercase(),
-                            fontSize = 13.sp
+                            fontSize = 11.sp
                         )
                         MinecraftButton(
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp),
+                                .height(36.dp),
                             onClick = onConfirm,
                             style = MinecraftButtonStyle.GREEN,
                             text = stringResource(R.string.generic_confirm).uppercase(),
-                            fontSize = 13.sp
+                            fontSize = 11.sp
                         )
                     }
                 }
@@ -499,11 +499,11 @@ fun SimpleEditDialog(
                     MinecraftButton(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(38.dp),
+                            .height(36.dp),
                         onClick = onConfirm,
                         style = MinecraftButtonStyle.GREEN,
                         text = stringResource(R.string.generic_confirm).uppercase(),
-                        fontSize = 13.sp
+                        fontSize = 11.sp
                     )
                 }
             }
@@ -718,7 +718,7 @@ fun <T> SimpleListDialog(
                         MinecraftButton(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(38.dp),
+                                .height(36.dp),
                             onClick = {
                                 if (selectedItem != null) {
                                     onItemSelected(selectedItem!!)
@@ -727,7 +727,7 @@ fun <T> SimpleListDialog(
                             },
                             style = MinecraftButtonStyle.GREEN,
                             text = stringResource(R.string.generic_confirm).uppercase(),
-                            fontSize = 13.sp
+                            fontSize = 11.sp
                         )
                     }
                 }
@@ -871,7 +871,7 @@ fun OpenLinkDialog(
                 onClick = onCopy,
                 style = MinecraftButtonStyle.STONE,
                 text = stringResource(R.string.generic_copy).uppercase(),
-                fontSize = 11.5.sp
+                fontSize = 11.sp
             )
 
             MinecraftButton(
@@ -881,7 +881,7 @@ fun OpenLinkDialog(
                 onClick = onDismiss,
                 style = MinecraftButtonStyle.STONE,
                 text = stringResource(R.string.generic_cancel).uppercase(),
-                fontSize = 11.5.sp
+                fontSize = 11.sp
             )
 
             MinecraftButton(
@@ -891,7 +891,7 @@ fun OpenLinkDialog(
                 onClick = onConfirm,
                 style = MinecraftButtonStyle.GREEN,
                 text = stringResource(R.string.generic_confirm).uppercase(),
-                fontSize = 11.5.sp
+                fontSize = 11.sp
             )
         }
     }

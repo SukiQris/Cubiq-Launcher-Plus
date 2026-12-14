@@ -219,7 +219,7 @@ fun RustInstallationCard(
                     onClick = onLaunch,
                     style = MinecraftButtonStyle.GREEN,
                     modifier = Modifier
-                        .height(34.dp)
+                        .height(36.dp)
                         .width(64.dp)
                 ) {
                     Text(
@@ -235,7 +235,7 @@ fun RustInstallationCard(
                 MinecraftButton(
                     onClick = onOpenSettings,
                     style = MinecraftButtonStyle.STONE,
-                    modifier = Modifier.height(34.dp)
+                    modifier = Modifier.height(36.dp)
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 4.dp),

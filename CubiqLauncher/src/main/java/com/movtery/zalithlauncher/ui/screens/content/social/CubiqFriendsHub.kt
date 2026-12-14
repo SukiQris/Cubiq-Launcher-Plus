@@ -134,14 +134,14 @@ fun CubiqAccountAuthDialog(
                         style = if (!isSignUp) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                         text = "SIGN IN",
                         fontSize = 11.sp,
-                        modifier = Modifier.weight(1f).height(34.dp),
+                        modifier = Modifier.weight(1f).height(36.dp),
                     )
                     MinecraftButton(
                         onClick = { isSignUp = true; errorMsg = null },
                         style = if (isSignUp) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                         text = "SIGN UP",
                         fontSize = 11.sp,
-                        modifier = Modifier.weight(1f).height(34.dp),
+                        modifier = Modifier.weight(1f).height(36.dp),
                     )
                 }
 
@@ -189,7 +189,7 @@ fun CubiqAccountAuthDialog(
                         style = MinecraftButtonStyle.STONE,
                         text = "CANCEL",
                         fontSize = 11.sp,
-                        modifier = Modifier.height(38.dp).widthIn(min = 84.dp),
+                        modifier = Modifier.height(36.dp).widthIn(min = 84.dp),
                     )
                     MinecraftButton(
                         onClick = {
@@ -233,7 +233,7 @@ fun CubiqAccountAuthDialog(
                         isLoading = isLoading,
                         text = if (isSignUp) "CREATE ACCOUNT" else "SIGN IN",
                         fontSize = 11.sp,
-                        modifier = Modifier.height(38.dp).widthIn(min = 120.dp),
+                        modifier = Modifier.height(36.dp).widthIn(min = 120.dp),
                     )
                 }
             }
@@ -416,8 +416,8 @@ fun CubiqFriendsHub(
                                 },
                                 style = MinecraftButtonStyle.GREEN,
                                 text = "CREATE PARTY",
-                                fontSize = 10.sp,
-                                modifier = Modifier.height(34.dp).widthIn(min = 112.dp),
+                                fontSize = 11.sp,
+                                modifier = Modifier.height(36.dp).widthIn(min = 112.dp),
                             )
                         } else {
                             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -758,10 +758,10 @@ fun CubiqFriendsHub(
                                                 },
                                                 style = MinecraftButtonStyle.GREEN,
                                                 text = "JOIN PARTY",
-                                                fontSize = 10.sp,
+                                                fontSize = 11.sp,
                                                 modifier = Modifier
                                                     .width(96.dp)
-                                                    .height(32.dp),
+                                                    .height(36.dp),
                                             )
                                         } else if (!friend.terracottaCode.isNullOrBlank()) {
                                             MinecraftButton(
@@ -775,10 +775,10 @@ fun CubiqFriendsHub(
                                                 },
                                                 style = MinecraftButtonStyle.GREEN,
                                                 text = "COPY P2P",
-                                                fontSize = 10.sp,
+                                                fontSize = 11.sp,
                                                 modifier = Modifier
                                                     .width(88.dp)
-                                                    .height(32.dp),
+                                                    .height(36.dp),
                                             )
                                         }
                                     }

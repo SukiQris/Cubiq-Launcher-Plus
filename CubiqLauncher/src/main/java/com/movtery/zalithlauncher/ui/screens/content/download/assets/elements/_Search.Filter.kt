@@ -297,7 +297,7 @@ fun SearchNameBar(
                         inner()
                     }
                 )
-                IconButton(onClick = onSearch) {
+                IconButton(modifier = Modifier.size(36.dp), onClick = onSearch) {
                     Icon(
                         painter = painterResource(R.drawable.ic_search),
                         contentDescription = stringResource(R.string.generic_search)

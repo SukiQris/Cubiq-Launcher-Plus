@@ -148,15 +148,15 @@ fun MinecraftRealmsScreen(
                     onClick = { selectedTab = 0 },
                     style = if (selectedTab == 0) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.DARK,
                     text = "SERVERS & REALMS",
-                    fontSize = 10.5.sp,
-                    modifier = Modifier.weight(1f).height(32.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.weight(1f).height(36.dp)
                 )
                 MinecraftButton(
                     onClick = { selectedTab = 1 },
                     style = if (selectedTab == 1) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.DARK,
                     text = "FRIENDS SYSTEM",
-                    fontSize = 10.5.sp,
-                    modifier = Modifier.weight(1f).height(32.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.weight(1f).height(36.dp)
                 )
             }
 
@@ -214,15 +214,15 @@ fun MinecraftRealmsScreen(
                                 },
                                 style = MinecraftButtonStyle.GREEN,
                                 text = "TRY REALMS PLUS",
-                                fontSize = 10.sp,
-                                modifier = Modifier.height(30.dp)
+                                fontSize = 11.sp,
+                                modifier = Modifier.height(36.dp)
                             )
                             MinecraftButton(
                                 onClick = { showAddServerDialog = true },
                                 style = MinecraftButtonStyle.STONE,
                                 text = "+ ADD SERVER",
-                                fontSize = 10.sp,
-                                modifier = Modifier.height(30.dp)
+                                fontSize = 11.sp,
+                                modifier = Modifier.height(36.dp)
                             )
                         }
                     }
@@ -314,7 +314,7 @@ fun MinecraftRealmsScreen(
                                 fontSize = 11.sp,
                                 modifier = Modifier
                                     .width(65.dp)
-                                    .height(32.dp)
+                                    .height(36.dp)
                             )
                         }
                     }
@@ -372,8 +372,8 @@ fun MinecraftRealmsScreen(
                                 onClick = { showAddFriendDialog = true },
                                 style = MinecraftButtonStyle.GREEN,
                                 text = "+ ADD FRIEND",
-                                fontSize = 10.sp,
-                                modifier = Modifier.height(30.dp)
+                                fontSize = 11.sp,
+                                modifier = Modifier.height(36.dp)
                             )
                             MinecraftButton(
                                 onClick = {
@@ -384,8 +384,8 @@ fun MinecraftRealmsScreen(
                                 },
                                 style = MinecraftButtonStyle.STONE,
                                 text = "SHARE INVITE LINK",
-                                fontSize = 10.sp,
-                                modifier = Modifier.height(30.dp)
+                                fontSize = 11.sp,
+                                modifier = Modifier.height(36.dp)
                             )
                         }
                     }
@@ -519,8 +519,8 @@ fun MinecraftRealmsScreen(
                                             },
                                             style = MinecraftButtonStyle.GREEN,
                                             text = "JOIN",
-                                            fontSize = 10.sp,
-                                            modifier = Modifier.width(60.dp).height(30.dp)
+                                            fontSize = 11.sp,
+                                            modifier = Modifier.width(60.dp).height(36.dp)
                                         )
                                     } else {
                                         MinecraftButton(
@@ -532,8 +532,8 @@ fun MinecraftRealmsScreen(
                                             },
                                             style = MinecraftButtonStyle.STONE,
                                             text = "INVITE",
-                                            fontSize = 10.sp,
-                                            modifier = Modifier.width(62.dp).height(30.dp)
+                                            fontSize = 11.sp,
+                                            modifier = Modifier.width(62.dp).height(36.dp)
                                         )
                                     }
 
@@ -545,8 +545,8 @@ fun MinecraftRealmsScreen(
                                         },
                                         style = MinecraftButtonStyle.RED,
                                         text = "✖",
-                                        fontSize = 10.sp,
-                                        modifier = Modifier.width(32.dp).height(30.dp)
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.width(32.dp).height(36.dp)
                                     )
                                 }
                             }
@@ -657,8 +657,8 @@ fun MinecraftRealmsScreen(
                         },
                         style = MinecraftButtonStyle.GREEN,
                         text = "ADD FRIEND",
-                        fontSize = 11.5.sp,
-                        modifier = Modifier.height(34.dp)
+                        fontSize = 11.sp,
+                        modifier = Modifier.height(36.dp)
                     )
                 },
                 dismissButton = {
@@ -666,8 +666,8 @@ fun MinecraftRealmsScreen(
                         onClick = { showAddFriendDialog = false },
                         style = MinecraftButtonStyle.STONE,
                         text = "CANCEL",
-                        fontSize = 11.5.sp,
-                        modifier = Modifier.height(34.dp)
+                        fontSize = 11.sp,
+                        modifier = Modifier.height(36.dp)
                     )
                 }
             )
@@ -767,8 +767,8 @@ fun MinecraftRealmsScreen(
                         },
                         style = MinecraftButtonStyle.GREEN,
                         text = "ADD",
-                        fontSize = 11.5.sp,
-                        modifier = Modifier.height(34.dp)
+                        fontSize = 11.sp,
+                        modifier = Modifier.height(36.dp)
                     )
                 },
                 dismissButton = {
@@ -776,8 +776,8 @@ fun MinecraftRealmsScreen(
                         onClick = { showAddServerDialog = false },
                         style = MinecraftButtonStyle.STONE,
                         text = "CANCEL",
-                        fontSize = 11.5.sp,
-                        modifier = Modifier.height(34.dp)
+                        fontSize = 11.sp,
+                        modifier = Modifier.height(36.dp)
                     )
                 }
             )

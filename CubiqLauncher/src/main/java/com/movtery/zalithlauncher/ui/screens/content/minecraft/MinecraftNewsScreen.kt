@@ -412,10 +412,10 @@ private fun NewsArticleCard(
                 onClick = onClick,
                 style = MinecraftButtonStyle.GREEN,
                 text = "READ ON MINECRAFT.NET",
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(34.dp)
+                    .height(36.dp)
             )
         }
     }
@@ -510,19 +510,19 @@ private fun CubiqReleaseCard(
                 onClick = onReadMore,
                 style = MinecraftButtonStyle.DARK,
                 text = "READ FULL",
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 modifier = Modifier
                     .weight(0.9f)
-                    .height(34.dp)
+                    .height(36.dp)
             )
             MinecraftButton(
                 onClick = onClick,
                 style = MinecraftButtonStyle.GREEN,
                 text = "GITHUB / APK",
-                fontSize = 10.sp,
+                fontSize = 11.sp,
                 modifier = Modifier
                     .weight(1.1f)
-                    .height(34.dp)
+                    .height(36.dp)
             )
         }
     }

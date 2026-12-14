@@ -121,7 +121,7 @@ fun ResultListLayout(
     modifier: Modifier = Modifier,
     classes: PlatformClasses,
     searchState: SearchAssetsState,
-    controllerHeight: Dp = 64.dp,
+    controllerHeight: Dp = 44.dp,
     controllerMinScale: Float = 0.9f,
     controllerMinAlpha: Float = 0.8f,
     onReload: () -> Unit = {},
@@ -241,10 +241,9 @@ private fun PageController(
                 //编辑页码
                 SmallOutlinedEditField(
                     modifier = Modifier
-                        .fillMaxHeight()
-                        .padding(vertical = 2.dp)
+                        .height(32.dp)
                         .padding(start = 2.dp, end = 8.dp)
-                        .width(72.dp),
+                        .width(68.dp),
                     value = numberText,
                     onValueChange = onValueChange@ { value ->
                         if (page.totalPage <= 0) return@onValueChange
@@ -321,6 +320,7 @@ private fun PageController(
             if (fillWidth) Spacer(modifier = Modifier.weight(1f))
 
             IconButton(
+                modifier = Modifier.size(36.dp),
                 enabled = page.pageNumber > 1, //不是第一页
                 onClick = {
                     onPreviousPage()
@@ -334,6 +334,7 @@ private fun PageController(
             }
 
             IconButton(
+                modifier = Modifier.size(36.dp),
                 enabled = !page.isLastPage, //不是最后一页
                 onClick = {
                     onNextPage()

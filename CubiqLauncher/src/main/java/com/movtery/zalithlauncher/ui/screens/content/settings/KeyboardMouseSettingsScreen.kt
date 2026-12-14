@@ -1040,7 +1040,7 @@ fun RemapBindingDialog(
                     MinecraftButton(
                         onClick = onResetAll,
                         style = MinecraftButtonStyle.STONE,
-                        modifier = Modifier.height(34.dp)
+                        modifier = Modifier.height(36.dp)
                     ) {
                         Text("Reset All", fontSize = 10.5.sp, fontFamily = MinecraftFontFamily, color = Color(0xFFFF6666))
                     }
@@ -1049,7 +1049,7 @@ fun RemapBindingDialog(
                         MinecraftButton(
                             onClick = { onResetTarget(currentTarget) },
                             style = MinecraftButtonStyle.STONE,
-                            modifier = Modifier.height(34.dp)
+                            modifier = Modifier.height(36.dp)
                         ) {
                             Text("Reset Action", fontSize = 10.5.sp, fontFamily = MinecraftFontFamily)
                         }
@@ -1057,7 +1057,7 @@ fun RemapBindingDialog(
                         MinecraftButton(
                             onClick = onDismissRequest,
                             style = MinecraftButtonStyle.GREEN,
-                            modifier = Modifier.height(34.dp)
+                            modifier = Modifier.height(36.dp)
                         ) {
                             Text("Done", fontSize = 10.5.sp, fontFamily = MinecraftFontFamily)
                         }

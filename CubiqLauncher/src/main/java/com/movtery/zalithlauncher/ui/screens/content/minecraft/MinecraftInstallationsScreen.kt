@@ -907,7 +907,7 @@ fun MinecraftInstallationsScreen(
 
                         text = "OK",
 
-                        fontSize = 12.sp,
+                        fontSize = 11.sp,
 
                         modifier = Modifier.width(80.dp).height(36.dp)
 
@@ -1235,13 +1235,13 @@ private fun InstallationCardItem(
 
             text = "Play",
 
-            fontSize = 12.sp,
+            fontSize = 11.sp,
 
             modifier = Modifier
 
                 .width(68.dp)
 
-                .height(34.dp)
+                .height(36.dp)
 
         )
 
@@ -1739,13 +1739,13 @@ fun InstallationModsDialog(
 
                             text = "ALL ON",
 
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
 
                             modifier = Modifier
 
                                 .width(62.dp)
 
-                                .height(32.dp)
+                                .height(36.dp)
 
                         )
 
@@ -1775,13 +1775,13 @@ fun InstallationModsDialog(
 
                             text = "ALL OFF",
 
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
 
                             modifier = Modifier
 
                                 .width(66.dp)
 
-                                .height(32.dp)
+                                .height(36.dp)
 
                         )
 
@@ -1987,13 +1987,13 @@ fun InstallationModsDialog(
 
                 text = "DONE",
 
-                fontSize = 12.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(80.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2965,13 +2965,13 @@ private fun NewInstallationDialog(
 
                 text = "CREATE",
 
-                fontSize = 13.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(100.dp)
 
-                    .height(38.dp)
+                    .height(36.dp)
 
             )
 
@@ -2987,13 +2987,13 @@ private fun NewInstallationDialog(
 
                 text = "CANCEL",
 
-                fontSize = 13.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(90.dp)
 
-                    .height(38.dp)
+                    .height(36.dp)
 
             )
 

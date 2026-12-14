@@ -1880,7 +1880,7 @@ fun MicrosoftLoginDialog(
 
                             text = "COPY CODE",
 
-                            fontSize = 10.5.sp,
+                            fontSize = 11.sp,
 
                             modifier = Modifier
 
@@ -1912,7 +1912,7 @@ fun MicrosoftLoginDialog(
 
                             text = "OPEN BROWSER",
 
-                            fontSize = 10.5.sp,
+                            fontSize = 11.sp,
 
                             modifier = Modifier
 
@@ -1954,13 +1954,13 @@ fun MicrosoftLoginDialog(
 
                 text = "CANCEL",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2165,10 +2165,10 @@ fun ElybyLoginDialog(
                 onClick = onDismiss,
                 style = MinecraftButtonStyle.STONE,
                 text = "CANCEL",
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
                 modifier = Modifier
                     .width(84.dp)
-                    .height(34.dp)
+                    .height(36.dp)
             )
 
             Spacer(modifier = Modifier.width(8.dp))
@@ -2216,10 +2216,10 @@ fun ElybyLoginDialog(
                 },
                 style = MinecraftButtonStyle.GREEN,
                 text = if (isLoading) "WAIT..." else "LOGIN",
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
                 modifier = Modifier
                     .width(84.dp)
-                    .height(34.dp)
+                    .height(36.dp)
             )
         }
     }
@@ -2368,13 +2368,13 @@ private fun AddOfflineAccountDialog(
 
                 text = "CREATE",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2390,13 +2390,13 @@ private fun AddOfflineAccountDialog(
 
                 text = "CANCEL",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2547,7 +2547,7 @@ private fun ManageOfflineAccountDialog(
 
                     .fillMaxWidth()
 
-                    .height(38.dp)
+                    .height(36.dp)
 
             )
 
@@ -2746,13 +2746,13 @@ private fun DeleteAccountConfirmDialog(
 
                 text = "DELETE",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2774,13 +2774,13 @@ private fun DeleteAccountConfirmDialog(
 
                 text = "CANCEL",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -2987,13 +2987,13 @@ private fun CreateGamepadConfigDialog(
 
                 text = "CREATE",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -3009,13 +3009,13 @@ private fun CreateGamepadConfigDialog(
 
                 text = "CANCEL",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -3347,13 +3347,13 @@ private fun CreateTouchLayoutDialog(
 
                 text = "CREATE",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -3369,13 +3369,13 @@ private fun CreateTouchLayoutDialog(
 
                 text = "CANCEL",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .width(84.dp)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -3544,37 +3544,37 @@ private fun AccountSection(
                         onClick = onMicrosoftLoginClick,
                         style = MinecraftButtonStyle.GREEN,
                         text = if (isLoggingInMicrosoft) "LOGGING IN..." else "+ MICROSOFT",
-                        fontSize = 9.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .weight(1f)
-                            .height(38.dp)
+                            .height(36.dp)
                     )
                     MinecraftButton(
                         onClick = onAddElybyClick,
                         style = MinecraftButtonStyle.STONE,
                         text = "+ ELY.BY",
-                        fontSize = 9.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .weight(0.9f)
-                            .height(38.dp)
+                            .height(36.dp)
                     )
                     MinecraftButton(
                         onClick = onAddOfflineClick,
                         style = MinecraftButtonStyle.STONE,
                         text = "+ OFFLINE",
-                        fontSize = 9.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .weight(0.9f)
-                            .height(38.dp)
+                            .height(36.dp)
                     )
                     MinecraftButton(
                         onClick = onCubiqAccountClick,
                         style = if (cubiqSocialSession != null) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                         text = if (cubiqSocialSession != null) "CUBIQ ID" else "+ CUBIQ",
-                        fontSize = 9.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .weight(0.9f)
-                            .height(38.dp)
+                            .height(36.dp)
                     )
                 }
             } else {
@@ -3590,19 +3590,19 @@ private fun AccountSection(
                             onClick = onMicrosoftLoginClick,
                             style = MinecraftButtonStyle.GREEN,
                             text = if (isLoggingInMicrosoft) "LOGGING IN..." else "+ MICROSOFT",
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
                         MinecraftButton(
                             onClick = onAddElybyClick,
                             style = MinecraftButtonStyle.STONE,
                             text = "+ ELY.BY",
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
                     }
                     Row(
@@ -3613,19 +3613,19 @@ private fun AccountSection(
                             onClick = onAddOfflineClick,
                             style = MinecraftButtonStyle.STONE,
                             text = "+ OFFLINE",
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
                         MinecraftButton(
                             onClick = onCubiqAccountClick,
                             style = if (cubiqSocialSession != null) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                             text = if (cubiqSocialSession != null) "CUBIQ ID" else "+ CUBIQ",
-                            fontSize = 10.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
                     }
                 }
@@ -4548,13 +4548,13 @@ private fun GameSettingsTab(
 
                         text = "SET MB",
 
-                        fontSize = 10.5.sp,
+                        fontSize = 11.sp,
 
                         modifier = Modifier
 
                             .width(76.dp)
 
-                            .height(38.dp)
+                            .height(36.dp)
 
                     )
 
@@ -4940,7 +4940,7 @@ private fun VideoSettingsTab(
                 fontSize = 11.sp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(34.dp)
+                    .height(36.dp)
             )
 
             Spacer(modifier = Modifier.height(8.dp))
@@ -6723,7 +6723,7 @@ private fun GamepadSettingsTab(
 
                     text = "+ NEW PROFILE",
 
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
 
                     modifier = Modifier
 
@@ -6741,7 +6741,7 @@ private fun GamepadSettingsTab(
 
                     text = "RESET ALL",
 
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
 
                     modifier = Modifier
 
@@ -7572,7 +7572,7 @@ private fun KeyboardMouseSettingsTab(
                                 onClick = { activeRemapAction = null },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(34.dp),
+                                    .height(36.dp),
                                 style = MinecraftButtonStyle.STONE
                             ) {
                                 Text("CANCEL", fontFamily = MinecraftFontFamily, fontSize = 11.sp, color = Color.White)
@@ -7587,7 +7587,7 @@ private fun KeyboardMouseSettingsTab(
                                 },
                                 modifier = Modifier
                                     .weight(1f)
-                                    .height(34.dp),
+                                    .height(36.dp),
                                 style = MinecraftButtonStyle.GREEN
                             ) {
                                 Text("SAVE BINDING", fontFamily = MinecraftFontFamily, fontWeight = FontWeight.Bold, fontSize = 11.sp, color = Color.White)
@@ -7624,8 +7624,8 @@ private fun KeyboardMouseSettingsTab(
                     },
                     style = MinecraftButtonStyle.STONE,
                     text = "REMAP",
-                    fontSize = 9.5.sp,
-                    modifier = Modifier.height(30.dp).widthIn(min = 68.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.height(36.dp).widthIn(min = 68.dp)
                 )
             }
         }
@@ -7684,8 +7684,8 @@ private fun KeyboardMouseSettingsTab(
                     },
                     style = MinecraftButtonStyle.STONE,
                     text = "REMAP",
-                    fontSize = 9.5.sp,
-                    modifier = Modifier.height(30.dp).widthIn(min = 68.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.height(36.dp).widthIn(min = 68.dp)
                 )
             }
         }
@@ -8375,13 +8375,13 @@ private fun LayoutsSettingsTab(
 
             text = "LAUNCH ON-SCREEN CONTROL EDITOR",
 
-            fontSize = 11.5.sp,
+            fontSize = 11.sp,
 
             modifier = Modifier
 
                 .fillMaxWidth()
 
-                .height(40.dp)
+                .height(36.dp)
 
         )
 
@@ -8480,13 +8480,13 @@ private fun LayoutsSettingsTab(
 
                 text = "+ NEW",
 
-                fontSize = 10.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .weight(1f)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -8498,13 +8498,13 @@ private fun LayoutsSettingsTab(
 
                 text = "IMPORT",
 
-                fontSize = 10.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .weight(1f)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -8532,13 +8532,13 @@ private fun LayoutsSettingsTab(
 
                 text = "EXPORT",
 
-                fontSize = 10.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .weight(1f)
 
-                    .height(34.dp)
+                    .height(36.dp)
 
             )
 
@@ -8969,13 +8969,13 @@ private fun AboutSettingsTab(backStackViewModel: com.movtery.zalithlauncher.view
 
                 text = "GITHUB",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .weight(1f)
 
-                    .height(38.dp)
+                    .height(36.dp)
 
             )
 
@@ -8997,13 +8997,13 @@ private fun AboutSettingsTab(backStackViewModel: com.movtery.zalithlauncher.view
 
                 text = "DISCORD",
 
-                fontSize = 11.5.sp,
+                fontSize = 11.sp,
 
                 modifier = Modifier
 
                     .weight(1f)
 
-                    .height(38.dp)
+                    .height(36.dp)
 
             )
 

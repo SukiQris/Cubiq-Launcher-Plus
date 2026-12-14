@@ -140,7 +140,7 @@ fun HorizonSetupDialog(
                             style = MinecraftButtonStyle.GREEN,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(if (isLandscape) 36.dp else 40.dp)
+                                .height(36.dp)
                         )
 
                         MinecraftButton(
@@ -153,7 +153,7 @@ fun HorizonSetupDialog(
                             style = MinecraftButtonStyle.STONE,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(if (isLandscape) 36.dp else 40.dp)
+                                .height(36.dp)
                         )
                     }
 
@@ -263,7 +263,7 @@ fun HorizonSetupDialog(
                                     style = MinecraftButtonStyle.STONE,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(if (isLandscape) 36.dp else 40.dp)
+                                        .height(36.dp)
                                 )
 
                                 MinecraftButton(
@@ -274,7 +274,7 @@ fun HorizonSetupDialog(
                                     style = MinecraftButtonStyle.GREEN,
                                     modifier = Modifier
                                         .weight(1f)
-                                        .height(if (isLandscape) 36.dp else 40.dp)
+                                        .height(36.dp)
                                 )
                             }
                         }

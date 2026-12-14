@@ -166,10 +166,10 @@ fun MinecraftModsScreen(
                         },
                         style = MinecraftButtonStyle.GREEN,
                         text = "FULL BROWSER",
-                        fontSize = 10.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .width(110.dp)
-                            .height(34.dp)
+                            .height(36.dp)
                     )
                 }
             }
@@ -217,10 +217,10 @@ fun MinecraftModsScreen(
                             },
                             style = MinecraftButtonStyle.GREEN,
                             text = "MANAGE",
-                            fontSize = 10.5.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .width(84.dp)
-                                .height(32.dp)
+                                .height(36.dp)
                         )
                     }
                 }

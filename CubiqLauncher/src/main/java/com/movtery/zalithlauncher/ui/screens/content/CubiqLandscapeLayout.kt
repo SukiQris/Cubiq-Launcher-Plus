@@ -2019,7 +2019,7 @@ fun LandscapeTopRightActions(
             text = if (autoScroll) "AUTO: ON" else "AUTO: OFF",
             fontSize = 11.sp,
             modifier = Modifier
-                .height(32.dp)
+                .height(36.dp)
                 .widthIn(min = 72.dp)
         )
 
@@ -2065,7 +2065,7 @@ fun LandscapeTopRightActions(
 
 
 
-                .height(32.dp)
+                .height(36.dp)
 
 
 
@@ -2091,9 +2091,9 @@ fun LandscapeTopRightActions(
             },
             style = if (customStateTop.sidebarCollapsed) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
             text = if (customStateTop.sidebarCollapsed) "3D AVATAR: ON" else "COMPRESS BAR",
-            fontSize = 10.sp,
+            fontSize = 11.sp,
             modifier = Modifier
-                .height(32.dp)
+                .height(36.dp)
                 .widthIn(min = 84.dp)
         )
 
@@ -2107,7 +2107,7 @@ fun LandscapeTopRightActions(
             text = "FRIENDS & PARTY",
             fontSize = 11.sp,
             modifier = Modifier
-                .height(32.dp)
+                .height(36.dp)
                 .widthIn(min = 108.dp)
         )
 
@@ -2177,7 +2177,7 @@ fun LandscapeTopRightActions(
 
 
 
-                .height(32.dp)
+                .height(36.dp)
 
 
 
@@ -2767,7 +2767,7 @@ fun ForkWarningDialog(
 
 
 
-                        fontSize = 10.5.sp,
+                        fontSize = 11.sp,
 
 
 
@@ -2779,7 +2779,7 @@ fun ForkWarningDialog(
 
 
 
-                            .height(38.dp)
+                            .height(36.dp)
 
 
 
@@ -2819,7 +2819,7 @@ fun ForkWarningDialog(
 
 
 
-                            .height(38.dp)
+                            .height(36.dp)
 
 
 

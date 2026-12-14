@@ -21,7 +21,7 @@
 | | Cubiq Launcher | **Cubiq Launcher Plus** |
 |---|---|---|
 | App name / icon | Cubiq | **Cubiq Plus**, gold **+** badge on the icon |
-| Icon set | Material icons | **Lucide**, thin rounded lines |
+| Icon set | Material icons | **Tabler Icons**, thin rounded lines |
 | Download Hub default source | CurseForge | **Modrinth** |
 | Search Name | Side panel, above filters | **Left of the page counter**, same look and height |
 | Game Version filter | Text box with suggestions | **Dropdown** like Sort by / Platform, includes **26.3** and **26.4** |
@@ -70,7 +70,7 @@ Unofficial modified fork of [Cubiq Launcher](https://github.com/VivxKumar07/Cubi
 - Cubiq Launcher: VivxKumar07
 - ZalithLauncher 2: MovTery and contributors
 - PojavLauncher: PojavLauncherTeam
-- Icons: [Lucide](https://lucide.dev) (ISC)
+- Icons: [Tabler Icons](https://lucide.dev) (ISC)
 - LWJGL 3, GL4ES, Mesa/Zink, Terracotta, authlib-injector, Horizon Engine
 
 Minecraft is a trademark of Mojang Synergies AB and Microsoft Corporation. This is an independent community project, not affiliated with Mojang or Microsoft.

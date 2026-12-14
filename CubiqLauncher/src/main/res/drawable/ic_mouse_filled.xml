@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lucide icon (ISC license) -->
+<!-- Tabler icon (MIT license) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M12.0,2.0h0.0a7.0,7.0 0 0,1 7.0,7.0v6.0a7.0,7.0 0 0,1 -7.0,7.0h-0.0a7.0,7.0 0 0,1 -7.0,-7.0v-6.0a7.0,7.0 0 0,1 7.0,-7.0z"
+        android:pathData="M6 7a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-4a4 4 0 0 1 -4 -4l0 -10"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M12 6v4"
+        android:pathData="M12 7l0 4"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

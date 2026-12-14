@@ -1,38 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Lucide icon (ISC license) -->
+<!-- Tabler icon (MIT license) -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M13 5h8"
+        android:pathData="M3.5 5.5l1.5 1.5l2.5 -2.5"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M13 12h8"
+        android:pathData="M3.5 11.5l1.5 1.5l2.5 -2.5"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="M13 19h8"
+        android:pathData="M3.5 17.5l1.5 1.5l2.5 -2.5"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="m3 17 2 2 4-4"
+        android:pathData="M11 6l9 0"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
     <path
-        android:pathData="m3 7 2 2 4-4"
+        android:pathData="M11 12l9 0"
         android:strokeColor="#FF000000"
-        android:strokeWidth="2"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M11 18l9 0"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.5"
         android:strokeLineCap="round"
         android:strokeLineJoin="round" />
 </vector>

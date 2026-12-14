@@ -92,8 +92,7 @@ fun SettingsScreen(
             HubTabRow(
                 labels = settingItems.map { stringResource(it.textRes) },
                 selectedIndex = settingItems.indexOfFirst { backStackViewModel.settingsScreen.currentKey == it.key },
-                onSelect = { key.backStack.navigateOnce(settingItems[it].key) },
-                maxDistributed = 6
+                onSelect = { key.backStack.navigateOnce(settingItems[it].key) }
             )
             NavigationUI(
                 key = key,

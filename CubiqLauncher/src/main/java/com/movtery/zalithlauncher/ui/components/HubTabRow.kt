@@ -40,22 +40,23 @@ import com.movtery.zalithlauncher.ui.sound.MinecraftSoundHelper
 import com.movtery.zalithlauncher.ui.theme.CubiqCustomizationManager
 import com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily
 
+private const val SLOTS = 8
+
 /**
  * Compact tab header shared by every screen (same look as the Download Hub tabs).
- * In landscape with up to [maxDistributed] tabs, the buttons share the full row width;
- * otherwise the row scrolls.
+ * In landscape every button takes 1/[SLOTS] of the row width, so tabs are the same size on
+ * every screen; the row scrolls when there are more than [SLOTS] tabs.
  */
 @Composable
 fun HubTabRow(
     labels: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-    maxDistributed: Int = 8
+    modifier: Modifier = Modifier
 ) {
     if (labels.isEmpty()) return
-    val fillRow = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE &&
-            labels.size <= maxDistributed
+    //横屏下每个按钮固定占 1/8 行宽，与下载中心一致，所有页面标签大小相同
+    val fillRow = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
 
     val customState = CubiqCustomizationManager.state
     val accent = remember(customState.themePackId, customState.accentId, customState.customAccentHex) {
@@ -99,7 +100,7 @@ fun HubTabRow(
 
             Box(
                 modifier = if (fillRow) {
-                    Modifier.fillParentMaxWidth(1f / labels.size).padding(horizontal = 3.dp)
+                    Modifier.fillParentMaxWidth(1f / SLOTS).padding(horizontal = 3.dp)
                 } else Modifier
             ) {
                 Box(

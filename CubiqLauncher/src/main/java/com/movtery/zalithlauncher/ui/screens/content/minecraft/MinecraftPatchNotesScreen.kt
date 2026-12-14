@@ -318,10 +318,10 @@ fun MinecraftPatchNotesScreen(
                             },
                             style = MinecraftButtonStyle.STONE,
                             text = "CLOSE",
-                            fontSize = 12.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
 
                         MinecraftButton(
@@ -334,7 +334,7 @@ fun MinecraftPatchNotesScreen(
                             fontSize = 11.sp,
                             modifier = Modifier
                                 .weight(1.4f)
-                                .height(38.dp)
+                                .height(36.dp)
                         )
                     }
                 }

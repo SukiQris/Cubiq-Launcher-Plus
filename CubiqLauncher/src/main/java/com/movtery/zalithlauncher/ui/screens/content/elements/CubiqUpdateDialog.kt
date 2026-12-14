@@ -610,10 +610,10 @@ fun CubiqUpdateDialog(
                                 },
                                 style = MinecraftButtonStyle.GREEN,
                                 text = "✓ INSTALL UPDATE NOW",
-                                fontSize = 11.5.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(38.dp)
+                                    .height(36.dp)
                             )
                         }
 
@@ -641,10 +641,10 @@ fun CubiqUpdateDialog(
                                 },
                                 style = MinecraftButtonStyle.GREEN,
                                 text = if (downloadError != null) "↻ RETRY IN-APP DOWNLOAD" else "⬇ DOWNLOAD & INSTALL UPDATE",
-                                fontSize = 11.5.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(38.dp)
+                                    .height(36.dp)
                             )
 
                             // Secondary action: dismiss inside app (never opens browser/GitHub)
@@ -652,10 +652,10 @@ fun CubiqUpdateDialog(
                                 onClick = onDismiss,
                                 style = MinecraftButtonStyle.STONE,
                                 text = "NOT NOW",
-                                fontSize = 10.5.sp,
+                                fontSize = 11.sp,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(34.dp)
+                                    .height(36.dp)
                             )
                         }
                     }

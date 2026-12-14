@@ -647,14 +647,14 @@ private fun ServerListHeader(
                     style = MinecraftButtonStyle.GREEN,
                     text = "+ ADD SERVER",
                     fontSize = 11.sp,
-                    modifier = Modifier.height(34.dp)
+                    modifier = Modifier.height(36.dp)
                 )
 
                 MinecraftButton(
                     onClick = refreshServers,
                     style = MinecraftButtonStyle.STONE,
                     text = "↻",
-                    fontSize = 13.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.size(34.dp)
                 )
             }
@@ -916,7 +916,7 @@ private fun ServerItem(
                     onClick = onPlay,
                     style = MinecraftButtonStyle.GREEN,
                     text = "▶ JOIN SERVER",
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier
                         .weight(1f)
                         .height(36.dp)
@@ -927,7 +927,7 @@ private fun ServerItem(
                     onClick = onRefresh,
                     style = MinecraftButtonStyle.STONE,
                     text = "↻",
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.size(36.dp)
                 )
 
@@ -936,7 +936,7 @@ private fun ServerItem(
                     onClick = onCopy,
                     style = MinecraftButtonStyle.STONE,
                     text = "📋",
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.size(36.dp)
                 )
 
@@ -945,7 +945,7 @@ private fun ServerItem(
                     onClick = onEdit,
                     style = MinecraftButtonStyle.STONE,
                     text = "✎",
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.size(36.dp)
                 )
 
@@ -954,7 +954,7 @@ private fun ServerItem(
                     onClick = onDelete,
                     style = MinecraftButtonStyle.RED,
                     text = "✕",
-                    fontSize = 12.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.size(36.dp)
                 )
             }

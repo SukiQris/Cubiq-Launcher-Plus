@@ -557,7 +557,7 @@ fun MinecraftSkinsScreen(
                             },
                             style = if (active) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                             text = title,
-                            fontSize = 9.5.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier.fillMaxWidth().height(36.dp),
                         )
                         if (isComingSoonTab) {
@@ -658,15 +658,15 @@ fun MinecraftSkinsScreen(
                                         },
                                         style = MinecraftButtonStyle.GREEN,
                                         text = "FIND",
-                                        fontSize = 10.sp,
-                                        modifier = Modifier.height(40.dp).width(68.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.height(36.dp).width(68.dp),
                                     )
                                     MinecraftButton(
                                         onClick = { skinPickerLauncher.launch("image/png") },
                                         style = MinecraftButtonStyle.STONE,
                                         text = "+ .PNG",
-                                        fontSize = 10.sp,
-                                        modifier = Modifier.height(40.dp).width(74.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.height(36.dp).width(74.dp),
                                     )
                                 }
 
@@ -738,7 +738,7 @@ fun MinecraftSkinsScreen(
                                     style = MinecraftButtonStyle.STONE,
                                     isLoading = isLoadingMoreSkins,
                                     text = if (isLoadingMoreSkins) "LOADING MORE SKINS..." else "LOAD MORE CUBIQ SKINS",
-                                    fontSize = 10.sp,
+                                    fontSize = 11.sp,
                                     modifier = Modifier.fillMaxWidth().height(36.dp),
                                 )
                             }
@@ -764,22 +764,22 @@ fun MinecraftSkinsScreen(
                                         onClick = { capePickerLauncher.launch("image/png") },
                                         style = MinecraftButtonStyle.GREEN,
                                         text = "+ IMPORT .PNG",
-                                        fontSize = 9.5.sp,
-                                        modifier = Modifier.weight(1f).height(34.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.weight(1f).height(36.dp),
                                     )
                                     MinecraftButton(
                                         onClick = { capeFlutterOn = !capeFlutterOn },
                                         style = if (capeFlutterOn) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.STONE,
                                         text = if (capeFlutterOn) "FLUTTER: ON" else "FLUTTER: OFF",
-                                        fontSize = 9.5.sp,
-                                        modifier = Modifier.weight(0.85f).height(34.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.weight(0.85f).height(36.dp),
                                     )
                                     MinecraftButton(
                                         onClick = { equipCapeItem(null) },
                                         style = MinecraftButtonStyle.STONE,
                                         text = "REMOVE",
-                                        fontSize = 9.5.sp,
-                                        modifier = Modifier.weight(0.7f).height(34.dp),
+                                        fontSize = 11.sp,
+                                        modifier = Modifier.weight(0.7f).height(36.dp),
                                     )
                                 }
                             }
@@ -890,8 +890,8 @@ fun MinecraftSkinsScreen(
                                             style = MinecraftButtonStyle.STONE,
                                             enabled = false,
                                             text = "COMING SOON",
-                                            fontSize = 9.5.sp,
-                                            modifier = Modifier.height(34.dp).widthIn(min = 124.dp),
+                                            fontSize = 11.sp,
+                                            modifier = Modifier.height(36.dp).widthIn(min = 124.dp),
                                         )
                                     }
                                 }
@@ -983,8 +983,8 @@ fun MinecraftSkinsScreen(
                                     style = MinecraftButtonStyle.STONE,
                                     enabled = false,
                                     text = "COMING SOON",
-                                    fontSize = 9.5.sp,
-                                    modifier = Modifier.height(34.dp).widthIn(min = 124.dp),
+                                    fontSize = 11.sp,
+                                    modifier = Modifier.height(36.dp).widthIn(min = 124.dp),
                                 )
                             }
                         }

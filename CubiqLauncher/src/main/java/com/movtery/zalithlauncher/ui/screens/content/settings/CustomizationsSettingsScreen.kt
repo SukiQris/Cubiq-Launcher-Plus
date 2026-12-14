@@ -614,8 +614,8 @@ fun CustomizationSettingsColumn(
                         },
                         style = MinecraftButtonStyle.STONE,
                         text = "CLEAR",
-                        fontSize = 10.sp,
-                        modifier = Modifier.width(76.dp).height(38.dp)
+                        fontSize = 11.sp,
+                        modifier = Modifier.width(76.dp).height(36.dp)
                     )
                 }
             }
@@ -655,7 +655,7 @@ fun CustomizationSettingsColumn(
                     onClick = { customWallpaperPicker.launch(Unit) },
                     style = MinecraftButtonStyle.STONE,
                     text = if (customState.customWallpaperUri.isBlank()) "PICK CUSTOM IMAGE" else "CHANGE CUSTOM IMAGE",
-                    fontSize = 10.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.weight(1f).height(36.dp)
                 )
                 Row(
@@ -748,7 +748,7 @@ fun CustomizationSettingsColumn(
                     },
                     style = if (customState.musicEnabled) MinecraftButtonStyle.GREEN else MinecraftButtonStyle.DARK,
                     text = "NEXT TRACK ▶",
-                    fontSize = 10.5.sp,
+                    fontSize = 11.sp,
                     modifier = Modifier.fillMaxWidth().height(36.dp)
                 )
 
@@ -1018,8 +1018,8 @@ fun CustomizationSettingsColumn(
                     },
                     style = MinecraftButtonStyle.STONE,
                     text = "REPLAY SETUP WIZARD",
-                    fontSize = 10.sp,
-                    modifier = Modifier.weight(1f).height(38.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.weight(1f).height(36.dp)
                 )
                 MinecraftButton(
                     onClick = {
@@ -1028,8 +1028,8 @@ fun CustomizationSettingsColumn(
                     },
                     style = MinecraftButtonStyle.DARK,
                     text = "RESET ALL DEFAULTS",
-                    fontSize = 10.sp,
-                    modifier = Modifier.weight(1f).height(38.dp)
+                    fontSize = 11.sp,
+                    modifier = Modifier.weight(1f).height(36.dp)
                 )
             }
         }

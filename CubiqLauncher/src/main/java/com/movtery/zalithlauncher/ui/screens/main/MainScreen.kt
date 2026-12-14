@@ -788,7 +788,7 @@ private fun TaskMenu(
                             },
                             style = MinecraftButtonStyle.GREEN,
                             text = "DOWNLOAD IN BACKGROUND",
-                            fontSize = 12.sp,
+                            fontSize = 11.sp,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(44.dp)

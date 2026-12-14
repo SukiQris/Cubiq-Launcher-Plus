@@ -493,7 +493,7 @@ fun SearchAssetsScreen(
                         onClick = { viewModel.resetSearch() },
                         style = MinecraftButtonStyle.GREEN,
                         text = "SEARCH",
-                        fontSize = 10.5.sp,
+                        fontSize = 11.sp,
                         modifier = Modifier
                             .width(76.dp)
                             .height(36.dp)
@@ -630,7 +630,7 @@ fun SearchAssetsScreen(
                                         style = MinecraftButtonStyle.GREEN,
                                         text = "APPLY",
                                         fontSize = 11.sp,
-                                        modifier = Modifier.width(76.dp).height(32.dp)
+                                        modifier = Modifier.width(76.dp).height(36.dp)
                                     )
                                 },
                                 dismissButton = {
@@ -643,7 +643,7 @@ fun SearchAssetsScreen(
                                         style = MinecraftButtonStyle.STONE,
                                         text = "CLEAR",
                                         fontSize = 11.sp,
-                                        modifier = Modifier.width(76.dp).height(32.dp)
+                                        modifier = Modifier.width(76.dp).height(36.dp)
                                     )
                                 }
                             )

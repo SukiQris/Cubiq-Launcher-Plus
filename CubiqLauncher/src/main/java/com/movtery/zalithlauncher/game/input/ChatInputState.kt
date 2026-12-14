@@ -20,10 +20,10 @@ object ChatInputState {
     fun onKey(keycode: Int, isDown: Boolean, fromSoftKeyboard: Boolean) {
         if (!isDown) return
         when (keycode) {
-            LwjglGlfwKeycode.GLFW_KEY_T, LwjglGlfwKeycode.GLFW_KEY_SLASH ->
+            LwjglGlfwKeycode.GLFW_KEY_T.toInt(), LwjglGlfwKeycode.GLFW_KEY_SLASH.toInt() ->
                 if (!fromSoftKeyboard) _isOpen.value = true
-            LwjglGlfwKeycode.GLFW_KEY_ENTER, LwjglGlfwKeycode.GLFW_KEY_KP_ENTER,
-            LwjglGlfwKeycode.GLFW_KEY_ESCAPE -> _isOpen.value = false
+            LwjglGlfwKeycode.GLFW_KEY_ENTER.toInt(), LwjglGlfwKeycode.GLFW_KEY_KP_ENTER.toInt(),
+            LwjglGlfwKeycode.GLFW_KEY_ESCAPE.toInt() -> _isOpen.value = false
         }
     }
 }

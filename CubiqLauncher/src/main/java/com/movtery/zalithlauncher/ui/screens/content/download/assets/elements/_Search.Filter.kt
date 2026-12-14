@@ -123,7 +123,7 @@ fun SearchFilter(
     modloaders: List<PlatformDisplayLabel> = emptyList(),
     modloader: PlatformDisplayLabel? = null,
     onModLoaderChange: (PlatformDisplayLabel?) -> Unit = {},
-    extraFilter: (LazyListScope.() -> Unit)? = null
+    extraFilter: (@Composable () -> Unit)? = null
 ) {
     LazyColumn(
         modifier = modifier,
@@ -133,7 +133,7 @@ fun SearchFilter(
         item {
             val versionItems = remember(gameVersion) { (popularVersions + gameVersion).filter { it.isNotEmpty() }.distinct() }
             FilterListLayout(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 items = versionItems,
                 selectionMode = FilterSelectionMode.Single,
                 selectedItems = listOfNotNull(gameVersion.takeIf { it.isNotEmpty() }),
@@ -149,7 +149,7 @@ fun SearchFilter(
             )
         }
 
-        extraFilter?.invoke(this@LazyColumn)
+        extraFilter?.let { extra -> item { extra() } }
 
         if (enablePlatform) {
             item {

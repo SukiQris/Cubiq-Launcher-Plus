@@ -322,7 +322,7 @@ fun SearchAssetsScreen(
     mapCategories: (Platform, String) -> PlatformFilterCode?,
     swapToDownload: (Platform, projectId: String, iconUrl: String?) -> Unit = { _, _, _ -> },
     installedInfo: ((Platform, projectId: String) -> InstalledMod?)? = null,
-    extraFilter: (LazyListScope.() -> Unit)? = null
+    extraFilter: (@Composable () -> Unit)? = null
 ) {
     val viewModel: SearchScreenViewModel = rememberSearchAssetsViewModel(
         navKey = screenKey,
@@ -789,6 +789,10 @@ fun SearchAssetsScreen(
                         }
                     }
                 }
+                if (extraFilter != null) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    extraFilter()
+                }
             }
         }
         }
@@ -874,7 +878,7 @@ fun SearchAssetsScreen(
                     modifier = Modifier
                         .weight(2.5f)
                         .fillMaxHeight()
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                        .padding(start = 8.dp, end = 8.dp, top = 12.dp, bottom = 6.dp),
                     enablePlatform = true,
                     searchPlatform = viewModel.searchPlatform,
                     onPlatformChange = { platform ->
@@ -890,6 +894,7 @@ fun SearchAssetsScreen(
                     onSortFieldChange = { sf ->
                         viewModel.researchWithFilter(viewModel.searchFilter.copy(sortField = sf))
                     },
+                    extraFilter = extraFilter,
                     allCategories = categories,
                     categories = viewModel.searchFilter.categories,
                     onCategoryChanged = { cats ->

@@ -270,14 +270,20 @@ private fun HorizontalTabMenu(
         CategoryItem(backScreenViewModel.downloadFavoritesScreen, { CategoryIcon(R.drawable.ic_favorite_outlined, R.string.download_category_favorites) }, R.string.download_category_favorites),
     )
 
+    //横屏时标签均分整行宽度，直到最右侧
+    val fillRow = androidx.compose.ui.platform.LocalConfiguration.current.orientation ==
+            android.content.res.Configuration.ORIENTATION_LANDSCAPE
     androidx.compose.foundation.lazy.LazyRow(
         modifier = Modifier
             .fillMaxWidth()
             .background(androidx.compose.ui.graphics.Color(0xFF18181A))
-            .padding(horizontal = 8.dp, vertical = 3.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+            .padding(horizontal = if (fillRow) 5.dp else 8.dp, vertical = 3.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (fillRow) 0.dp else 6.dp)
     ) {
         items(downloadsList) { item ->
+          Box(
+            modifier = if (fillRow) Modifier.fillParentMaxWidth(1f / downloadsList.size).padding(horizontal = 3.dp) else Modifier
+          ) {
             val isSelected = backScreenViewModel.downloadScreen.currentKey == item.key
             val interactionSource = remember { MutableInteractionSource() }
             val isPressed by interactionSource.collectIsPressedAsState()
@@ -312,6 +318,7 @@ private fun HorizontalTabMenu(
 
             Box(
                 modifier = Modifier
+                    .then(if (fillRow) Modifier.fillMaxWidth() else Modifier)
                     .offset { IntOffset(0, if (isPressed) 2 else 0) }
                     .clip(RoundedCornerShape(4.dp))
                     .border(
@@ -344,7 +351,7 @@ private fun HorizontalTabMenu(
                             backStack.navigateOnce(item.key)
                         }
                     )
-                    .padding(horizontal = 12.dp, vertical = 4.dp),
+                    .padding(horizontal = if (fillRow) 4.dp else 12.dp, vertical = 4.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Text(
@@ -353,6 +360,9 @@ private fun HorizontalTabMenu(
                     fontFamily = com.movtery.zalithlauncher.ui.theme.MinecraftFontFamily,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.SemiBold,
                     fontSize = 12.sp,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     style = TextStyle(
                         shadow = Shadow(
                             color = if (isSelected) tabAccentDark else Color.Black,
@@ -362,6 +372,7 @@ private fun HorizontalTabMenu(
                     )
                 )
             }
+          }
         }
     }
 }

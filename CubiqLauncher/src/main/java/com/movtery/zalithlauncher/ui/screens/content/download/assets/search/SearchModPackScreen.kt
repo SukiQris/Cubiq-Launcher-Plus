@@ -164,7 +164,6 @@ fun SearchModPackScreen(
         swapToDownload = swapToDownload,
         extraFilter = {
             //新增导入整合包按钮
-            item {
                 BaseFilterLayout(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -189,7 +188,6 @@ fun SearchModPackScreen(
                         )
                     }
                 }
-            }
         }
     )
 }

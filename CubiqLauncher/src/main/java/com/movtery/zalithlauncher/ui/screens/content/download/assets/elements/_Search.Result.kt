@@ -33,6 +33,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -120,7 +121,7 @@ fun ResultListLayout(
     modifier: Modifier = Modifier,
     classes: PlatformClasses,
     searchState: SearchAssetsState,
-    controllerHeight: Dp = 54.dp,
+    controllerHeight: Dp = 64.dp,
     controllerMinScale: Float = 0.9f,
     controllerMinAlpha: Float = 0.8f,
     onReload: () -> Unit = {},
@@ -163,7 +164,7 @@ fun ResultListLayout(
                 ResultList(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
-                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = 60.dp, bottom = 6.dp),
+                    contentPadding = PaddingValues(start = 12.dp, end = 4.dp, top = controllerHeight + 16.dp, bottom = 6.dp),
                     classes = classes,
                     data = page.data,
                     swapToDownload = swapToDownload,
@@ -195,7 +196,9 @@ fun ResultListLayout(
                             .padding(end = 6.dp)
                     )
                     PageController(
-                        modifier = Modifier.padding(end = 6.dp),
+                        modifier = (if (searchBar != null) Modifier.weight(1f).fillMaxHeight() else Modifier)
+                            .padding(end = 6.dp),
+                        fillWidth = searchBar != null,
                         page = page,
                         onPreviousPage = {
                             onPreviousPage(page.pageNumber)
@@ -236,6 +239,7 @@ private fun PageController(
     color: Color = cardColor(influencedByBackground),
     contentColor: Color = onCardColor(),
     blur: Int = AllSettings.backgroundBlur.state,
+    fillWidth: Boolean = false,
     onPreviousPage: () -> Unit,
     onNextPage: () -> Unit,
     onNavigatePage: (Int) -> Unit
@@ -315,6 +319,7 @@ private fun PageController(
         Row(
             modifier = Modifier
                 .backgroundGlass(blur, color, influencedByBackground)
+                .then(if (fillWidth) Modifier.fillMaxSize() else Modifier)
                 .padding(all = 4.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -335,6 +340,8 @@ private fun PageController(
                     style = MaterialTheme.typography.labelLarge
                 )
             }
+
+            if (fillWidth) Spacer(modifier = Modifier.weight(1f))
 
             IconButton(
                 enabled = page.pageNumber > 1, //不是第一页
